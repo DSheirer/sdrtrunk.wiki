@@ -75,10 +75,8 @@ are available here: https://github.com/DSheirer/sdrtrunk/tree/master/src/main/re
 
 Ensure that the user account used to start the application also has access to these dongle resources.
 
-SDRPlay RSP tuner support requires installing the API.  Note: the API is installed/included when you install SDRUno application.
-* [SDRPlay Software Download](https://www.sdrplay.com/softwarehome/)
-
-</details>
+SDRPlay RSP tuner support requires installing the API.  Note: the API is installed separately.
+* [SDRPlay API Software Download](https://www.sdrplay.com/api/)
 
 ## General Tuner Use
 SDRs are capable of sourcing many radio channels simultaneously, limited only by the bandwidth (ie sample rate) of the
