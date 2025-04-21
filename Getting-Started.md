@@ -64,7 +64,7 @@ user manual **BEFORE** you try to decode any signals.
 Open a terminal and navigate to where you unzipped the application bundle and run the following shell script:
 
 ```
-(untarred application bundle file location)/bin/sdrtrunk.sh
+(untarred application bundle file location)/bin/sdr-trunk
 ```
 Note: you can also use File Explorer and double-click on this batch file to start the application.  However, if there
 are any errors in starting the application, the command prompt window will quickly disappear and the application may not
@@ -76,7 +76,7 @@ start.
 Open a command prompt and navigate to where you unzipped the application bundle and run the following batch file:
 
 ```
-(unzipped application bundle file location)/bin/sdrtrunk.bat
+(unzipped application bundle file location)/bin/sdr-trunk.bat
 ```
 Note: you can also use File Explorer and double-click on this batch file to start the application.  However, if there 
 are any errors in starting the application, the command prompt window will quickly disappear and the application may not
