@@ -265,7 +265,10 @@ You can also use the airspy command line tools to diagnose if you are suffering 
 
 In the second run, the airspy is plugged directly into a USB 3 port on the host computer (ie no hub) and it is able to deliver the full 10.0 MHz sample rate to the host computer.
 
-How do you fix this?  Try plugging your airspy into each of your USB ports to see which port(s) can provide the full sample rate.  Consider purchasing a powered external USB hub.  Other users have had success with a dedicated add-in PCI card with USB interfaces.  If your computer is too slow/old, that may also be the problem.  Finally, if you can't resolve it with any of these options, reduce the sample rate from 10 MHz to a lower supported sample rate.
+**How do you fix this?  **
 
-
-
+* Try plugging your airspy into each of the USB ports on your host computer to see which port(s) can provide the full sample rate.  
+* Consider purchasing a powered external USB hub.  
+* Some users have had success with a dedicated add-in PCI card with USB interfaces.  
+* Reduce the sample rate from 10 MHz to a lower supported sample rate.
+* If your computer is too slow/old, that may also be the problem.  
