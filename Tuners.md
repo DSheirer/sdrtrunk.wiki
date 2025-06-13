@@ -1,6 +1,7 @@
 # Tuners and Software Defined Radios (SDR)
 <!-- TOC -->
 * [Tuners and Software Defined Radios (SDR)](#tuners-and-software-defined-radios--sdr-)
+  * [Supported SDRs](#supported-sdrs)
   * [Overview](#overview)
     * [Enable/Disable Tuner Use](#enabledisable-tuner-use)
     * [USB HotPlug Detection](#usb-hotplug-detection)
@@ -22,8 +23,17 @@
     * [Setting Gain on RSP Tuners](#setting-gain-on-rsp-tuners)
     * [SDRPlay RSPduo](#sdrplay-rspduo)
     * [SDRPlay on Mac OS](#sdrplay-on-mac-os)
-  * [Supported SDRs](#supported-sdrs)
 <!-- TOC -->
+
+## Supported SDRs
+sdrtrunk supports the following SDR dongles:
+
+* Airspy (Mini, R1, R2, Discovery HF+)
+* Funcube Dongle (Pro, Plus)
+* HackRF (HackRF One, Jawbreaker, RAD1O)
+* RTL-2832 (E4000, R820T, R820T2)
+* SDRPlay (RSP1, RSP1A, RSP1B, RSP2/pro, RSPduo, RSPdx) in Version 0.6.0
+
 ## Overview
 sdrtrunk uses USB SDR dongles as a source of radio signals for decoding.  The application can also use wide bandwidth
 baseband recordings generated from SDR dongles.
@@ -232,13 +242,4 @@ Open the User Preferences dialog and select the Tuners tab to access the RSPduo 
 
 ### SDRPlay on Mac OS
 See the [FAQ](FAQ#how-can-i-use-sdrplay-receivers-on-a-mac-os-computer) wiki for instructions on creating a symbolic link to the sdrplay API driver that sdrtrunk can use.
-
-## Supported SDRs
-sdrtrunk supports the following SDR dongles:
-
-* Airspy (Mini, R1, R2, Discovery HF+)
-* Funcube Dongle (Pro, Plus)
-* HackRF (HackRF One, Jawbreaker, RAD1O)
-* RTL-2832 (E4000, R820T, R820T2)
-* SDRPlay (RSP1, RSP1A, RSP2/pro, RSPduo, RSPdx) in Version 0.6.0
 
