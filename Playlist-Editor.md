@@ -936,3 +936,24 @@ This guide describes how to setup the NBFM decoder so that a static talkgroup va
 1. Configure the remaining alias settings for Listen, Record, Streaming and actions.
 1. Click **Save**
 1. In the **Channels** tab, select your new NBFM channel and click the **Play** button. 
+
+### How To: Broadcastify Calls - Managing Talkgroup Collisions When Streaming Multiple P25 Conventional/Repeater Channels
+
+This guide describes how to manage talkgroup collisions that happen when you are streaming/aggregating multiple conventional/repeater calls into a single Broadcastify Calls stream and each channel is using the same talkgroup value (e.g. Talkgroup: 1).  Determine how you want to alias each channel and talkgroup value, for example:
+
+* Channel 123.456 MHz - Original Talkgroup: 1 - Stream As Talkgroup: 100
+* Channel 123.789 MHz - Original Talkgroup: 1 - Stream As Talkgroup: 200
+* Channel 123.543 MHz - Original Talkgroup: 1 - Stream As Talkgroup: 300
+
+Steps:
+
+1. In the Playlist Manager, create a channel configuration for each conventional/repeater frequency.
+2. Create a separate Alias List for each channel configuration (each alias list name must be unique).
+3. In each alias list, create an Alias and add an Alias Identifier for the (original) P25 Talkgroup value that is used on that channel.
+4. Make sure that the alias in each channel works correctly and calls for that channel correctly show the alias in the Now Playing view.
+5. In the alias editor in the 'Streaming' panel, select the Stream where you want to send the audio.
+6. In the alias editor in the 'Streaming' panel, in the 'Stream As Talkgroup' field, enter a talkgroup value that you want to use as the streaming talkgroup value.
+
+How does it work?  For each conventional channel, when a call comes in using the original talkgroup value (e.g. talkgroup 1), that talkgroup is aliased correctly.  When that call audio is sent to the stream, sdrtrunk sees that the alias includes a 'Stream As Talkgroup' value and it replaces the original talkgroup value with the 'Stream As Talkgroup' value.
+
+It's important to use a separate alias list for each channel so that the original talkgroup value can be correctly matched to the correct alias and then streamed using the correct 'Stream As Talkgroup' value. 
