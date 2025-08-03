@@ -931,6 +931,13 @@ The noise squelch view contains the following controls:
 * Open Squelch: the audio squelch will open and pass audio once the noise level is above the noise open threshold for a combined period of time that is longer than the hysteresis open threshold.  The hysteresis value is units of 10 milliseconds. 
 * Close Squelch: the audio squelch will close and mute audio once the noise level drops below the noise close threshold for a combined period of time that is longer than the hysteresis close threshold.
 
+#### Adjusting:
+Visually observe the actual noise level when the channel is active to gain an understanding of the channel.  Observe the average noise level when the signal is present and the highest peaks of the noise level when no signal is present.
+
+If the squelch is not opening when a signal is present, you can reduce the open noise threshold to a lower level between the no-signal noise level and the active signal noise level.  However, reducing this value will cause the squelch to open more quickly for both noise bursts and real signal.  Adjust the close noise threshold value equal to the open threshold.  If the squelch is randomly closing during transmissions and causing audio fragmentation, you can reduce the close noise threshold to a point where it aligns with the peaks of the random noise levels, when no signal is present, so the squelch stays open across the full transmission.
+
+YOu can also adjust the hysteresis open and close values to increase or decrease the calculation window.  The open value should be long enough to prevent noise or lightening bursts from causing the squelch to open.  The close value should be long enough to prevent the squelch from closing during intermittent drops in signal strength and causing breaks in the audio segments when the signal is still present.
+
 <img width="900" alt="NBFM Noise Squelch screen capture" src="https://github.com/user-attachments/assets/27a29c14-885c-470b-9c84-3e49bd069dc1" />
 
 ### How To: Use Aliases With NBFM Decoder
