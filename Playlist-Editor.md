@@ -177,8 +177,9 @@ the site, if your computer has enough processing power to decode all of those ch
 
 ##### NBFM Decoder
 * **Channel Bandwidth** - specifies the bandwidth of the FM channel.  Most channels use bandwidth of 12.5 kHz.
-* **Squelch Threshold** - specifies the threshold (-100 to 0) in decibels for the power squelch.  Set this value to just above the current noise floor.
 * **Talkgroup To Assign** - a static talkgroup number (1 - 65535) to assign to the audio segments generated from this channel.  This enables you to use all of the alias features (recording, streaming, etc.) with NBFM audio segments. 
+
+Note: refer to FAQ section [How To: Setup and Use NBFM Squelch](#how-to-setup-and-use-nbfm-squelch) for instructions on how to adjust the Noise Squelch control.
 
 ##### Passport Decoder
 The passport decoder has no additional settings.
