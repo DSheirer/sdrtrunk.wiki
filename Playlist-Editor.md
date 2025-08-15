@@ -966,7 +966,9 @@ This guide describes how to setup the NBFM decoder so that a static talkgroup va
 
 ### How To: Broadcastify Calls - Managing Talkgroup Collisions When Streaming Multiple P25 Conventional/Repeater Channels
 
-This guide describes how to manage talkgroup collisions that happen when you are streaming/aggregating multiple conventional/repeater calls into a single Broadcastify Calls stream and each channel is using the same talkgroup value (e.g. Talkgroup: 1).  Determine how you want to alias each channel and talkgroup value, for example:
+This guide describes how to manage talkgroup collisions that happen when you are streaming/aggregating multiple conventional/repeater calls into a single Broadcastify Calls stream and each channel is using the same talkgroup value (e.g. Talkgroup: 1).  
+
+To prepare, determine how you want to alias each channel and talkgroup value, for example:
 
 * Channel 123.456 MHz - Original Talkgroup: 1 - Stream As Talkgroup: 100
 * Channel 123.789 MHz - Original Talkgroup: 1 - Stream As Talkgroup: 200
