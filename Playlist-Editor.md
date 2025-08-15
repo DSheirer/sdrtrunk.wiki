@@ -942,6 +942,7 @@ You can also adjust the hysteresis open and close values to increase or decrease
   <img width="900" alt="NBFM Noise Squelch screen capture" src="https://github.com/user-attachments/assets/27a29c14-885c-470b-9c84-3e49bd069dc1" />
   <figcaption>NBFM Noise Squelch View</figcaption>
 </figure>
+
 ***
 
 ### How To: Use Aliases With NBFM Decoder
