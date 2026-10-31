@@ -48,6 +48,7 @@ operating systems have not yet been tested.
 Refer to the [Tuners](Tuners) documentation for specific details on supported SDRs
 
 * Airspy (Mini, R1, R2, Discovery HF+)
+* bladeRF (all)
 * Funcube Dongle (Pro, Plus)
 * HackRF (HackRF One, Jawbreaker, RAD1O)
 * RTL-2832 (E4000, FC0013, R820T, R820T2, R828D)
