@@ -32,6 +32,7 @@
 sdrtrunk supports the following SDR dongles:
 
 * Airspy (Mini, R1, R2, Discovery HF+)
+* bladeRF
 * Funcube Dongle (Pro, Plus)
 * HackRF (HackRF One, Jawbreaker, RAD1O)
 * RTL-2832 (E4000, R820T, R820T2)
@@ -84,6 +85,7 @@ are available here: https://github.com/DSheirer/sdrtrunk/tree/master/src/main/re
 **funcube-dongle.rules**
 **52-airspy.rules**
 **53-hackrf.rules**
+**88-nuand-bladerf.rules**
 **rtl-sdr.rules**
 
 Ensure that the user account used to start the application also has access to these dongle resources.
