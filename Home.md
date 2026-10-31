@@ -18,6 +18,7 @@ sdrtrunk can decode the following radio protocols:
 * **LTR-Standard** - FM demodulator and Logic Trunked Radio (LTR) trunked radio signaling decoder
 * **MDC-1200** - FM demodulator and decoder for MDC-1200 ANI bursts.
 * **MPT-1327** - FM demodulator and MPT-1327 trunked radio signaling decoder and automatic trunked channel following.
+* **NXDN** - NXDN conventional and trunked systems
 * **Passport** - FM demodulator and Passport trunked radio signaling decoder.
 * **Tait 1200** - FM demodulator and decoder for Tait CCDI protocol GPS location bursts.
 
