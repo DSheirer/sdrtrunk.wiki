@@ -1,0 +1,2289 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>sdrtrunk User Manual</title>
+<style>
+:root { --accent: #c25e00; --ink: #1d1f23; --muted: #5b6270; --rule: #d9dce1; }
+* { box-sizing: border-box; }
+body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; color: var(--ink); background: #fff;
+       line-height: 1.5; font-size: 11pt; max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+h1.chapter { font-size: 22pt; color: var(--accent); border-bottom: 3px solid var(--accent); padding-bottom: 6px;
+             margin-top: 0; break-before: page; }
+h2 { font-size: 16pt; border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin-top: 1.6em; }
+h3 { font-size: 13pt; margin-top: 1.4em; } h4, h5, h6 { font-size: 11.5pt; margin-top: 1.2em; }
+h2, h3, h4, h5 { break-after: avoid; }
+img { max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; display: block;
+      margin: 10px 0 14px; break-inside: avoid; }
+table { border-collapse: collapse; margin: 10px 0; width: 100%; break-inside: avoid; font-size: 10pt; }
+th, td { border: 1px solid var(--rule); padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #f2f3f5; }
+code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt; background: #f4f5f7; border-radius: 3px; }
+code { padding: 1px 4px; } pre { padding: 8px 10px; overflow-x: auto; white-space: pre-wrap; }
+a { color: #0b5cad; text-decoration: none; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 18px 0; }
+.cover { text-align: center; padding-top: 120px; break-after: page; }
+.cover h1 { font-size: 34pt; color: var(--accent); margin-bottom: 4px; border: 0; }
+.cover .sub { font-size: 16pt; color: var(--muted); }
+.cover img { margin: 36px auto; max-width: 90%; }
+.cover .meta { color: var(--muted); font-size: 10pt; margin-top: 24px; }
+nav.toc { break-after: page; } nav.toc h1 { font-size: 20pt; color: var(--accent); }
+nav.toc ol { padding-left: 22px; } nav.toc > ol > li { margin: 6px 0; font-weight: 600; }
+nav.toc ol ol { list-style: none; padding-left: 14px; font-weight: 400; font-size: 10pt; columns: 2; margin-bottom: 6px; }
+@media print { body { max-width: none; padding: 0; } a { color: inherit; } }
+@page { size: Letter; margin: 16mm 14mm; }
+</style></head><body><div class="cover"><h1>sdrtrunk</h1><div class="sub">User Manual</div>
+<img src="../images/application_overview.png" alt="sdrtrunk application window">
+<div class="meta">Version 1.0 &middot; November 2026<br>https://github.com/DSheirer/sdrtrunk/wiki</div></div>
+<nav class="toc"><h1>Contents</h1><ol><li><a href="#Home">Introduction</a><ol><li><a href="#Home--where-to-start">Where To Start</a></li><li><a href="#Home--supported-radio-protocols">Supported Radio Protocols</a></li><li><a href="#Home--supported-software-defined-radios">Supported Software Defined Radios</a></li><li><a href="#Home--requirements">Requirements</a></li></ol></li><li><a href="#User-Manual">About This Manual</a><ol><li><a href="#User-Manual--contents">Contents</a></li><li><a href="#User-Manual--concepts">Concepts</a></li></ol></li><li><a href="#Getting-Started">Getting Started</a><ol><li><a href="#Getting-Started--1-download-the-application-bundle">1. Download the Application Bundle</a></li><li><a href="#Getting-Started--2-unzip-the-application-bundle">2. Unzip the Application Bundle</a></li><li><a href="#Getting-Started--3-install-sdr-drivers">3. Install SDR Drivers</a></li><li><a href="#Getting-Started--4-launch-sdrtrunk">4. Launch sdrtrunk</a></li><li><a href="#Getting-Started--5-first-launch-vector-calibration">5. First Launch: Vector Calibration</a></li><li><a href="#Getting-Started--6-calibrate-your-tuners">6. Calibrate Your Tuner(s)</a></li><li><a href="#Getting-Started--7-set-up-audio-playback">7. Set Up Audio Playback</a></li><li><a href="#Getting-Started--8-install-the-jmbe-audio-library-digital-voice">8. Install the JMBE Audio Library (Digital Voice)</a></li><li><a href="#Getting-Started--9-create-channels-and-start-decoding">9. Create Channels and Start Decoding</a></li><li><a href="#Getting-Started--next-steps">Next Steps</a></li></ol></li><li><a href="#Primary-Application">Primary Application Window</a><ol><li><a href="#Primary-Application--display-settings-panel">Display Settings Panel</a></li><li><a href="#Primary-Application--spectrum-and-waterfall-context-menu">Spectrum and Waterfall Context Menu</a></li><li><a href="#Primary-Application--zooming-and-panning">Zooming and Panning</a></li><li><a href="#Primary-Application--radio-reference-hover-candidates">Radio Reference Hover Candidates</a></li><li><a href="#Primary-Application--decoding-channels-table">Decoding Channels Table</a></li><li><a href="#Primary-Application--choosing-table-columns">Choosing Table Columns</a></li><li><a href="#Primary-Application--details-tab">Details Tab</a></li><li><a href="#Primary-Application--events-tab">Events Tab</a></li><li><a href="#Primary-Application--messages-tab">Messages Tab</a></li><li><a href="#Primary-Application--channel-tab">Channel Tab</a></li></ol></li><li><a href="#Tuners">Tuners and SDRs</a><ol><li><a href="#Tuners--supported-sdrs">Supported SDRs</a></li><li><a href="#Tuners--how-sdrtrunk-uses-tuners">How sdrtrunk Uses Tuners</a></li><li><a href="#Tuners--sdr-driver-setup">SDR Driver Setup</a></li><li><a href="#Tuners--tuners-tab">Tuners Tab</a></li><li><a href="#Tuners--recording-tuners">Recording Tuners</a></li><li><a href="#Tuners--network-tuners-rtl_tcp">Network Tuners (rtl_tcp)</a></li><li><a href="#Tuners--preferred-tuners">Preferred Tuners</a></li><li><a href="#Tuners--calibrating-sdr-tuners">Calibrating SDR Tuners</a></li><li><a href="#Tuners--sdrplay-rsp-tuners">SDRplay RSP Tuners</a></li><li><a href="#Tuners--troubleshooting">Troubleshooting</a></li></ol></li><li><a href="#Playlist-Editor">Playlist Editor</a><ol><li><a href="#Playlist-Editor--opening-the-playlist-editor">Opening the Playlist Editor</a></li><li><a href="#Playlist-Editor--playlists">Playlists</a></li><li><a href="#Playlist-Editor--channels">Channels</a></li></ol></li><li><a href="#Aliases">Aliases</a><ol><li><a href="#Aliases--alias-lists">Alias Lists</a></li><li><a href="#Aliases--view-by-alias">View By: Alias</a></li><li><a href="#Aliases--view-by-identifier">View By: Identifier</a></li><li><a href="#Aliases--view-by-record">View By: Record</a></li></ol></li><li><a href="#Streaming">Streaming</a><ol><li><a href="#Streaming--supported-services">Supported Services</a></li><li><a href="#Streaming--streaming-tab">Streaming Tab</a></li><li><a href="#Streaming--configuration-editor">Configuration Editor</a></li><li><a href="#Streaming--aliases-editor">Aliases Editor</a></li><li><a href="#Streaming--setup-guides">Setup Guides</a></li></ol></li><li><a href="#Radio-Reference">Radio Reference</a><ol><li><a href="#Radio-Reference--login">Login</a></li><li><a href="#Radio-Reference--overview-and-search-filters">Overview and Search Filters</a></li><li><a href="#Radio-Reference--trunked-systems">Trunked Systems</a></li><li><a href="#Radio-Reference--agencies">Agencies</a></li></ol></li><li><a href="#User-Preferences">User Preferences</a><ol><li><a href="#User-Preferences--application">Application</a></li><li><a href="#User-Preferences--audio">Audio</a></li><li><a href="#User-Preferences--cpu">CPU</a></li><li><a href="#User-Preferences--decoder">Decoder</a></li><li><a href="#User-Preferences--display">Display</a></li><li><a href="#User-Preferences--file-storage">File Storage</a></li><li><a href="#User-Preferences--source">Source</a></li></ol></li><li><a href="#Icon-Manager">Icon Manager</a><ol><li><a href="#Icon-Manager--icon-table">Icon Table</a></li><li><a href="#Icon-Manager--buttons">Buttons</a></li><li><a href="#Icon-Manager--add-or-edit-a-custom-icon">Add or Edit a Custom Icon</a></li><li><a href="#Icon-Manager--icon-image-formats">Icon Image Formats</a></li></ol></li><li><a href="#How-To-Guides">How-To Guides</a><ol><li><a href="#How-To-Guides--playlists--channels">Playlists &amp; Channels</a></li><li><a href="#How-To-Guides--aliases">Aliases</a></li><li><a href="#How-To-Guides--streaming">Streaming</a></li><li><a href="#How-To-Guides--radio-reference">Radio Reference</a></li><li><a href="#How-To-Guides--tuners--audio">Tuners &amp; Audio</a></li></ol></li><li><a href="#FAQ">Frequently Asked Questions</a><ol><li><a href="#FAQ--general">General</a></li><li><a href="#FAQ--launching-sdrtrunk">Launching sdrtrunk</a></li><li><a href="#FAQ--tuners">Tuners</a></li><li><a href="#FAQ--decoders">Decoders</a></li></ol></li><li><a href="#Support">Help and Support</a><ol><li><a href="#Support--getting-help">Getting Help</a></li><li><a href="#Support--reporting-bugs-and-requesting-features">Reporting Bugs and Requesting Features</a></li></ol></li><li><a href="#Developing">Developers</a><ol><li><a href="#Developing--source-code">Source Code</a></li><li><a href="#Developing--java-development-kit">Java Development Kit</a></li><li><a href="#Developing--build">Build</a></li><li><a href="#Developing--release-bundles">Release Bundles</a></li><li><a href="#Developing--diagnostics">Diagnostics</a></li><li><a href="#Developing--message-recordings">Message Recordings</a></li></ol></li><li><a href="#Change-Log">Change Log</a><ol><li><a href="#Change-Log--notable-recent-additions-10-series">Notable Recent Additions (1.0 series)</a></li></ol></li></ol></nav>
+<section id="Home"><h1 class="chapter">Introduction</h1>
+<p>sdrtrunk is a cross-platform Java application for decoding, monitoring, recording and streaming analog and digital
+radio communications using Software Defined Radios (SDR). It can trunk-track multiple radio systems at once across
+several SDR tuners, or decode from wideband baseband recordings, and it can play back, record and stream the
+decoded call audio.</p>
+<p><img alt="The sdrtrunk primary application window decoding a P25 trunked radio system" src="../images/application_overview.png" title="sdrtrunk Primary Application Window" /></p>
+<h3 id="Home--where-to-start">Where To Start</h3>
+<table>
+<thead>
+<tr>
+<th>If you want to...</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install and run sdrtrunk for the first time</td>
+<td><a href="#Getting-Started">Getting Started</a></td>
+</tr>
+<tr>
+<td>Learn how sdrtrunk works and find a feature</td>
+<td><a href="#User-Manual">User Manual</a></td>
+</tr>
+<tr>
+<td>Follow step-by-step instructions for a common task</td>
+<td><a href="#How-To-Guides">How-To Guides</a></td>
+</tr>
+<tr>
+<td>Set up your SDR tuners</td>
+<td><a href="#Tuners">Tuners &amp; SDRs</a></td>
+</tr>
+<tr>
+<td>Get help or report a problem</td>
+<td><a href="#Support">Help / Support</a> and <a href="#FAQ">FAQ</a></td>
+</tr>
+<tr>
+<td>Build sdrtrunk from source</td>
+<td><a href="#Developing">Developers</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="Home--supported-radio-protocols">Supported Radio Protocols</h3>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AM</strong></td>
+<td>AM demodulator with squelch, for aviation and other AM voice channels.</td>
+</tr>
+<tr>
+<td><strong>APCO-25 Phase 1</strong></td>
+<td>P25 C4FM and simulcast (LSM) decoder with automatic trunked channel following.</td>
+</tr>
+<tr>
+<td><strong>APCO-25 Phase 2</strong></td>
+<td>Phase 2 TDMA traffic channels, followed from a Phase 1 (FDMA) or Phase 2 (TDMA) control channel.</td>
+</tr>
+<tr>
+<td><strong>DMR</strong></td>
+<td>DMR conventional and trunked (Tier III, Capacity Plus, Capacity Max, Connect Plus) systems, including talker aliases and text messages.</td>
+</tr>
+<tr>
+<td><strong>NXDN</strong></td>
+<td>NXDN 4800 and 9600 conventional and trunked systems (including Type-D).</td>
+</tr>
+<tr>
+<td><strong>MPT-1327</strong></td>
+<td>MPT-1327 trunked radio signaling with automatic traffic channel following.</td>
+</tr>
+<tr>
+<td><strong>LTR-Standard</strong></td>
+<td>Logic Trunked Radio (LTR) signaling.</td>
+</tr>
+<tr>
+<td><strong>LTR-Net</strong></td>
+<td>LTR-Net trunked radio signaling.</td>
+</tr>
+<tr>
+<td><strong>Passport</strong></td>
+<td>Passport trunked radio signaling.</td>
+</tr>
+<tr>
+<td><strong>NBFM</strong></td>
+<td>Narrowband FM demodulator with noise squelch and optional CTCSS/DCS tone squelch.</td>
+</tr>
+</tbody>
+</table>
+<p>The following secondary decoders work alongside an NBFM (or LTR) channel:</p>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CTCSS / DCS</strong></td>
+<td>Continuous Tone Coded Squelch (CTCSS) and Digital Coded Squelch (DCS).</td>
+</tr>
+<tr>
+<td><strong>Fleetsync II</strong></td>
+<td>ANI, acknowledge, status, paging and GPS bursts.</td>
+</tr>
+<tr>
+<td><strong>LJ1200</strong></td>
+<td>LoJack data bursts on 173.075 MHz (US).</td>
+</tr>
+<tr>
+<td><strong>MDC-1200</strong></td>
+<td>MDC-1200 ANI bursts.</td>
+</tr>
+<tr>
+<td><strong>Tait 1200</strong></td>
+<td>Tait CCDI GPS location bursts.</td>
+</tr>
+</tbody>
+</table>
+<p>Digital voice (P25, DMR and NXDN) requires the JMBE audio library. sdrtrunk can build it for you; see
+<a href="#User-Preferences--jmbe-audio-library">User Preferences - JMBE Audio Library</a>.</p>
+<h3 id="Home--supported-software-defined-radios">Supported Software Defined Radios</h3>
+<ul>
+<li><strong>Airspy</strong>: R1, R2, Mini, Discovery HF+</li>
+<li><strong>bladeRF</strong>: all models, up to 122 MHz sample rate</li>
+<li><strong>Funcube Dongle</strong>: Pro, Pro+</li>
+<li><strong>HackRF</strong>: One, Pro, Jawbreaker, RAD1O</li>
+<li><strong>HydraSDR</strong>: RFOne</li>
+<li><strong>LimeSDR</strong></li>
+<li><strong>RTL-2832</strong>: E4000, FC0012, FC0013, FC2580, R820T, R820T2, R828D tuners</li>
+<li><strong>SDRplay</strong>: RSP1, RSP1A, RSP1B, RSP2, RSPduo, RSPdx</li>
+<li><strong>Network tuners</strong>: rtl_tcp servers</li>
+<li><strong>Recording tuners</strong>: sdrtrunk (.wav) and SDRSharp (.iq) baseband recordings</li>
+</ul>
+<p>See <a href="#Tuners">Tuners &amp; SDRs</a> for driver setup and calibration.</p>
+<h3 id="Home--requirements">Requirements</h3>
+<p>sdrtrunk is released as a self-contained application bundle with its own Java runtime. You don't have to install Java.
+Download, unzip and run the launch script.</p>
+<p>Application bundles are available for 64-bit:</p>
+<ul>
+<li><strong>Linux</strong>: x86-64 and ARM (aarch64)</li>
+<li><strong>macOS</strong>: Intel (x86-64) and Apple Silicon (aarch64)</li>
+<li><strong>Windows</strong>: x86-64 and ARM (aarch64)</li>
+</ul>
+<p>Download the latest release from the <a href="https://github.com/DSheirer/sdrtrunk/releases">GitHub Releases</a> page.</p>
+<hr />
+<p>Nominative use of protocol names is for identification only. Registered trademarks are the property of their
+respective owners. This application uses components from <a href="http://www.jidesoft.com">JIDE Software</a>.</p></section><section id="User-Manual"><h1 class="chapter">About This Manual</h1>
+<p>This manual describes sdrtrunk version <strong>1.0</strong> and later. Each chapter is a separate wiki page, also linked from the
+sidebar. This page explains the key concepts and points you to the chapter that covers each feature.</p>
+<p>New to sdrtrunk? Start with <a href="#Getting-Started">Getting Started</a>.</p>
+<h3 id="User-Manual--contents">Contents</h3>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. <a href="#Getting-Started">Getting Started</a></td>
+<td>Download, install drivers, first launch, calibration, first channel.</td>
+</tr>
+<tr>
+<td>2. <a href="#Primary-Application">Primary Application Window</a></td>
+<td>Menus, spectrum and waterfall, audio panel, Now Playing, Map, Tuners tab, status panels.</td>
+</tr>
+<tr>
+<td>3. <a href="#Tuners">Tuners &amp; SDRs</a></td>
+<td>Supported SDRs, driver setup, tuner editor, recording and network tuners, calibration, troubleshooting.</td>
+</tr>
+<tr>
+<td>4. <a href="#Playlist-Editor">Playlist Editor</a></td>
+<td>Playlists, channel configurations and every decoder's settings.</td>
+</tr>
+<tr>
+<td>5. <a href="#Aliases">Aliases</a></td>
+<td>Naming identifiers, and using aliases to control listening, recording, streaming and actions.</td>
+</tr>
+<tr>
+<td>6. <a href="#Streaming">Streaming</a></td>
+<td>Broadcastify, Rdio Scanner, Thinline Radio, OpenMHz, Icecast and Shoutcast streaming.</td>
+</tr>
+<tr>
+<td>7. <a href="#Radio-Reference">Radio Reference</a></td>
+<td>Importing systems, sites, talkgroups and agency channels from RadioReference.com.</td>
+</tr>
+<tr>
+<td>8. <a href="#User-Preferences">User Preferences</a></td>
+<td>Application, appearance, audio, CPU, decoder, display, file storage and tuner settings.</td>
+</tr>
+<tr>
+<td>9. <a href="#Icon-Manager">Icon Manager</a></td>
+<td>Standard and custom alias icons.</td>
+</tr>
+<tr>
+<td>10. <a href="#How-To-Guides">How-To Guides</a></td>
+<td>Step-by-step instructions for common tasks.</td>
+</tr>
+<tr>
+<td>Appendix</td>
+<td><a href="#FAQ">FAQ</a>, <a href="#Support">Help / Support</a>, <a href="#Developing">Developers</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="User-Manual--concepts">Concepts</h3>
+<h4 id="User-Manual--how-sdrtrunk-works">How sdrtrunk Works</h4>
+<p>sdrtrunk connects four building blocks:</p>
+<ol>
+<li><strong>Tuners</strong>: SDRs (or recordings) that capture a wide slice of radio spectrum. One SDR can supply many channels
+   at the same time.</li>
+<li><strong>Channels</strong>: a channel configuration names a frequency (or frequencies) and the <strong>decoder</strong> used to decode it.
+   When a trunking decoder sees a call, it automatically creates <strong>traffic channels</strong> to follow the call.</li>
+<li><strong>Aliases</strong>: names for the radio and talkgroup identifiers that the decoders produce. Aliases also decide what
+   happens to each call: listen, record, stream, set priority or trigger an action.</li>
+<li><strong>Outputs</strong>: audio playback, recordings, event and message logs, and audio streams.</li>
+</ol>
+<p>Channels, aliases and streaming configurations are stored together in a <strong>playlist</strong> file, which you manage in the
+<a href="#Playlist-Editor">Playlist Editor</a>.</p>
+<h4 id="User-Manual--where-to-find-radio-signals">Where To Find Radio Signals</h4>
+<ul>
+<li><strong><a href="https://www.radioreference.com">RadioReference.com</a></strong>: a crowd-sourced database of radio systems, sites,
+  frequencies and talkgroups. With a <a href="https://www.radioreference.com/premium/">premium subscription</a>, you can import
+  this data directly in the <a href="#Radio-Reference">Radio Reference</a> tab, and see nearby systems on the spectrum display
+  and map.</li>
+<li><strong><a href="https://www.rtl-sdr.com/">RTL-SDR.com</a></strong>: news and a signal identification guide for the SDR hobby.</li>
+<li><strong>Explore</strong>: tune a tuner manually, watch the spectrum and waterfall, and right-click a signal to work with it.</li>
+</ul>
+<h4 id="User-Manual--tuners--software-defined-radios">Tuners &amp; Software Defined Radios</h4>
+<p>An SDR captures a wide band of spectrum (for example, 10 MHz), and sdrtrunk decodes every channel inside that band
+at the same time. Unlike a scanner, it doesn't have to pick one channel. sdrtrunk manages your SDRs as a pool and
+automatically tunes them to cover the channels you start. See <a href="#Tuners">Tuners &amp; SDRs</a>.</p>
+<h4 id="User-Manual--channels-and-decoders">Channels and Decoders</h4>
+<p>A channel configuration holds everything needed to decode a channel: system/site/name labels, frequencies, the
+<strong>primary decoder</strong> (e.g. P25 Phase 1, DMR, NBFM), optional <strong>additional decoders</strong> (e.g. MDC-1200 on an FM channel),
+plus logging and recording options. See <a href="#Playlist-Editor--channels">Playlist Editor - Channels</a>.</p>
+<h4 id="User-Manual--aliases">Aliases</h4>
+<p>Radio protocols identify talkgroups and radios with numbers. An alias attaches a name, color and icon to one or more
+identifiers, and also controls what sdrtrunk does with the matching calls:</p>
+<ul>
+<li><strong>Listen</strong> or mute, and set the <strong>priority</strong> used when several calls compete for the speakers.</li>
+<li><strong>Record</strong> the call audio.</li>
+<li><strong>Stream</strong> the call audio to one or more streaming services.</li>
+<li>Run <strong>actions</strong>: beep, play an audio clip or run a script.</li>
+</ul>
+<p>Aliases are grouped into <strong>alias lists</strong>, and each channel selects one alias list. See <a href="#Aliases">Aliases</a>.</p>
+<h4 id="User-Manual--audio-playback">Audio Playback</h4>
+<p>Decoded call audio is played on your computer's audio device in mono or stereo. Aliases control which calls play and
+their priority. See <a href="#Primary-Application--audio-playback-panel">Primary Application - Audio Playback Panel</a> and
+<a href="#User-Preferences--audio">User Preferences - Audio</a>.</p>
+<h4 id="User-Manual--recording">Recording</h4>
+<ul>
+<li><strong>Call audio recording</strong> is turned on per alias. See <a href="#How-To-Guides--how-to-record-audio">How To: Record Audio</a>.</li>
+<li><strong>Baseband I/Q, demodulated bitstream and MBE frame recordings</strong> are turned on per channel. See
+  <a href="#Playlist-Editor--recording-section">Playlist Editor - Recording</a>.</li>
+<li><strong>Tuner (wideband) recordings</strong> capture an SDR's entire bandwidth for later playback as a recording tuner. See
+  <a href="#Tuners--recording-tuners">Tuners - Recording Tuners</a>.</li>
+</ul>
+<h4 id="User-Manual--streaming">Streaming</h4>
+<p>Call audio for selected aliases can be streamed to services such as Broadcastify Calls, Broadcastify Feeds,
+Rdio Scanner, Thinline Radio, OpenMHz and Icecast/Shoutcast servers. See <a href="#Streaming">Streaming</a>.</p></section><section id="Getting-Started"><h1 class="chapter">Getting Started</h1>
+<p>This page takes you from download to listening to your first decoded radio channel. sdrtrunk is a stand-alone
+application bundle that includes its own Java runtime, so there is nothing to install. Download it, unzip it and run
+it.</p>
+<h3 id="Getting-Started--1-download-the-application-bundle">1. Download the Application Bundle</h3>
+<ol>
+<li>Open the <a href="https://github.com/DSheirer/sdrtrunk/releases">GitHub Releases</a> page.</li>
+<li>Select the latest release.</li>
+<li>Expand the <strong>Assets</strong> section at the bottom of the release.</li>
+<li>Download the bundle for your computer:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Operating System</th>
+<th>Asset name starts with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux, x86 64-bit</td>
+<td><code>sdr-trunk-linux-x86_64</code></td>
+</tr>
+<tr>
+<td>Linux, ARM 64-bit (e.g. Raspberry Pi 4/5)</td>
+<td><code>sdr-trunk-linux-aarch64</code></td>
+</tr>
+<tr>
+<td>macOS, Intel</td>
+<td><code>sdr-trunk-osx-x86_64</code></td>
+</tr>
+<tr>
+<td>macOS, Apple Silicon (M1 and later)</td>
+<td><code>sdr-trunk-osx-aarch64</code></td>
+</tr>
+<tr>
+<td>Windows, x86 64-bit</td>
+<td><code>sdr-trunk-windows-x86_64</code></td>
+</tr>
+<tr>
+<td>Windows, ARM 64-bit</td>
+<td><code>sdr-trunk-windows-aarch64</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="Getting-Started--2-unzip-the-application-bundle">2. Unzip the Application Bundle</h3>
+<p>Unzip (or untar) the bundle into a folder of your choice using your operating system's built-in tools or an archive
+utility such as <a href="https://www.7-zip.org/">7-Zip</a>.</p>
+<h3 id="Getting-Started--3-install-sdr-drivers">3. Install SDR Drivers</h3>
+<p>sdrtrunk talks to most SDRs through LibUsb. Before launching, install the drivers or udev rules for your SDR(s), as
+described in <a href="#Tuners--sdr-driver-setup">Tuners - SDR Driver Setup</a>:</p>
+<ul>
+<li><strong>Windows</strong>: most dongles need the WinUSB driver installed with <a href="https://zadig.akeo.ie/">Zadig</a>. SDRplay devices
+  need the SDRplay API.</li>
+<li><strong>Linux</strong>: install the udev rules files for your SDR(s) so that your user account can access the device.</li>
+<li><strong>macOS</strong>: SDRplay devices need the SDRplay API. See the <a href="#FAQ--macos">FAQ</a> for macOS security prompts.</li>
+</ul>
+<h3 id="Getting-Started--4-launch-sdrtrunk">4. Launch sdrtrunk</h3>
+<p><strong>Linux / macOS</strong></p>
+<p>Open a terminal, change to the unzipped application folder, and run:</p>
+<pre><code>./bin/sdr-trunk
+</code></pre>
+<p>On macOS you may need to approve the bundled <code>java</code> and <code>sdr-trunk</code> executables in <strong>System Settings &gt; Privacy &amp;
+Security</strong> the first time you launch. See the <a href="#FAQ--macos">FAQ</a>.</p>
+<p><strong>Windows</strong></p>
+<p>Open a command prompt, change to the unzipped application folder, and run:</p>
+<pre><code>bin\sdr-trunk.bat
+</code></pre>
+<p><strong>Tip:</strong> you can also double-click the launch script in your file manager. Launching from a terminal or command
+prompt is better while you get started, because any startup errors stay visible instead of closing with the window.</p>
+<h3 id="Getting-Started--5-first-launch-vector-calibration">5. First Launch: Vector Calibration</h3>
+<p>On the first launch, sdrtrunk runs a short <strong>vector calibration</strong>. It benchmarks your CPU's SIMD instructions and
+picks the fastest signal-processing implementation for your computer. Let it finish. It runs again only when a new
+release adds calibrations. See <a href="#User-Preferences--vector-calibration">User Preferences - Vector Calibration</a>.</p>
+<h3 id="Getting-Started--6-calibrate-your-tuners">6. Calibrate Your Tuner(s)</h3>
+<p><strong>Do this before you try to decode anything.</strong> Inexpensive SDR dongles have frequency error (PPM) and need gain
+adjustment. Uncalibrated tuners are the number one cause of "it doesn't decode" problems. Follow
+<a href="#Tuners--calibrating-sdr-tuners">Tuners - Calibrating SDR Tuners</a>.</p>
+<p><img alt="Tuners tab showing a HydraSDR tuner and its editor" src="../images/tuner_manager.png" title="Tuners Tab" /></p>
+<h3 id="Getting-Started--7-set-up-audio-playback">7. Set Up Audio Playback</h3>
+<p>sdrtrunk uses your computer's default audio output and usually works without changes. If you hear nothing, choose
+the audio device under <strong>View &gt; User Preferences &gt; Audio &gt; Playback/Tones</strong> and click <strong>Test</strong>. See
+<a href="#User-Preferences--playback--tones">User Preferences - Playback/Tones</a>.</p>
+<h3 id="Getting-Started--8-install-the-jmbe-audio-library-digital-voice">8. Install the JMBE Audio Library (Digital Voice)</h3>
+<p>Digital voice protocols (P25, DMR, NXDN) need the JMBE audio library, which is not included in the bundle. sdrtrunk
+can download and build it for you: open <strong>View &gt; User Preferences &gt; Decoder &gt; JMBE Audio Library</strong> and click
+<strong>Create Library</strong>. See <a href="#User-Preferences--jmbe-audio-library">User Preferences - JMBE Audio Library</a>.</p>
+<h3 id="Getting-Started--9-create-channels-and-start-decoding">9. Create Channels and Start Decoding</h3>
+<p>Everything sdrtrunk decodes is defined in a <strong>playlist</strong> of channels and aliases, which you manage in the
+<a href="#Playlist-Editor">Playlist Editor</a>. You can either:</p>
+<ul>
+<li><strong>Import from Radio Reference</strong> (premium subscription required): search for your area and create channel
+  configurations and talkgroup aliases automatically. See
+  <a href="#How-To-Guides--how-to-import-trunked-systems-from-radio-reference">How To: Import Trunked Systems from Radio Reference</a>.</li>
+<li><strong>Create a channel manually</strong>: see <a href="#How-To-Guides--how-to-set-up-a-channel">How To: Set Up a Channel</a>.</li>
+</ul>
+<p>Click <strong>Play</strong> on a channel, then watch it in the <strong>Now Playing</strong> tab of the main window.</p>
+<h3 id="Getting-Started--next-steps">Next Steps</h3>
+<ul>
+<li>Read the <a href="#User-Manual">User Manual</a> to understand playlists, channels, aliases, recording and streaming.</li>
+<li>Use the <a href="#How-To-Guides">How-To Guides</a> for step-by-step setup tasks.</li>
+<li>If you get stuck, check the <a href="#FAQ">FAQ</a> and the <a href="#Support">Help / Support</a> page.</li>
+</ul></section><section id="Primary-Application"><h1 class="chapter">Primary Application Window</h1>
+<p>The primary application window is where you watch spectrum activity, listen to calls and monitor the channels that
+are decoding.</p>
+<h2 id="Primary-Application--overview">Overview</h2>
+<p>From top to bottom, the window contains:</p>
+<ul>
+<li><strong>Menu bar</strong>: File, View and Screen Capture.</li>
+<li><strong>Spectral display and waterfall</strong>: the frequency content of the selected tuner, with overlays for decoding
+  channels.</li>
+<li><strong>Audio playback panel</strong>: the call audio that is currently playing.</li>
+<li><strong>Tabbed views</strong>:</li>
+<li><strong>Now Playing</strong>: the decoding channels and details about the selected channel.</li>
+<li><strong>Map</strong>: GPS positions reported by radios, and Radio Reference tower sites.</li>
+<li><strong>Tuners</strong>: your SDRs and their settings.</li>
+<li><strong>Playlist Editor</strong>: a shortcut that opens the <a href="#Playlist-Editor">Playlist Editor</a>.</li>
+<li><strong>Streaming status panel</strong> (optional): audio streaming activity.</li>
+<li><strong>Resource status panel</strong>: CPU, memory and disk use.</li>
+</ul>
+<p><img alt="The primary application window" src="../images/application_overview.png" title="Primary Application Window" /></p>
+<h2 id="Primary-Application--menus">Menus</h2>
+<p><img alt="The File menu" src="../images/menu_file.png" title="File Menu" /></p>
+<p><strong>File</strong> menu</p>
+<ul>
+<li><strong>Reports</strong></li>
+<li><strong>Processing Diagnostic Report</strong>: creates a report of the state of the decoding channels and processing
+    threads. Attach it when you report a performance or decoding problem.</li>
+<li><strong>Thread Dump Report</strong>: creates a Java thread dump for troubleshooting a frozen or unresponsive application.</li>
+<li><strong>Exit</strong>: shuts down sdrtrunk.</li>
+</ul>
+<p><img alt="The View menu" src="../images/menu_view.png" title="View Menu" /></p>
+<p><strong>View</strong> menu</p>
+<ul>
+<li><strong>Playlist Editor</strong>: opens the <a href="#Playlist-Editor">Playlist Editor</a>.</li>
+<li><strong>Application Log Files</strong>: opens a file browser at the application log folder.</li>
+<li><strong>Audio Recordings</strong>: opens a file browser at the recordings folder.</li>
+<li><strong>Channel Event Log Files</strong>: opens a file browser at the event log folder.</li>
+<li><strong>Icon Manager</strong>: opens the <a href="#Icon-Manager">Icon Manager</a>.</li>
+<li><strong>Message Recording Viewer (.bits)</strong>: opens the <a href="#Primary-Application--message-recording-viewer">Message Recording Viewer</a>.</li>
+<li><strong>Screen Captures</strong>: opens a file browser at the screen capture folder.</li>
+<li><strong>User Preferences</strong>: opens the <a href="#User-Preferences">User Preferences</a> editor.</li>
+<li><strong>Tuners</strong>: selects which tuner is shown in the spectral display.</li>
+<li><strong>Disable Spectrum &amp; Waterfall</strong>: turns off the spectral display and waterfall and stops their FFT processing. Use
+  <strong>View &gt; Tuners</strong> to turn them back on.</li>
+<li><strong>Show Now Playing Channel Details</strong>: shows or hides the Details/Events/Messages/Channel tabs below the Now
+  Playing table.</li>
+<li><strong>Show Streaming Status</strong>: shows or hides the <a href="#Primary-Application--streaming-status-panel">Streaming Status Panel</a>.</li>
+<li><strong>Show Resource Status</strong>: shows or hides the <a href="#Primary-Application--resource-status-panel">Resource Status Panel</a>.</li>
+</ul>
+<p><strong>Screen Capture</strong> (keyboard shortcut <strong>Alt+C</strong>) saves a screenshot of the main window to the screen capture folder.
+Use <strong>View &gt; Screen Captures</strong> to find it.</p>
+<h2 id="Primary-Application--spectral-and-waterfall-display">Spectral and Waterfall Display</h2>
+<p>The upper panel shows the selected tuner's spectrum: the current frequency content on top, and the waterfall
+(recent history) below. Channels you are decoding, and traffic channels created by trunking decoders, appear as
+overlays. Hover the mouse to read the frequency under the cursor.</p>
+<p><img alt="The spectral display and waterfall" src="../images/spectral_waterfall_panel.png" title="Spectral and Waterfall Display" /></p>
+<h3 id="Primary-Application--display-settings-panel">Display Settings Panel</h3>
+<p>Click the settings icon in the upper-right corner of the spectral display to open the <strong>Display Settings</strong> panel.
+It closes automatically when the mouse leaves it, unless you pin it open with the pin icon. All settings are
+remembered across restarts.</p>
+<p><img alt="The display settings panel" src="../images/spectral_display_settings_full.png" title="Display Settings Panel" /></p>
+<ul>
+<li><strong>Source</strong></li>
+<li><strong>Tuner</strong>: the tuner shown in the display.</li>
+<li><strong>Display</strong></li>
+<li><strong>Spectrum / Waterfall</strong>: show or hide each section.</li>
+<li><strong>Pause</strong>: freezes the waterfall so you can inspect a signal that has already gone by.</li>
+<li><strong>Theme</strong>: the color theme for the spectrum and waterfall, including high-contrast, monochrome and color-blind
+    friendly palettes (Classic, Dark, Medium, Light, Green Phosphor, Amber, Grayscale, High Contrast Dark/Light,
+    Viridis, Cividis, Inferno).</li>
+<li><strong>dB Scale</strong>: shows the decibel scale.</li>
+<li><strong>FFT</strong></li>
+<li><strong>Size</strong>: FFT size and the resulting frequency resolution (Hz per bin). Larger sizes show finer detail but use
+    more CPU.</li>
+<li><strong>Window</strong>: the FFT window function. Some windows reduce "splatter" from strong signals.</li>
+<li><strong>Frame Rate</strong>: spectral updates per second. Lower values use less CPU.</li>
+<li><strong>Averaging</strong>: smooths the spectrum over successive FFTs, from <strong>Fast</strong> (no averaging) to <strong>Slow</strong>.</li>
+<li><strong>Peak Hold</strong>: keeps the peak level of each frequency bin.</li>
+<li><strong>Channels</strong></li>
+<li><strong>Show</strong>: which channel overlays to draw (for example, all channels or only processing channels).</li>
+<li><strong>Hover Details</strong>: shows channel details when you hover over a channel overlay.</li>
+<li><strong>Radio Reference</strong></li>
+<li><strong>Hover Candidates</strong>: shows nearby Radio Reference systems and frequencies when you hover over a signal (see
+    <a href="#Primary-Application--radio-reference-hover-candidates">below</a>).</li>
+<li><strong>Nearby</strong>: how many cached Radio Reference frequencies are within range of your location.</li>
+</ul>
+<h3 id="Primary-Application--spectrum-and-waterfall-context-menu">Spectrum and Waterfall Context Menu</h3>
+<p>Right-click anywhere in the spectrum or waterfall to open the context menu. The items depend on what is under the
+cursor:</p>
+<p><img alt="Right-click menu in the waterfall over a decoding channel" src="../images/waterfall_context_menu.png" title="Waterfall Context Menu" /></p>
+<p><img alt="Right-click menu in the spectrum away from any channel" src="../images/spectral_display_context_menu.png" title="Spectrum Context Menu" /></p>
+<ul>
+<li><strong>View/Edit: <em>channel</em></strong>: opens the channel under the cursor in the <a href="#Playlist-Editor">Playlist Editor</a>.</li>
+<li><strong>Disable: <em>channel</em></strong>: stops a decoding channel.</li>
+<li><strong>Radio Reference</strong>: Radio Reference systems or frequencies near the cursor (premium subscription and a saved
+  location required).</li>
+<li><strong>Zoom</strong>: selects a zoom level.</li>
+<li><strong>Pause Waterfall</strong>: freezes the waterfall.</li>
+</ul>
+<h3 id="Primary-Application--zooming-and-panning">Zooming and Panning</h3>
+<ul>
+<li><strong>Zoom</strong>: scroll the mouse wheel to zoom in and out around the frequency under the mouse.</li>
+<li><strong>Pan</strong>: left-click and drag to scroll across a zoomed display.</li>
+</ul>
+<h3 id="Primary-Application--radio-reference-hover-candidates">Radio Reference Hover Candidates</h3>
+<p>If you have a Radio Reference premium subscription and have set <strong>My Location</strong> (see <a href="#Primary-Application--map">Map</a>), sdrtrunk builds an
+offline cache of nearby Radio Reference data in the background. When <strong>Hover Candidates</strong> is on, hovering over a
+signal shows a card with candidate systems or frequencies near that frequency, ordered by distance from your
+location.</p>
+<h2 id="Primary-Application--audio-playback-panel">Audio Playback Panel</h2>
+<p>The audio panel shows the call that is playing: a single <strong>MONO</strong> channel, or <strong>LEFT</strong> and <strong>RIGHT</strong> channels when
+your audio device is set up for stereo playback. The panel shows the alias of the call that is playing.</p>
+<ul>
+<li><strong>Speaker button</strong>: click to mute or unmute all audio playback. A red, crossed-out speaker means muted.</li>
+<li><strong>M</strong>: shown in a channel when it is muted.</li>
+</ul>
+<p>Right-click the audio panel for the context menu:</p>
+<p><img alt="The audio playback panel context menu" src="../images/audio_playback_context_menu.png" title="Audio Playback Context Menu" /></p>
+<ul>
+<li><strong>Audio Playback Device ...</strong>: opens <a href="#User-Preferences--playback--tones">User Preferences - Playback/Tones</a> to choose
+  the output device.</li>
+<li><strong>Audio Volume</strong>: a volume slider, shown when the audio device supports gain control.</li>
+</ul>
+<h2 id="Primary-Application--now-playing">Now Playing</h2>
+<p>The Now Playing tab lists the channels that are decoding. Select a channel to see its details in the tabs below the
+table. Use <strong>View &gt; Show Now Playing Channel Details</strong> to hide or show those tabs.</p>
+<p><img alt="Now Playing tab" src="../images/now_playing_decoding_channels.png" title="Now Playing - Decoding Channels" /></p>
+<h3 id="Primary-Application--decoding-channels-table">Decoding Channels Table</h3>
+<ul>
+<li><strong>Status</strong>: the state of the channel's decoder.</li>
+<li><strong>ACTIVE</strong>: decoding signaling.</li>
+<li><strong>CALL</strong>: an unencrypted voice call is in progress.</li>
+<li><strong>CONTROL</strong>: decoding a trunked system's control channel.</li>
+<li><strong>DATA</strong>: decoding a data transmission.</li>
+<li><strong>ENCRYPTED</strong>: an encrypted call is in progress.</li>
+<li><strong>FADE</strong>: nothing decoded for the last couple of seconds.</li>
+<li><strong>IDLE</strong>: no activity.</li>
+<li><strong>RESET</strong>: the channel is being reset for reuse.</li>
+<li><strong>TEARDOWN</strong>: a traffic channel's call has ended and the channel is shutting down.</li>
+<li><strong>Decoder</strong>: the protocol decoder, for example <code>P25-1</code> or <code>DMR</code>.</li>
+<li><strong>From</strong>: the calling radio identifier.</li>
+<li><strong>Talker</strong>: the talker alias broadcast by the calling radio, when the system sends one (P25 and DMR).</li>
+<li><strong>Alias</strong> (From): your alias for the calling radio.</li>
+<li><strong>To</strong>: the called talkgroup or radio identifier.</li>
+<li><strong>Alias</strong> (To): your alias for the called identifier.</li>
+<li><strong>Channel</strong>: the logical channel number.</li>
+<li><strong>Frequency</strong>: the channel frequency.</li>
+<li><strong>Channel Name</strong>: the name from the channel configuration. Traffic channels created by trunking decoders show the
+  name of their control channel's configuration, for example <code>T-Control</code>.</li>
+</ul>
+<h3 id="Primary-Application--choosing-table-columns">Choosing Table Columns</h3>
+<p>Click <strong>Columns</strong> (upper-right of the table) to choose which columns are shown. Check or uncheck columns, use
+<strong>Move Up</strong>/<strong>Move Down</strong> to reorder them, or drag column headers in the table. <strong>Reset</strong> restores the default
+layout. The Events and Messages tabs have their own <strong>Columns</strong> buttons.</p>
+<p><img alt="The Now Playing columns editor" src="../images/now_playing_columns_editor.png" title="Now Playing Columns" /></p>
+<h3 id="Primary-Application--details-tab">Details Tab</h3>
+<p>Shows the selected channel's <strong>System</strong>, <strong>Site</strong> and <strong>Channel Name</strong>, and a summary built by the decoder. For
+trunked systems like P25, the summary includes the network (WACN/system/NAC), the current site and its control
+channels, neighbor sites, and active talker aliases. Click <strong>Refresh</strong> to update it.</p>
+<p><img alt="Details tab" src="../images/selected_channel_tabbed_view.png" title="Selected Channel - Details" /></p>
+<h3 id="Primary-Application--events-tab">Events Tab</h3>
+<p>Lists the events decoded on the selected channel, such as calls, registrations, affiliations and data calls.
+To log events to a file, enable event logging in the channel configuration's <a href="#Playlist-Editor--logging-section">Logging</a>
+section.</p>
+<p><img alt="Events tab" src="../images/selected_channel_events_view.png" title="Selected Channel - Events" /></p>
+<ul>
+<li><strong>Filters</strong>: choose which event types are shown. Filters are specific to each protocol.</li>
+<li><strong>Clear</strong>: removes the events from the table.</li>
+<li><strong>History</strong>: how many events are kept in the table.</li>
+<li><strong>Columns</strong>: choose which columns are shown.</li>
+</ul>
+<p>Columns: <strong>Time</strong>, <strong>Duration</strong>, <strong>Event</strong>, <strong>From</strong>, <strong>Talker</strong>, <strong>Alias</strong>, <strong>To</strong>, <strong>Alias</strong>, <strong>Channel</strong>,
+<strong>Frequency</strong> and <strong>Details</strong>. The timestamp format is set in
+<a href="#User-Preferences--channel-events">User Preferences - Channel Events</a>.</p>
+<h3 id="Primary-Application--messages-tab">Messages Tab</h3>
+<p>Lists every message decoded on the selected channel, with <strong>Time</strong>, <strong>Protocol</strong>, <strong>Timeslot</strong> (0 for non-TDMA
+protocols) and <strong>Message</strong>. The <strong>Filters</strong>, <strong>Clear</strong>, <strong>History</strong> and <strong>Columns</strong> controls work the same as in the
+Events tab. To log messages to a file, enable message logging in the channel configuration's
+<a href="#Playlist-Editor--logging-section">Logging</a> section.</p>
+<p><img alt="Messages tab" src="../images/selected_channel_messages_view.png" title="Selected Channel - Messages" /></p>
+<h3 id="Primary-Application--channel-tab">Channel Tab</h3>
+<p>Shows the selected channel's own spectrum and signal quality:</p>
+<ul>
+<li><strong>Channel spectrum</strong>: the channel's narrowband spectrum and waterfall, centered on the channel, with its bandwidth
+  marked. The header shows the tuner PPM, the frequency corrections applied by the decoder, and the tuner, channel and
+  decoder frequency offsets. Click the settings icon to adjust this display.</li>
+<li><strong>Demodulated symbols</strong> (digital decoders): a plot of the demodulated symbols. Tight, well-separated horizontal
+  bands indicate a clean signal. Smeared or overlapping bands indicate a weak signal, interference, simulcast
+  distortion or the wrong modulation setting.</li>
+<li><strong>Audio squelch</strong> (analog decoders such as NBFM): the noise squelch plot and controls. See
+  <a href="#How-To-Guides--how-to-set-up-and-use-nbfm-squelch">How To: Set Up and Use NBFM Squelch</a>.</li>
+</ul>
+<p><img alt="Channel tab showing a P25 channel spectrum and demodulated symbols" src="../images/selected_channel_channel_view.png" title="Selected Channel - Channel" /></p>
+<h2 id="Primary-Application--map">Map</h2>
+<p>The Map tab shows positions reported by radios over GPS-capable protocols (P25, DMR, Fleetsync, Tait, LoJack), plus
+the locations of Radio Reference tower sites.</p>
+<p><img alt="Map tab" src="../images/map_view_tab.png" title="Map" /></p>
+<ul>
+<li><strong>My Location</strong>: your saved location. Radio Reference features use it to sort nearby systems by distance.</li>
+<li><strong>Set Current</strong>: saves the center of the map as your location. You can also right-click the map and choose
+    <strong>Set My Location Here</strong>.</li>
+<li><strong>Center On</strong>: centers the map on your location.</li>
+<li><strong>Zoom</strong>: the map zoom level. You can also zoom with the mouse wheel and pan by dragging.</li>
+<li><strong>Radio Reference Sites</strong>: shows Radio Reference tower sites on the map (premium subscription required). Hover over
+  a site to see its frequencies.</li>
+<li><strong>Tracked entities table</strong>: radios that have reported a position. Select one to see its track.</li>
+<li><strong>Delete / Delete All</strong>: removes the selected or all tracked entities.</li>
+<li><strong>Clear Map</strong>: clears plotted tracks.</li>
+<li><strong>Replot All</strong>: redraws all tracks.</li>
+<li><strong>Follow</strong>: keeps the map centered on the selected entity.</li>
+<li><strong>Track History Length</strong>: how many positions are kept for each track.</li>
+<li><strong>Center on Selection</strong>: centers the map when you select an entity.</li>
+<li><strong>Selected System</strong> and position table: the time, latitude and longitude of each position in the selected track.</li>
+</ul>
+<h2 id="Primary-Application--tuners">Tuners</h2>
+<p>The Tuners tab lists your SDRs, and shows the editor for the selected tuner. See <a href="#Tuners">Tuners &amp; SDRs</a>.</p>
+<h2 id="Primary-Application--playlist-editor">Playlist Editor</h2>
+<p>The <strong>Playlist Editor</strong> tab button opens the <a href="#Playlist-Editor">Playlist Editor</a> window.</p>
+<h2 id="Primary-Application--streaming-status-panel">Streaming Status Panel</h2>
+<p>Turn this panel on with <strong>View &gt; Show Streaming Status</strong>. It shows each enabled streaming configuration and the
+progress of its uploads. Streaming is configured in the <a href="#Streaming">Streaming</a> tab of the Playlist Editor.</p>
+<p><img alt="The streaming status panel" src="../images/streaming_status_panel.png" title="Streaming Status Panel" /></p>
+<ul>
+<li><strong>Stream Type</strong> and <strong>Name</strong>: the configuration.</li>
+<li><strong>Status</strong>: connection status, for example <em>Connected</em>, <em>Disabled</em> or an error.</li>
+<li><strong>Queued</strong>: completed calls waiting to be streamed.</li>
+<li><strong>Streamed/Uploaded</strong>: calls that have been streamed or uploaded.</li>
+<li><strong>Duplicate Rejected</strong>: calls the service rejected as duplicates, for example when another listener already
+  uploaded the same call to Broadcastify Calls.</li>
+<li><strong>Aged Off</strong>: calls dropped because they waited longer than the stream's maximum recording age. This happens when
+  more call audio is assigned to a stream than it can keep up with.</li>
+<li><strong>Upload Error</strong>: calls that failed to upload. Broadcastify can also reject calls when your computer's clock is
+  wrong.</li>
+</ul>
+<h2 id="Primary-Application--resource-status-panel">Resource Status Panel</h2>
+<p>The bar at the bottom of the window shows <strong>CPU</strong> use, <strong>Allocated Memory</strong>, <strong>Used Memory</strong>, and the disk space used
+by <strong>Event Logs</strong> and <strong>Recordings</strong>. Turn it on or off with <strong>View &gt; Show Resource Status</strong>. The event log and
+recording size thresholds are set in <a href="#User-Preferences--directories">User Preferences - Directories</a>.</p>
+<h2 id="Primary-Application--message-recording-viewer">Message Recording Viewer</h2>
+<p><strong>View &gt; Message Recording Viewer (.bits)</strong> opens a viewer for demodulated bitstream recordings (<code>.bits</code> files)
+created with the channel <strong>Demodulated Bitstream</strong> recording option. Each protocol (DMR, NXDN, P25 Phase 1,
+P25 Phase 2) has its own tab. Use <strong>Select...</strong> to open a recording, then <strong>Find</strong> and <strong>Message Filter</strong> to search
+the decoded messages, and the event tables to inspect decoder state and decode events. This tool is mostly useful
+for troubleshooting and for developers.</p>
+<p><img alt="The message recording viewer" src="../images/message_recording_viewer.png" title="Message Recording Viewer" /></p></section><section id="Tuners"><h1 class="chapter">Tuners and SDRs</h1>
+<h3 id="Tuners--supported-sdrs">Supported SDRs</h3>
+<table>
+<thead>
+<tr>
+<th>SDR</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Airspy R1, R2, Mini</td>
+<td>Bias-T supported.</td>
+</tr>
+<tr>
+<td>Airspy Discovery HF+</td>
+<td>Bias-T supported.</td>
+</tr>
+<tr>
+<td>bladeRF</td>
+<td>All models, sample rates up to 122 MHz.</td>
+</tr>
+<tr>
+<td>Funcube Dongle Pro / Pro+</td>
+<td>Bias-T supported.</td>
+</tr>
+<tr>
+<td>HackRF One, Pro, Jawbreaker, RAD1O</td>
+<td></td>
+</tr>
+<tr>
+<td>HydraSDR RFOne</td>
+<td>R828D tuner, up to 10 MHz sample rate, Bias-T.</td>
+</tr>
+<tr>
+<td>LimeSDR</td>
+<td></td>
+</tr>
+<tr>
+<td>RTL-2832 dongles</td>
+<td>E4000, FC0012, FC0013, FC2580, R820T/R820T2 and R828D tuners.</td>
+</tr>
+<tr>
+<td>SDRplay RSP1, RSP1A, RSP1B, RSP2, RSPduo, RSPdx</td>
+<td>Requires the SDRplay API.</td>
+</tr>
+<tr>
+<td>rtl_tcp server</td>
+<td>See <a href="#Tuners--network-tuners-rtl_tcp">Network Tuners</a>.</td>
+</tr>
+<tr>
+<td>Baseband recordings</td>
+<td>sdrtrunk <code>.wav</code> and SDRSharp <code>.iq</code>. See <a href="#Tuners--recording-tuners">Recording Tuners</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Tuners--how-sdrtrunk-uses-tuners">How sdrtrunk Uses Tuners</h3>
+<p>An SDR captures a block of spectrum as wide as its sample rate, and sdrtrunk can decode any number of channels inside
+that block at the same time. sdrtrunk manages your tuners as a pool. When a channel starts, including a traffic
+channel created by a trunking decoder, sdrtrunk finds a tuner that can cover the frequency. Once a tuner is supplying
+channels, sdrtrunk controls its center frequency and keeps all of its channels in range.</p>
+<ul>
+<li><strong>Startup</strong>: sdrtrunk claims every supported SDR it finds, unless you have disabled that SDR.</li>
+<li><strong>Hot-plug</strong>: on Linux and macOS, SDRs plugged in while sdrtrunk is running are detected and added automatically.
+  On Windows, restart sdrtrunk after plugging in a new SDR.</li>
+<li><strong>Disabling</strong>: a disabled SDR stays disabled across restarts. Some RTL-2832 dongles don't report a unique serial
+  number, so moving one to a different USB port can change which dongle the setting applies to.</li>
+<li><strong>Edges and DC spike</strong>: sdrtrunk avoids placing channels at the very edges of a tuner's bandwidth (filter roll-off)
+  and on the center DC spike, where signal quality suffers.</li>
+</ul>
+<h3 id="Tuners--sdr-driver-setup">SDR Driver Setup</h3>
+<p>sdrtrunk uses LibUsb to talk to most SDRs. If your SDR already works with other SDR software on your computer, it
+will usually work with sdrtrunk.</p>
+<p><strong>Windows</strong></p>
+<ul>
+<li>RTL-2832, Airspy, HackRF, HydraSDR and similar USB dongles need the <strong>WinUSB</strong> driver, installed with
+  <a href="https://zadig.akeo.ie/">Zadig</a>. See also <a href="https://www.rtl-sdr.com/tag/zadig/">RTL-SDR's Zadig articles</a>.</li>
+<li>SDRplay RSP devices need the <a href="https://www.sdrplay.com/softwarehome/">SDRplay API</a> (also installed with SDRuno).</li>
+</ul>
+<p><strong>Linux</strong></p>
+<p>Install the udev rules file for each SDR you use into <code>/etc/udev/rules.d/</code>, then reload the rules (or reboot) and
+reconnect the SDR. The rules files are in the sdrtrunk source repository under
+<a href="https://github.com/DSheirer/sdrtrunk/tree/master/src/main/resources">src/main/resources</a>:</p>
+<ul>
+<li><code>52-airspy.rules</code>, <code>52-airspyhf.rules</code></li>
+<li><code>52-hydrasdr.rules</code></li>
+<li><code>53-hackrf.rules</code></li>
+<li><code>65-limesdr.rules</code></li>
+<li><code>88-nuand-bladerf.rules</code></li>
+<li><code>funcube-dongle.rules</code></li>
+<li><code>rtl-sdr.rules</code></li>
+</ul>
+<p>Make sure the user account that runs sdrtrunk is allowed to access the devices (usually the <code>plugdev</code> group).</p>
+<p>SDRplay RSP devices need the <a href="https://www.sdrplay.com/api/">SDRplay API</a>.</p>
+<p><strong>macOS</strong></p>
+<p>USB SDRs normally work without extra drivers. SDRplay RSP devices need the <a href="https://www.sdrplay.com/api/">SDRplay API</a>.
+See the <a href="#FAQ--how-can-i-use-sdrplay-receivers-on-macos">FAQ</a> if sdrtrunk doesn't find your RSP device.</p>
+<h3 id="Tuners--tuners-tab">Tuners Tab</h3>
+<p>The <strong>Tuners</strong> tab in the main window lists your tuners. Select a tuner to open its editor on the right.</p>
+<p><img alt="Tuners tab with a HydraSDR selected" src="../images/tuner_manager.png" title="Tuners Tab" /></p>
+<h4 id="Tuners--tuner-table">Tuner Table</h4>
+<ul>
+<li><strong>Status</strong>: <strong>Enabled</strong> (in use), <strong>Disabled</strong> (turned off by you), or <strong>Error</strong> (a problem must be fixed before
+  the tuner can be used).</li>
+<li><strong>Class</strong>: the tuner family, for example RTL-2832, Airspy or HydraSDR.</li>
+<li><strong>Type</strong>: the specific model or tuner chip.</li>
+<li><strong>Frequency</strong>: the current center frequency.</li>
+<li><strong>Channels</strong>: how many channels the tuner is supplying. <strong>(LOCKED)</strong> means the tuner is supplying channels, so its
+  frequency and sample rate can't be changed until those channels stop.</li>
+</ul>
+<p>Buttons below the table:</p>
+<ul>
+<li><strong>Add Recording Tuner</strong>: adds a baseband recording as a tuner. See <a href="#Tuners--recording-tuners">Recording Tuners</a>.</li>
+<li><strong>Add Network Tuner</strong>: adds an rtl_tcp server as a tuner. See <a href="#Tuners--network-tuners-rtl_tcp">Network Tuners</a>.</li>
+<li><strong>Remove Tuner</strong>: removes the selected recording or network tuner.</li>
+</ul>
+<h4 id="Tuners--tuner-editor">Tuner Editor</h4>
+<p><img alt="Tuner editor buttons" src="../images/tuner_editor_buttons.png" title="Tuner Editor Buttons" /></p>
+<ul>
+<li><strong>Tuner</strong> and <strong>Status</strong>: the selected tuner and its serial number.</li>
+<li><strong>Info</strong>: shows information about the device.</li>
+<li><strong>Enable / Disable</strong>: turns sdrtrunk's use of the tuner on or off. The setting is saved.</li>
+<li><strong>Record</strong>: starts or stops a wideband baseband recording of the tuner. While recording, the editor shows the file
+  size and path. Recordings roll over to a new file at 4 GB. See <a href="#Tuners--recording-tuners">Recording Tuners</a>.</li>
+<li><strong>View Spectrum</strong>: shows this tuner in the main window's spectral display.</li>
+<li><strong>New Spectrum Display</strong>: opens this tuner in a separate spectrum window. You can open several windows for the same
+  tuner, each zoomed to a different area.</li>
+<li><strong>Restart Tuner</strong>: shown only when the tuner has an <strong>Error</strong> status. It tries to restart the tuner.</li>
+</ul>
+<h4 id="Tuners--frequency-ppm-and-sample-rate">Frequency, PPM and Sample Rate</h4>
+<p><img alt="Tuner frequency control, PPM and sample rate" src="../images/tuner_frequency_control.png" title="Tuner Frequency Control" /></p>
+<ul>
+<li><strong>Frequency (MHz)</strong>: the center frequency.
+  <strong>Minimum</strong> and <strong>Maximum</strong> show the tuning range. You can tune manually only when the tuner isn't supplying
+  channels. The message <em>Channel(s) active - frequency and sample rate controls are locked</em> tells you it is.</li>
+<li><strong>PPM</strong>: frequency error correction in parts-per-million. See <a href="#Tuners--calibrating-tuner-ppm">Calibrating Tuner PPM</a>.</li>
+<li><strong>Average Channel Error</strong>: the average frequency error measured by the decoders that support auto-PPM.</li>
+<li><strong>Enable decoder(s) to auto-adjust PPM</strong>: see <a href="#Tuners--auto-adjust-ppm">Auto-Adjust PPM</a>.</li>
+<li><strong>Sample Rate</strong>: the tuner's sample rate, which sets how much spectrum it covers. Higher sample rates cover more
+  channels but need more CPU and USB bandwidth.</li>
+</ul>
+<h4 id="Tuners--tuner-specific-controls">Tuner-Specific Controls</h4>
+<p>Below the common controls, each tuner type has its own controls, such as gain mode and gain stages (LNA, mixer, IF,
+master/linearity/sensitivity), AGC, <strong>Bias-T</strong> power for an external amplifier, and clock settings. See
+<a href="#Tuners--calibrating-tuner-gain">Calibrating Tuner Gain</a>.</p>
+<h3 id="Tuners--recording-tuners">Recording Tuners</h3>
+<p>A recording tuner plays back a wideband baseband recording as if it were a live tuner. You can decode channels from
+it, view its spectrum, and set up new channels offline. This is useful to capture an event and decode it later,
+or to troubleshoot a decoding problem.</p>
+<ul>
+<li><strong>Create a recording</strong>: click <strong>Record</strong> in a tuner's editor. The file format (sdrtrunk <code>.wav</code> or SDRSharp <code>.iq</code>) is
+  set in <a href="#User-Preferences--record">User Preferences - Record</a>.</li>
+<li><strong>Add a recording tuner</strong>: click <strong>Add Recording Tuner</strong> and select the file. sdrtrunk reads the center frequency
+  from the file name; enter it yourself if it can't. The recording tuner stays available across restarts until you
+  remove it.</li>
+<li><strong>Supported formats</strong>: baseband recordings made by sdrtrunk (WAV, 16-bit I/Q) and SDRSharp <code>.iq</code> recordings.</li>
+</ul>
+<h3 id="Tuners--network-tuners-rtl_tcp">Network Tuners (rtl_tcp)</h3>
+<p>sdrtrunk can use an SDR attached to another computer through an <strong>rtl_tcp</strong> server.</p>
+<p><img alt="The Add Network Tuner dialog" src="../images/add_network_tuner_dialog.png" title="Add Network Tuner" /></p>
+<ol>
+<li>Start <code>rtl_tcp</code> on the computer that has the SDR. For example: <code>rtl_tcp -a 0.0.0.0 -p 1234</code>.</li>
+<li>In sdrtrunk's <strong>Tuners</strong> tab, click <strong>Add Network Tuner</strong>.</li>
+<li>Select the <strong>Type</strong> (<code>rtl-tcp</code>), and enter the server's <strong>Host</strong>, <strong>Port</strong> and an initial <strong>Frequency (Hz)</strong>.</li>
+<li>Click <strong>Add</strong>. The network tuner appears in the tuner table and can be used like a local tuner.</li>
+</ol>
+<p>Network bandwidth limits the usable sample rate. A reliable wired network connection is recommended.</p>
+<h3 id="Tuners--preferred-tuners">Preferred Tuners</h3>
+<p>In a channel configuration, you can choose a <strong>Preferred Tuner</strong> for that channel (see
+<a href="#Playlist-Editor--source-section">Playlist Editor - Source Section</a>). sdrtrunk uses that tuner if it is available and
+can cover the channel's frequency. Otherwise, it picks another tuner.</p>
+<h3 id="Tuners--calibrating-sdr-tuners">Calibrating SDR Tuners</h3>
+<p><strong>Calibrate every tuner before you try to decode signals.</strong> Frequency error and badly set gain are the most common
+causes of poor decoding.</p>
+<h4 id="Tuners--calibrating-tuner-ppm">Calibrating Tuner PPM</h4>
+<p>Inexpensive SDRs have oscillator error that shifts every frequency slightly, and the error changes as the SDR warms
+up. To correct it:</p>
+<ol>
+<li>Click <strong>View Spectrum</strong> to show the tuner in the main window.</li>
+<li>Let the SDR run for a few minutes so its temperature stabilizes.</li>
+<li>Tune to a strong signal with a known, accurate frequency, in the same band you plan to decode. US NOAA weather
+   radio (162.400 to 162.550 MHz) and P25 control channels are good references. The signal doesn't need to be in the
+   center of the display.</li>
+<li>Zoom in (mouse wheel) until you can clearly read the signal against the frequency scale.</li>
+<li>Adjust <strong>PPM</strong> up or down until the signal is centered on its known frequency.</li>
+</ol>
+<p>You can also adjust PPM while channels are decoding, if signals drift away from their channel overlays.</p>
+<h4 id="Tuners--auto-adjust-ppm">Auto-Adjust PPM</h4>
+<p>Digital decoders such as P25 and DMR measure their channel's frequency error. With <strong>Enable decoder(s) to auto-adjust PPM</strong>
+checked, sdrtrunk averages these measurements and adjusts the tuner's PPM periodically to keep it calibrated.
+Auto-PPM only works if the tuner is calibrated well enough for the decoder to lock onto the signal in the first place,
+so calibrate manually first.</p>
+<h4 id="Tuners--calibrating-tuner-gain">Calibrating Tuner Gain</h4>
+<p>Too little gain hides weak signals. Too much gain overloads the SDR, raises the noise floor and creates false signals.
+To set gain:</p>
+<ol>
+<li>Turn off automatic gain and set the gain controls to their minimum.</li>
+<li>Watch the spectral display while you slowly increase gain.</li>
+<li>Keep increasing gain while the signals rise above the <strong>noise floor</strong> (the baseline level where there are no
+   signals).</li>
+<li>Stop when the noise floor starts rising along with the signals. Back off a step if strong signals start
+   producing spurious signals elsewhere in the spectrum.</li>
+</ol>
+<h3 id="Tuners--sdrplay-rsp-tuners">SDRplay RSP Tuners</h3>
+<h4 id="Tuners--setting-gain-on-rsp-tuners">Setting Gain on RSP Tuners</h4>
+<p>SDRplay recommends turning on <strong>AGC</strong> and setting the gain to <strong>maximum</strong>. If the overload indicator flashes, lower the
+gain one step at a time until it stops.</p>
+<h4 id="Tuners--sdrplay-rspduo">SDRplay RSPduo</h4>
+<p>The RSPduo can run as a single tuner (up to 10 MHz sample rate) or as two tuners (each up to 2 MHz). Choose the mode in
+<a href="#User-Preferences--tuners">User Preferences - Tuners</a> (<strong>SDRPlay RSPduo Selection Mode</strong>), or from the RSPduo tuner
+editor. Restart sdrtrunk after changing it.</p>
+<ul>
+<li><strong>Single Tuner 1</strong> or <strong>Single Tuner 2</strong>: one tuner, using either antenna port.</li>
+<li><strong>Dual Tuner</strong>: both tuners.</li>
+</ul>
+<h4 id="Tuners--sdrplay-on-macos">SDRplay on macOS</h4>
+<p>See the <a href="#FAQ--how-can-i-use-sdrplay-receivers-on-macos">FAQ</a>.</p>
+<h3 id="Tuners--troubleshooting">Troubleshooting</h3>
+<h4 id="Tuners--dropped-samples-at-high-sample-rates-airspy-hydrasdr-and-others">Dropped Samples at High Sample Rates (Airspy, HydraSDR and others)</h4>
+<p>Running a USB SDR at a high sample rate (for example, 10 MHz) can exceed what some CPU, USB port or hub combinations
+can sustain. When samples are dropped, the waterfall shows horizontal lines extending out from signals, and decoding
+suffers. In this screenshot, the lines from the signal at 451.250 MHz are caused by dropped samples:</p>
+<p><img alt="Waterfall showing horizontal lines caused by dropped samples" src="../images/airspy_dropped_samples.png" title="Dropped Samples" /></p>
+<p>The same computer and Airspy, plugged into a USB port that can sustain the full 10 MHz sample rate:</p>
+<p><img alt="Waterfall with no dropped samples" src="../images/airspy_full_sample_rate.png" title="No Dropped Samples" /></p>
+<p>You can confirm dropped samples with the Airspy command-line tool <code>airspy_rx</code>. In the first run below, the Airspy is on
+an unpowered USB 3 hub and averages 9.9767 MSPS (about 23,000 samples dropped per second). In the second run, it is
+plugged directly into the computer and delivers the full 10.0 MSPS:</p>
+<p><img alt="airspy_rx console output comparing a USB hub and a direct USB port" src="../images/airspy_rx_console_test.png" title="airspy_rx Test" /></p>
+<p><strong>Fixes:</strong></p>
+<ul>
+<li>Try each USB port on your computer to find one that sustains the full sample rate.</li>
+<li>Use a powered USB hub, or a dedicated USB add-in card.</li>
+<li>Lower the sample rate.</li>
+<li>An older or slower computer may not be able to keep up at the highest sample rates.</li>
+</ul></section><section id="Playlist-Editor"><h1 class="chapter">Playlist Editor</h1>
+<p>The playlist editor is where you set up everything that sdrtrunk decodes. A <strong>playlist</strong> is a file that holds your
+channel configurations, aliases and streaming configurations. The editor has five tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Purpose</th>
+<th>Documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Playlists</strong></td>
+<td>Create, copy and select playlists.</td>
+<td><a href="#Playlist-Editor--playlists">Playlists</a> (this page)</td>
+</tr>
+<tr>
+<td><strong>Channels</strong></td>
+<td>Create channel configurations, choose decoders, start and stop decoding.</td>
+<td><a href="#Playlist-Editor--channels">Channels</a> (this page)</td>
+</tr>
+<tr>
+<td><strong>Aliases</strong></td>
+<td>Name talkgroups and radios, and control listening, recording, streaming and actions.</td>
+<td><a href="#Aliases">Aliases</a></td>
+</tr>
+<tr>
+<td><strong>Streaming</strong></td>
+<td>Set up audio streaming services.</td>
+<td><a href="#Streaming">Streaming</a></td>
+</tr>
+<tr>
+<td><strong>Radio Reference</strong></td>
+<td>Import systems, talkgroups and channels from RadioReference.com.</td>
+<td><a href="#Radio-Reference">Radio Reference</a></td>
+</tr>
+</tbody>
+</table>
+<p>For step-by-step instructions, see the <a href="#How-To-Guides">How-To Guides</a>.</p>
+<h3 id="Playlist-Editor--opening-the-playlist-editor">Opening the Playlist Editor</h3>
+<p>Open the playlist editor from <strong>View &gt; Playlist Editor</strong>, or by clicking the <strong>Playlist Editor</strong> tab in the main
+window.</p>
+<p><img alt="Opening the playlist editor from the View menu" src="../images/access_playlist_editor.png" title="Opening the Playlist Editor" /></p>
+<h3 id="Playlist-Editor--playlists">Playlists</h3>
+<p>The <strong>Playlists</strong> tab lists the playlist files that sdrtrunk knows about. Only one playlist is active at a time. A
+check mark in the <strong>Selected</strong> column marks the active playlist. The first time you run sdrtrunk, it creates
+<code>default.xml</code> in the playlist folder.</p>
+<p><img alt="Playlists tab" src="../images/playlists_editor.png" title="Playlists" /></p>
+<ul>
+<li><strong>Select</strong>: makes the selected playlist active. All decoding channels stop, the current playlist is unloaded, and
+  the selected playlist is loaded.</li>
+<li><strong>New</strong>: creates a new, empty playlist.</li>
+<li><strong>Add</strong>: adds an existing playlist file from any folder.</li>
+<li><strong>Remove</strong>: removes the playlist from this list. The file is <strong>not</strong> deleted.</li>
+<li><strong>Clone</strong>: makes a copy of the selected playlist under a new name.</li>
+<li><strong>Delete</strong>: removes the playlist from the list <strong>and deletes the file</strong>.</li>
+</ul>
+<p><strong>Tip:</strong> clone your playlist before making big changes, so that you have a backup. See
+<a href="#How-To-Guides--how-to-create-a-copy-of-your-playlist">How To: Create a Copy of Your Playlist</a>.</p>
+<h3 id="Playlist-Editor--channels">Channels</h3>
+<p>A channel configuration contains everything needed to decode a channel: labels, frequencies, the decoder and its
+settings, the alias list, and logging and recording options.</p>
+<p><img alt="Channels tab" src="../images/channel_editor.png" title="Channels" /></p>
+<h4 id="Playlist-Editor--channel-table">Channel Table</h4>
+<ul>
+<li><strong>Search</strong>: filters the table by system, site, name or protocol.</li>
+<li><strong>View Channels</strong>: <strong>All</strong> channels, only channels that are <strong>Playing</strong>, or only <strong>Auto-Start</strong> channels.</li>
+<li>Columns: <strong>System</strong>, <strong>Site</strong>, <strong>Name</strong>, <strong>Frequency</strong>, <strong>Protocol</strong>, <strong>Playing</strong> (check mark while decoding),
+  <strong>Auto-Start</strong> and <strong>Alias List</strong>.</li>
+</ul>
+<p>Buttons:</p>
+<ul>
+<li><strong>New</strong>: creates a channel. Choose the decoder from the menu. <strong>P25 Phase 2</strong> has a submenu: <em>Trunked System - FDMA
+  Phase 1 Control Channel</em>, <em>Trunked System - TDMA Phase 2 Control Channel</em>, or <em>Individual Phase 2 Channel</em>.</li>
+<li><strong>Clone</strong>: copies the selected channel, for example to add another frequency with the same settings.</li>
+<li><strong>Delete</strong>: deletes the selected channel. If it's decoding, you are asked to stop it first.</li>
+</ul>
+<p><img alt="The New channel menu" src="../images/channel_new_menu.png" title="New Channel Menu" /></p>
+<h4 id="Playlist-Editor--channel-configuration-editor">Channel Configuration Editor</h4>
+<p>Select a channel in the table to edit it in the lower panel.</p>
+<ul>
+<li><strong>System</strong>: an optional system label, used to group channels. Channels that monitor different sites of the same
+  system should use the <strong>same</strong> system name. Duplicate call detection depends on it (see
+  <a href="#User-Preferences--call-management">User Preferences - Call Management</a>).</li>
+<li><strong>Site</strong>: an optional site label.</li>
+<li><strong>Name</strong>: the channel name.</li>
+<li><strong>Auto-Start</strong>: starts the channel automatically when sdrtrunk starts.</li>
+<li><strong>Start Order</strong>: the order in which auto-start channels start.</li>
+<li><strong>Alias List</strong>: the alias list used for this channel's calls and events. See <a href="#Aliases">Aliases</a>.</li>
+<li><strong>New Alias List</strong>: creates a new alias list and selects it.</li>
+<li><strong>Play / Stop</strong>: starts or stops decoding.</li>
+<li><strong>Save</strong>: saves your changes.</li>
+<li><strong>Reset</strong>: discards your unsaved changes.</li>
+</ul>
+<h4 id="Playlist-Editor--source-section">Source Section</h4>
+<ul>
+<li><strong>Frequency (MHz)</strong> or <strong>Frequencies (MHz)</strong>: the channel frequency, for example <code>460.5</code>. Trunking decoders (P25,
+  DMR, NXDN, MPT-1327) accept several frequencies. Click <strong>Add</strong> for another field, and <strong>Remove</strong> to delete one.
+  List the control channel and its alternates, and sdrtrunk moves through them until it finds an active control
+  channel.</li>
+<li><strong>Frequency Rotation Delay (ms)</strong>: how long sdrtrunk stays on each listed frequency before moving to the next
+  while looking for an active channel.</li>
+<li><strong>Preferred Tuner</strong>: optionally, the tuner to use for this channel. It is used when it is available and can cover
+  the frequency. Otherwise, another tuner is used.</li>
+</ul>
+<h4 id="Playlist-Editor--decoder-section">Decoder Section</h4>
+<p>The decoder section depends on the protocol you chose for the channel.</p>
+<h5 id="Playlist-Editor--common-settings-for-digital-voice-decoders-p25-dmr-nxdn">Common Settings for Digital Voice Decoders (P25, DMR, NXDN)</h5>
+<ul>
+<li><strong>Max Traffic Channels</strong>: the maximum number of traffic channels the decoder may create at once. Raise it up to the
+  number of channels at the site if your computer can handle the extra processing.</li>
+<li><strong>Ignore Data Calls</strong>: don't create traffic channels for data calls.</li>
+<li><strong>Ignore Encrypted Calls</strong>: don't create a traffic channel when the call grant says the call is encrypted.</li>
+<li><strong>AMBE/IMBE Audio</strong>:</li>
+<li><strong>Comfort Noise Volume</strong>: the level of comfort noise inserted during silent audio frames, from 0.0 (none) to 1.0.</li>
+<li><strong>Tone Volume</strong>: the volume of decoded tones (DTMF, Knox and other tone frames), from 0.0 (none) to 1.0.</li>
+<li><strong>AGC</strong>: automatic gain control to even out call audio volume.</li>
+<li><strong>Use Legacy Tone Levels</strong>: uses the tone levels from earlier sdrtrunk versions.</li>
+</ul>
+<p>Digital voice needs the <a href="#User-Preferences--jmbe-audio-library">JMBE audio library</a>.</p>
+<h5 id="Playlist-Editor--p25-phase-1">P25 Phase 1</h5>
+<p>Use this decoder for P25 Phase 1 conventional channels and trunked control channels, <strong>including P25 Phase 2 systems
+that use an FDMA (Phase 1) control channel</strong>. sdrtrunk follows Phase 2 traffic channels automatically.</p>
+<ul>
+<li><strong>Modulation</strong>: <strong>C4FM</strong> for repeaters and non-simulcast trunked systems. <strong>LSM</strong> for simulcast trunked systems.</li>
+</ul>
+<h5 id="Playlist-Editor--p25-phase-2">P25 Phase 2</h5>
+<p>Use this decoder for P25 systems with a TDMA (Phase 2) control channel, or to monitor one Phase 2 traffic channel.</p>
+<ul>
+<li><strong>WACN</strong>, <strong>System</strong> and <strong>NAC</strong>: needed only to decode an <em>individual</em> Phase 2 channel. When sdrtrunk follows calls
+  from a control channel, it detects these values automatically.</li>
+</ul>
+<p><img alt="P25 Phase 2 decoder" src="../images/channel_editor_p25p2.png" title="P25 Phase 2 Decoder" /></p>
+<h5 id="Playlist-Editor--dmr">DMR</h5>
+<p><img alt="DMR decoder" src="../images/channel_editor_dmr.png" title="DMR Decoder" /></p>
+<ul>
+<li><strong>Ignore CRC Checksums (RAS)</strong>: for systems that use Restricted Access System (RAS) CRC masking.</li>
+<li><strong>Use Compressed Talkgroups</strong>: only for Hytera Tier III trunked systems.</li>
+<li><strong>Logical Channel Number (LCN) to Frequency Map</strong>: required for Connect Plus and Tier III systems that don't
+  broadcast actual frequencies. Each entry maps an <strong>LCN</strong> to a <strong>Frequency</strong> (the <strong>IDs (TS1/TS2)</strong> column shows the
+  logical slot numbers). Use <strong>Add</strong> and <strong>Delete</strong> to edit the map.</li>
+</ul>
+<h5 id="Playlist-Editor--nxdn">NXDN</h5>
+<p><img alt="NXDN decoder" src="../images/channel_editor_nxdn.png" title="NXDN Decoder" /></p>
+<ul>
+<li><strong>Mode</strong>: <strong>4800</strong> or <strong>9600</strong> baud, or <strong>TYPE D</strong>.</li>
+<li><strong>Talker Alias Encoding</strong>: the character set used for talker aliases, for example UTF-8 (Latin/English) or BIG5
+  (Taiwan).</li>
+<li><strong>Channel to Frequency Map</strong>: optional channel number to downlink frequency map for channel-mode systems. Leave it
+  empty for Direct Frequency Access (DFA) systems.</li>
+</ul>
+<h5 id="Playlist-Editor--nbfm">NBFM</h5>
+<p><img alt="NBFM decoder" src="../images/channel_editor_nbfm.png" title="NBFM Decoder" /></p>
+<ul>
+<li><strong>Channel Bandwidth</strong>: 7.5, 12.5 or 25.0 kHz. Most modern channels are 12.5 kHz.</li>
+<li><strong>De-emphasis</strong>: restores flat audio from a pre-emphasized FM signal.</li>
+<li><strong>High-pass Audio Filter (300 Hz)</strong>: removes DC offset and sub-audible signaling (CTCSS/DCS tones) from the audio.</li>
+<li><strong>Automatic Level Control</strong>: tries to make each transmission the same volume.</li>
+<li><strong>Talkgroup To Assign</strong>: a talkgroup number (1 to 65,535) attached to every call on this channel, so that you can
+  use aliases to record and stream NBFM audio. See
+  <a href="#How-To-Guides--how-to-use-aliases-with-the-nbfm-decoder">How To: Use Aliases with the NBFM Decoder</a>.</li>
+<li><strong>Squelch Decoder Type</strong>: <strong>None</strong>, <strong>CTCSS</strong> or <strong>DCS</strong>. With CTCSS or DCS, choose the tone or code. Audio passes
+  only when the matching tone or code is present.</li>
+</ul>
+<p>NBFM uses a noise squelch that you adjust in the main window's <strong>Channel</strong> tab. See
+<a href="#How-To-Guides--how-to-set-up-and-use-nbfm-squelch">How To: Set Up and Use NBFM Squelch</a>.</p>
+<h5 id="Playlist-Editor--am">AM</h5>
+<p><img alt="AM decoder" src="../images/channel_editor_am.png" title="AM Decoder" /></p>
+<ul>
+<li><strong>Channel Bandwidth</strong>: 3.0 to 25.0 kHz.</li>
+<li><strong>Squelch Threshold</strong>: the signal level (dB) that opens the squelch.</li>
+<li><strong>Squelch Auto-Track</strong>: adjusts the squelch threshold automatically to follow the noise floor.</li>
+<li><strong>Talkgroup To Assign</strong>: a talkgroup number attached to every call, for use with aliases.</li>
+</ul>
+<h5 id="Playlist-Editor--mpt-1327">MPT-1327</h5>
+<p><img alt="MPT-1327 decoder" src="../images/channel_editor_mpt1327.png" title="MPT-1327 Decoder" /></p>
+<ul>
+<li><strong>Channel Map</strong>: the channel number to frequency map for the system.</li>
+<li><strong>Channel Map Editor</strong>: create or edit channel maps. See the <a href="#FAQ--how-do-i-recover-the-channel-map-for-an-mpt-1327-system">FAQ</a>
+  for help working out an unknown channel map.</li>
+<li><strong>Max Traffic Channels</strong>: see above.</li>
+<li><strong>Call Timeout Seconds</strong>: the maximum time a traffic channel stays open. A traffic channel normally closes when the
+  system signals the end of the call. This timeout closes it if that signaling is missed.</li>
+</ul>
+<h5 id="Playlist-Editor--ltr-and-ltr-net">LTR and LTR-Net</h5>
+<p><img alt="LTR decoder" src="../images/channel_editor_ltr.png" title="LTR Decoder" /></p>
+<ul>
+<li><strong>Direction</strong>: <strong>OSW</strong> decodes the repeater output (repeater to radios, the default). <strong>ISW</strong> decodes the repeater
+  input (radios to repeater).</li>
+</ul>
+<h5 id="Playlist-Editor--passport">Passport</h5>
+<p>The Passport decoder has no extra settings.</p>
+<h4 id="Playlist-Editor--additional-decoders-section">Additional Decoders Section</h4>
+<p>Additional decoders decode digital bursts carried in the audio of an analog channel. They are available on NBFM, LTR
+and LTR-Net channels:</p>
+<ul>
+<li><strong>Digital Coded Squelch (DCS)</strong>: decodes DCS codes (NBFM).</li>
+<li><strong>Fleetsync II</strong>: ANI, status and GPS bursts.</li>
+<li><strong>LJ1200 173.075</strong>: LoJack bursts on 173.075 MHz (NBFM).</li>
+<li><strong>MDC1200</strong>: MDC-1200 ANI bursts.</li>
+<li><strong>Tait 1200</strong>: Tait GPS bursts (NBFM).</li>
+</ul>
+<h4 id="Playlist-Editor--logging-section">Logging Section</h4>
+<p>Event and message logs are written to the event log folder (<strong>View &gt; Channel Event Log Files</strong>).</p>
+<p><img alt="Logging and recording sections" src="../images/channel_editor_logging_recording.png" title="Logging and Recording" /></p>
+<ul>
+<li><strong>Call Events</strong>: logs the events shown in the Now Playing <strong>Events</strong> tab.</li>
+<li><strong>Decoded Messages</strong>: logs the messages shown in the Now Playing <strong>Messages</strong> tab.</li>
+<li><strong>Traffic Channel Call Events</strong> / <strong>Traffic Channel Decoded Messages</strong>: the same, for traffic channels created by
+  this channel.</li>
+</ul>
+<h4 id="Playlist-Editor--recording-section">Recording Section</h4>
+<p><strong>Call audio recording is controlled by aliases, not here.</strong> See <a href="#How-To-Guides--how-to-record-audio">How To: Record Audio</a>.
+These options record data for troubleshooting and analysis:</p>
+<ul>
+<li><strong>Baseband I/Q (.wav)</strong>: the channel's raw I/Q samples.</li>
+<li><strong>Demodulated Bitstream (.bits)</strong>: the demodulated bits (digital decoders). Open them with the
+  <a href="#Primary-Application--message-recording-viewer">Message Recording Viewer</a>.</li>
+<li><strong>MBE Audio CODEC Frames (.mbe)</strong>: the IMBE/AMBE voice frames in JSON format (digital voice decoders).</li>
+<li><strong>Traffic Channel ...</strong>: the same recordings for traffic channels created by this channel.</li>
+</ul>
+<hr />
+<p>The Aliases, Streaming and Radio Reference documentation used to be on this page. It now has its own pages:
+<a href="#Aliases">Aliases</a>, <a href="#Streaming">Streaming</a>, <a href="#Radio-Reference">Radio Reference</a> and <a href="#How-To-Guides">How-To Guides</a>.</p></section><section id="Aliases"><h1 class="chapter">Aliases</h1>
+<p>Radio protocols identify talkgroups, radios and other entities with numbers. An <strong>alias</strong> gives one or more of these
+identifiers a name, color and icon. More importantly, aliases control what sdrtrunk does with the matching calls:</p>
+<ul>
+<li><strong>Listen</strong>: whether the call audio is played, and its <strong>priority</strong>.</li>
+<li><strong>Record</strong>: whether the call audio is recorded.</li>
+<li><strong>Stream</strong>: which streaming services the call audio is sent to.</li>
+<li><strong>Actions</strong>: beep, play an audio clip or run a script when the alias is active.</li>
+</ul>
+<p>You'll find aliases in the <strong>Aliases</strong> tab of the <a href="#Playlist-Editor">Playlist Editor</a>.</p>
+<h3 id="Aliases--alias-lists">Alias Lists</h3>
+<p>Aliases are organized into <strong>alias lists</strong>. Each channel configuration selects one alias list, and the channel uses
+the aliases in that list for its calls and events. Usually you create one alias list per radio system and select it in
+every channel configuration for that system (for example, each site of a trunked system).</p>
+<p>When aliases don't seem to work, check first that the channel's <strong>Alias List</strong> matches the alias list that holds your
+aliases.</p>
+<h3 id="Aliases--view-by-alias">View By: Alias</h3>
+<p>This view lists the aliases in an alias list and edits the selected alias.</p>
+<p><img alt="View By Alias editor" src="../images/view_by_alias_editor.png" title="View By: Alias" /></p>
+<h4 id="Aliases--alias-table-and-buttons">Alias Table and Buttons</h4>
+<ul>
+<li><strong>Alias List</strong>: the alias list to show.</li>
+<li><strong>New Alias List / Rename Alias List / Delete Alias List</strong>: manage alias lists.</li>
+<li><strong>Search</strong>: filters by alias name or group.</li>
+<li>Table columns: <strong>Alias</strong>, <strong>Group</strong>, <strong>Color</strong>, <strong>Icon</strong>, <strong>Listen</strong> (shows the priority, or <em>Default</em>),
+  <strong>Record</strong>, <strong>Stream</strong>, <strong>IDs</strong> (number of identifiers) and <strong>Error</strong> (configuration problems).</li>
+<li><strong>New</strong>: creates an alias.</li>
+<li><strong>Clone</strong>: copies the selected alias. Useful as a template.</li>
+<li><strong>Move To</strong>: moves the selected alias(es) to another alias list.</li>
+<li><strong>Delete</strong>: deletes the selected alias(es). Use Shift or Ctrl with the mouse to select several.</li>
+</ul>
+<h4 id="Aliases--general-settings">General Settings</h4>
+<ul>
+<li><strong>Alias</strong>: the alias name.</li>
+<li><strong>Group</strong>: an optional group label, useful for searching and sorting.</li>
+<li><strong>Listen</strong>: plays this alias's call audio when on. Turn it off to mute the alias.</li>
+<li><strong>Priority</strong>: playback priority, from 1 (highest) to 99. When several calls are active, higher-priority calls play
+  first and can interrupt lower-priority calls. Aliases without a priority use the default (lowest) priority.</li>
+<li><strong>Record</strong>: records this alias's call audio.</li>
+<li><strong>Color</strong>: the color used to show the alias name.</li>
+<li><strong>Icon</strong>: an icon shown next to the alias. See <a href="#Icon-Manager">Icon Manager</a>.</li>
+<li><strong>Save / Reset</strong>: save or discard your changes.</li>
+</ul>
+<h4 id="Aliases--identifiers">Identifiers</h4>
+<p>Click <strong>Add Identifier</strong>, choose the protocol and identifier type, then enter the value. An alias can have any number of
+identifiers. Select an identifier to edit it, or click <strong>Delete Identifier</strong> to remove it.</p>
+<ul>
+<li><strong>Talkgroup</strong> and <strong>Talkgroup Range</strong>: a talkgroup or a range of talkgroups. Usually the <em>To</em> identifier of a call.</li>
+<li><strong>Radio ID</strong> and <strong>Radio ID Range</strong>: one radio or a range of radios. Usually the <em>From</em> identifier of a call.</li>
+<li><strong>Fully Qualified Radio / Fully Qualified Talkgroup</strong> (P25): a radio or talkgroup from another P25 system, written
+  as <code>WACN.SYSTEM.ID</code>. Use these for roaming users that appear through an ISSI connection, so they aren't confused
+  with local identifiers that have the same number.</li>
+<li><strong>User Status / Unit Status</strong>: numeric status values sent by radios. The meaning of each value is set by the system
+  operator. For example, if status 1 means <em>Need Assistance</em>, create an alias with a User Status of 1 and a Beep
+  action.</li>
+<li><strong>Tone Sequence</strong> (P25 Phase 2 and DMR AMBE audio): a sequence of tones, such as two-tone paging, Knox tones or DTMF
+  digits. Each tone has a minimum duration in 20 ms units, and a tone must last at least that long to match. The
+  alias matches when the tones appear in the call in that order. For example, a tone-out of 875 Hz followed by
+  1250 Hz can trigger an action, as can a user dialing 555-1212.</li>
+<li><strong>LoJack Function and ID</strong>: LoJack functions and identifiers from the LJ1200 decoder.</li>
+<li><strong>Site</strong>: a site identifier.</li>
+<li>Protocol-specific identifiers: <strong>Digital Coded Squelch (DCS)</strong> codes, <strong>ESN</strong>, <strong>Fleetsync</strong>, <strong>LTR-Net UID</strong>,
+  <strong>MDC-1200</strong>, <strong>MPT-1327</strong>, <strong>Passport MIN</strong>, and <strong>NXDN Type-D</strong> radio IDs, talkgroups and ranges.</li>
+</ul>
+<h4 id="Aliases--streaming">Streaming</h4>
+<p>Choose the streams that receive this alias's call audio. Select a stream in the <strong>Available</strong> list and click <strong>&gt;</strong> to
+move it to <strong>Selected</strong>. Click <strong>&lt;</strong> to remove it. Create streams in the <a href="#Streaming">Streaming</a> tab.</p>
+<p><img alt="Alias streaming section" src="../images/alias_editor_streaming.png" title="Alias Streaming" /></p>
+<ul>
+<li><strong>Stream this Alias as Talkgroup</strong>: replaces the talkgroup value with this number when the call is streamed. Use it
+  to keep calls apart when several conventional channels use the same talkgroup value (for example, talkgroup 1). See
+  <a href="#How-To-Guides--how-to-broadcastify-calls---manage-talkgroup-collisions-across-conventional-channels">How To: Broadcastify Calls - Talkgroup Collisions</a>.</li>
+</ul>
+<h4 id="Aliases--actions">Actions</h4>
+<p>Actions run when the alias is active in a call or decoded event. Click <strong>Add Action</strong> and choose a type:</p>
+<p><img alt="Alias actions section" src="../images/alias_editor_actions.png" title="Alias Actions" /></p>
+<ul>
+<li><strong>Beep</strong>: beeps the computer.</li>
+<li><strong>Audio Clip</strong>: plays an audio file.</li>
+<li><strong>Script</strong>: runs a script or program. You decide what it does.</li>
+</ul>
+<p>Each action has an interval:</p>
+<ul>
+<li><strong>Once</strong>: runs once, and not again until sdrtrunk restarts.</li>
+<li><strong>Once, Reset After Delay</strong>: runs once, then can run again after the delay.</li>
+<li><strong>Until Dismissed</strong>: repeats until you click <strong>OK</strong> in the dialog that appears.</li>
+</ul>
+<p>Click <strong>Test</strong> to try the action.</p>
+<h3 id="Aliases--view-by-identifier">View By: Identifier</h3>
+<p>This view lists the identifiers of one type (for example, talkgroups) in an alias list, and shows which alias each
+belongs to. Use it to find duplicate or missing identifiers.</p>
+<p><img alt="View By Identifier" src="../images/view_by_alias_identifier.png" title="View By: Identifier" /></p>
+<ul>
+<li><strong>Alias List</strong>: the alias list to show.</li>
+<li><strong>Identifier Type</strong>: the type of identifier to list.</li>
+<li><strong>View Alias</strong>: opens the selected identifier's alias in the <strong>View By: Alias</strong> editor.</li>
+</ul>
+<h3 id="Aliases--view-by-record">View By: Record</h3>
+<p>A quick way to turn recording on or off for many aliases.</p>
+<p><img alt="View By Record" src="../images/view_by_alias_record.png" title="View By: Record" /></p>
+<ul>
+<li><strong>Alias List</strong>: the alias list to show.</li>
+<li><strong>Search</strong>: filters both lists by alias name or group.</li>
+<li><strong>Don't Record Audio</strong> and <strong>Record Audio</strong>: select alias(es) and use the arrow buttons to move them between the
+  lists. <strong>&gt;&gt;</strong> and <strong>&lt;&lt;</strong> move everything. Use Shift or Ctrl with the mouse to select several aliases.</li>
+</ul></section><section id="Streaming"><h1 class="chapter">Streaming</h1>
+<p>sdrtrunk can send decoded call audio to online services and to your own streaming servers. Streaming works per
+<strong>alias</strong>: you create a streaming configuration, then select the aliases whose calls should be sent to it.</p>
+<p>Streaming is set up in the <strong>Streaming</strong> tab of the <a href="#Playlist-Editor">Playlist Editor</a>, and monitored in the main
+window's <a href="#Primary-Application--streaming-status-panel">Streaming Status Panel</a>.</p>
+<h3 id="Streaming--supported-services">Supported Services</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Kind</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Broadcastify Call</strong></td>
+<td>Call upload</td>
+<td>Uploads each call to <a href="https://www.broadcastify.com/calls/">Broadcastify Calls</a>. Needs an API key and system ID.</td>
+</tr>
+<tr>
+<td><strong>Broadcastify Feed</strong></td>
+<td>Live audio stream</td>
+<td>Streams to your Broadcastify feed. Log in to Radio Reference first so your feeds appear in the <strong>New</strong> menu.</td>
+</tr>
+<tr>
+<td><strong>Rdio Scanner</strong></td>
+<td>Call upload</td>
+<td>Uploads calls to an <a href="https://github.com/chuot/rdio-scanner">Rdio Scanner</a> server.</td>
+</tr>
+<tr>
+<td><strong>Thinline Radio</strong></td>
+<td>Call upload</td>
+<td>Uploads completed calls to a Thinline Radio server.</td>
+</tr>
+<tr>
+<td><strong>OpenMHz</strong></td>
+<td>Call upload</td>
+<td>Uploads calls to <a href="https://openmhz.com">OpenMHz</a> or your own trunk-server.</td>
+</tr>
+<tr>
+<td><strong>Icecast 2 (v2.4+)</strong></td>
+<td>Live audio stream</td>
+<td>Icecast HTTP streaming.</td>
+</tr>
+<tr>
+<td><strong>Icecast (v2.3)</strong></td>
+<td>Live audio stream</td>
+<td>Older Icecast TCP protocol.</td>
+</tr>
+<tr>
+<td><strong>Shoutcast v1.x / v2.x</strong></td>
+<td>Live audio stream</td>
+<td>Shoutcast servers.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Call upload</strong> services receive each call as a separate recording, with its talkgroup, radio and timestamp.
+<strong>Live audio</strong> streams play calls one after another as a continuous audio stream.</p>
+<h3 id="Streaming--streaming-tab">Streaming Tab</h3>
+<p><img alt="Streaming tab" src="../images/streaming_configuration.png" title="Streaming Tab" /></p>
+<p>The table lists your streaming configurations, with <strong>Enabled</strong>, <strong>Name</strong>, <strong>Format</strong>, <strong>Stream Status</strong> and
+<strong>Last Error</strong>.</p>
+<ul>
+<li><strong>New</strong>: creates a configuration. Choose the service type from the menu.</li>
+<li><strong>Delete</strong>: deletes the selected configuration.</li>
+<li><strong>Refresh</strong>: refreshes the stream status.</li>
+</ul>
+<p><img alt="The New streaming configuration menu" src="../images/streaming_new_menu.png" title="New Streaming Configuration" /></p>
+<h3 id="Streaming--configuration-editor">Configuration Editor</h3>
+<p>The <strong>Configuration</strong> tab below the table edits the selected stream. The fields depend on the service:</p>
+<ul>
+<li><strong>Format</strong>: the service type (read-only).</li>
+<li><strong>Enabled</strong>: turns the stream on. An enabled stream connects when sdrtrunk starts and stays connected.</li>
+<li><strong>Name</strong>: a unique name for the stream. It appears in the alias editor's streaming lists.</li>
+<li><strong>Server / Host / URL</strong>, <strong>Port</strong>, <strong>Mount Point</strong>: where to connect (live audio streams and self-hosted services).</li>
+<li><strong>User Name / Password</strong>: credentials for live audio streams. <strong>Show</strong> reveals the password.</li>
+<li><strong>API Key</strong> and <strong>System ID</strong> (or <strong>System Short Name</strong> for OpenMHz): your account details for call-upload
+  services.</li>
+<li><strong>Feed ID</strong>: your Broadcastify feed ID.</li>
+<li><strong>Max Recording Age (seconds)</strong>: calls waiting in the queue longer than this are dropped ("aged off"). This keeps a
+  busy stream current instead of falling further behind.</li>
+<li><strong>Delay (seconds)</strong>: an optional delay before calls are streamed.</li>
+<li><strong>Inline Metadata</strong>, <strong>Description</strong>, <strong>Genre</strong>, <strong>URL</strong>: stream metadata for Icecast/Shoutcast.</li>
+<li><strong>Send Periodic Keep-Alive</strong> and <strong>Ping Interval</strong> (Broadcastify Calls): periodically tell the service that your
+  uploader is online.</li>
+<li><strong>Test Connection</strong> (where available): checks your settings with the service.</li>
+<li><strong>Verbose Logging</strong>: writes extra detail to the application log for troubleshooting.</li>
+<li><strong>Save / Reset</strong>: save or discard your changes.</li>
+</ul>
+<p><strong>Keep your credentials private.</strong> API keys, passwords and feed details are stored in your playlist file. Don't post
+your playlist file or screenshots of these fields publicly.</p>
+<h3 id="Streaming--aliases-editor">Aliases Editor</h3>
+<p>The <strong>Aliases</strong> tab below the table shows which aliases are sent to the selected stream.</p>
+<p><img alt="Streaming aliases editor" src="../images/streaming_alias_selection.png" title="Streaming - Aliases" /></p>
+<ul>
+<li><strong>Search</strong>: filters both lists by alias list, group or alias name.</li>
+<li><strong>Available</strong>: aliases not sent to this stream.</li>
+<li><strong>Selected</strong>: aliases sent to this stream.</li>
+<li>Use the arrow buttons to move selected aliases between the lists. <strong>&gt;&gt;</strong> and <strong>&lt;&lt;</strong> move everything. Use Shift or
+  Ctrl with the mouse to select several.</li>
+</ul>
+<p>You can also choose streams for one alias in its own <a href="#Aliases--streaming">Streaming</a> section.</p>
+<h3 id="Streaming--setup-guides">Setup Guides</h3>
+<ul>
+<li><a href="#How-To-Guides--how-to-set-up-an-audio-stream">How To: Set Up an Audio Stream (Icecast/Shoutcast)</a></li>
+<li><a href="#How-To-Guides--how-to-set-up-broadcastify-calls">How To: Set Up Broadcastify Calls</a></li>
+<li><a href="#How-To-Guides--how-to-set-up-a-broadcastify-feed">How To: Set Up a Broadcastify Feed</a></li>
+<li><a href="#How-To-Guides--how-to-set-up-rdio-scanner-streaming">How To: Set Up Rdio Scanner Streaming</a></li>
+<li><a href="#How-To-Guides--how-to-set-up-thinline-radio-streaming">How To: Set Up Thinline Radio Streaming</a></li>
+<li><a href="#How-To-Guides--how-to-set-up-openmhz-streaming">How To: Set Up OpenMHz Streaming</a></li>
+<li><a href="#How-To-Guides--how-to-assign-aliases-to-an-audio-stream">How To: Assign Aliases to an Audio Stream</a></li>
+<li><a href="#How-To-Guides--how-to-broadcastify-calls---manage-talkgroup-collisions-across-conventional-channels">How To: Broadcastify Calls - Manage Talkgroup Collisions Across Conventional Channels</a></li>
+<li>For duplicate calls and patch groups, see <a href="#User-Preferences--call-management">User Preferences - Call Management</a>.</li>
+</ul></section><section id="Radio-Reference"><h1 class="chapter">Radio Reference</h1>
+<p>The <strong>Radio Reference</strong> tab of the <a href="#Playlist-Editor">Playlist Editor</a> connects sdrtrunk to the
+<a href="https://www.radioreference.com">RadioReference.com</a> database of radio systems. You can import trunked systems,
+sites, talkgroups and agency channels directly into your playlist.</p>
+<p><strong>A <a href="https://www.radioreference.com/premium/">Radio Reference premium subscription</a> is required.</strong></p>
+<p>With a premium subscription and a saved location, sdrtrunk also builds an offline cache of nearby Radio Reference
+data. It uses the cache to show candidate systems on the <a href="#Primary-Application--radio-reference-hover-candidates">spectral display</a>
+and tower sites on the <a href="#Primary-Application--map">map</a>.</p>
+<h3 id="Radio-Reference--login">Login</h3>
+<p>Click <strong>Login</strong> in the upper-right corner of the Radio Reference tab.</p>
+<p><img alt="Radio Reference login dialog" src="../images/radio_reference_login.png" title="Radio Reference Login" /></p>
+<ul>
+<li><strong>User Name</strong> and <strong>Password</strong>: your RadioReference.com account.</li>
+<li><strong>Show</strong>: shows or hides the password.</li>
+<li><strong>Store Login Credentials</strong>: saves your user name and password so that sdrtrunk logs in automatically at startup.
+  <strong>Warning:</strong> the credentials are stored unencrypted in your local user profile.</li>
+<li><strong>Test Connection</strong>: checks the login and premium subscription. A green check mark means success.</li>
+<li><strong>OK / Cancel</strong>: log in, or close the dialog without changes.</li>
+</ul>
+<p>Once you're logged in, your <strong>User Name</strong> and subscription <strong>Expires</strong> date appear at the top of the tab.</p>
+<h3 id="Radio-Reference--overview-and-search-filters">Overview and Search Filters</h3>
+<p><img alt="Radio Reference tab" src="../images/radio_reference_overview.png" title="Radio Reference" /></p>
+<ul>
+<li><strong>My Location</strong>: your saved location, used to sort nearby systems by distance. You can set it on the
+  <a href="#Primary-Application--map">Map</a>.</li>
+<li><strong>Country</strong>, <strong>State</strong> and <strong>County</strong>: search filters. Changing one updates the choices in the next. Your last
+  selections are restored the next time you open the editor.</li>
+<li><strong>Result tabs</strong>: <strong>County Trunked Systems</strong>, <strong>State Trunked Systems</strong>, <strong>County Agencies</strong>, <strong>State Agencies</strong> and
+  <strong>National Agencies</strong>. The number in each tab shows how many results it has.</li>
+</ul>
+<h3 id="Radio-Reference--trunked-systems">Trunked Systems</h3>
+<p>In a trunked systems tab, choose a <strong>System</strong>. Supported protocols have a green check mark. Unsupported protocols
+have a red circle-slash.</p>
+<p><img alt="System list with supported protocols marked" src="../images/radio_reference_supported_systems.png" title="Supported Systems" /></p>
+<p>The <strong>Protocol</strong> and <strong>Voice</strong> fields describe the selected system. Below them are the <strong>System View</strong> and
+<strong>Talkgroup View</strong> tabs.</p>
+<h4 id="Radio-Reference--system-view">System View</h4>
+<p>The system view lists the system's sites and creates channel configurations for them.</p>
+<p><img alt="System view with a site selected" src="../images/radio_reference_system_view.png" title="System View" /></p>
+<ul>
+<li><strong>Sites table</strong>: <strong>System</strong>, <strong>RFSS</strong>, <strong>Site</strong>, <strong>County</strong> and <strong>Name</strong>. Select a site to see its frequencies.</li>
+<li><strong>Frequencies table</strong>: the site's frequencies, with <strong>Type</strong> (<strong>Control</strong>, <strong>Alt Control</strong> or traffic) and <strong>LCN</strong>.</li>
+</ul>
+<p><strong>Create Channel Configuration(s)</strong> (sdrtrunk fills in suggested values for the selected site):</p>
+<ul>
+<li><strong>Frequencies</strong>:</li>
+<li><strong>Control</strong>: the control channel only.</li>
+<li><strong>Control &amp; Alternates</strong>: the control channel and the alternate control channels. sdrtrunk rotates through
+    them to find the active control channel.</li>
+<li><strong>Selected</strong>: the frequencies you selected in the table (Shift/Ctrl-click to select several).</li>
+<li><strong>All</strong>: every frequency.</li>
+<li><strong>Configurations</strong>: <strong>Single</strong> creates one channel configuration with all of the selected frequencies. <strong>For Each
+  Frequency</strong> creates one configuration per frequency.</li>
+<li><strong>Control</strong> (P25): <strong>FDMA Phase 1</strong> or <strong>TDMA Phase 2</strong> control channel.</li>
+<li><strong>System</strong>, <strong>Site</strong>, <strong>Name</strong>: labels for the new channel configuration.</li>
+<li><strong>Alias List</strong>: the alias list for the channel. <strong>New Alias List</strong> creates one. Use the same alias list that you
+  import talkgroups into.</li>
+<li><strong>Create Channel Configuration</strong>: creates the configuration in the <strong>Channels</strong> tab.</li>
+<li><strong>Go To Channel Editor</strong>: when checked, opens the new channel in the <strong>Channels</strong> tab after creating it.</li>
+</ul>
+<h4 id="Radio-Reference--talkgroup-view">Talkgroup View</h4>
+<p>The talkgroup view lists the system's talkgroups and creates aliases for them.</p>
+<p><img alt="Talkgroup view" src="../images/radio_reference_talkgroup_view.png" title="Talkgroup View" /></p>
+<ul>
+<li><strong>Import To Alias List</strong>: the alias list that receives new aliases. It should be the alias list that your channel
+  configuration uses. <strong>New Alias List</strong> creates one.</li>
+<li><strong>Set Encrypted Talkgroups To Muted</strong>: imports encrypted talkgroups with <strong>Listen</strong> turned off.</li>
+<li><strong>Import All Talkgroups</strong>: creates aliases for every talkgroup that doesn't already have one in the alias list.</li>
+<li><strong>Search</strong> and <strong>Category</strong>: filter the talkgroup table.</li>
+<li><strong>Talkgroup table</strong>: <strong>Talkgroup</strong>, <strong>Description</strong>, and <strong>Alias</strong> (your alias for that talkgroup, if any).</li>
+</ul>
+<p>Select a talkgroup to see its <strong>Radio Reference Talkgroup Details</strong> (<strong>Talkgroup</strong>, <strong>Alpha Tag</strong>, <strong>Description</strong>,
+<strong>Mode</strong>):</p>
+<p><img alt="Creating an alias for one talkgroup" src="../images/radio_reference_talkgroup_editor.png" title="Talkgroup Alias Editor" /></p>
+<ul>
+<li>If the talkgroup has no alias, <strong>Create Talkgroup Alias</strong> appears. Edit the alias <strong>Name</strong> and <strong>Group</strong>, then click
+  <strong>Create Talkgroup Alias</strong>.</li>
+<li>If the talkgroup already has an alias, <strong>View/Edit Alias</strong> opens it in the <a href="#Aliases">Aliases</a> tab.</li>
+</ul>
+<h3 id="Radio-Reference--agencies">Agencies</h3>
+<p>The <strong>County</strong>, <strong>State</strong> and <strong>National Agencies</strong> tabs list conventional (non-trunked) channels used by agencies.</p>
+<p><img alt="Agency view" src="../images/radio_reference_agencies.png" title="Agencies" /></p>
+<ol>
+<li>Select an agency in the list at the top.</li>
+<li>Narrow the channel list with <strong>Category</strong> and <strong>Sub-Category</strong>. The table shows each channel's <strong>Description</strong>,
+   <strong>Frequency</strong> and <strong>Mode</strong>.</li>
+<li>Select a channel. <strong>Radio Reference Details</strong> shows its <strong>Alpha Tag</strong>, <strong>Tone</strong> (CTCSS/DCS), <strong>Mode</strong> and
+   <strong>Frequency</strong>.</li>
+<li>Under <strong>Create Channel Configuration</strong>, review the <strong>System</strong> (defaults to the category), <strong>Site</strong> (defaults to the
+   sub-category), <strong>Name</strong> (defaults to the alpha tag) and <strong>Decoder</strong> (chosen from the channel's mode).</li>
+<li>Check <strong>View Channel Editor After Create</strong> to open the new channel, then click <strong>Create</strong>.</li>
+</ol>
+<p>Step-by-step guides:</p>
+<ul>
+<li><a href="#How-To-Guides--how-to-log-in-to-radio-reference">How To: Log In to Radio Reference</a></li>
+<li><a href="#How-To-Guides--how-to-search-radio-reference">How To: Search Radio Reference</a></li>
+<li><a href="#How-To-Guides--how-to-import-trunked-systems-from-radio-reference">How To: Import Trunked Systems</a></li>
+<li><a href="#How-To-Guides--how-to-import-talkgroups-from-radio-reference">How To: Import Talkgroups</a></li>
+<li><a href="#How-To-Guides--how-to-import-agency-channels-from-radio-reference">How To: Import Agency Channels</a></li>
+</ul></section><section id="User-Preferences"><h1 class="chapter">User Preferences</h1>
+<p>Open the User Preferences editor from <strong>View &gt; User Preferences</strong>. Settings are grouped by category in the tree on the
+left. Changes take effect right away unless a setting says that a restart is required.</p>
+<h3 id="User-Preferences--application">Application</h3>
+<h4 id="User-Preferences--general">General</h4>
+<p><img alt="Application - General" src="../images/user_preferences_application.png" title="Application - General" /></p>
+<ul>
+<li><strong>Enable Diagnostic Monitoring</strong>: turns on application health monitoring. sdrtrunk watches for problems such as
+  blocked processing threads and writes diagnostic details to the application log. These details help the developer
+  find problems, so leave this on.</li>
+<li><strong>Channel Auto-Start Timeout</strong>: when a playlist has auto-start channels, sdrtrunk counts down this many seconds
+  before starting them, so that you can cancel the auto-start.</li>
+</ul>
+<h4 id="User-Preferences--appearance">Appearance</h4>
+<p><img alt="Application - Appearance" src="../images/user_preferences_appearance.png" title="Application - Appearance" /></p>
+<ul>
+<li><strong>Theme</strong>: the application theme: <strong>Light</strong>, <strong>Dark</strong>, <strong>Nord</strong>, <strong>Dracula</strong>, <strong>Solarized Light</strong>,
+  <strong>Solarized Dark</strong>, <strong>Material Deep Ocean</strong> or <strong>Arc Dark</strong>.</li>
+<li><strong>Use Complementary Alias Colors</strong>: for dark themes only. Alias colors that are hard to read on a dark background
+  are replaced with a complementary color.</li>
+<li><strong>GUI Scale</strong>: scales the size of all user interface components. Takes effect immediately. <strong>Reset</strong> returns to
+  100%.</li>
+</ul>
+<p>The spectral display and waterfall have their own color themes. See
+<a href="#Primary-Application--display-settings-panel">Primary Application - Display Settings Panel</a>.</p>
+<h3 id="User-Preferences--audio">Audio</h3>
+<h4 id="User-Preferences--call-management">Call Management</h4>
+<p>Settings for duplicate calls and patch group streaming.</p>
+<p><img alt="Audio - Call Management" src="../images/user_preferences_audio_duplicate_calls.png" title="Audio - Call Management" /></p>
+<p><strong>Duplicate Call Detection.</strong> When you monitor several sites or control channels of the same trunked system (for
+example, a P25 network), the same call is often broadcast on every site that has a participating radio, so sdrtrunk
+decodes it more than once. Duplicate call detection compares calls on channels that share the <strong>same System name</strong>
+in their channel configuration. It flags all but one copy as duplicates.</p>
+<ul>
+<li><strong>Talkgroup</strong>: detects duplicates by matching talkgroup or patch group values. This is the usual method.</li>
+<li><strong>Radio ID</strong>: detects duplicates by matching the calling radio ID. Use with care: a radio dispatching to two
+  talkgroups at the same time can cause one of those calls to be flagged as a duplicate.</li>
+</ul>
+<p><strong>Duplicate Call Suppression.</strong> What to suppress for calls flagged as duplicates:</p>
+<ul>
+<li><strong>Listening</strong>: don't play duplicate audio.</li>
+<li><strong>Recording</strong>: don't record duplicate audio.</li>
+<li><strong>Streaming</strong>: don't stream duplicate audio.</li>
+</ul>
+<p><strong>Patch Group Streaming.</strong> How a patch group call is streamed:</p>
+<ul>
+<li><strong>Patch Group</strong>: stream the call once, using the patch group identifier.</li>
+<li><strong>Individual Talkgroups</strong>: stream the call once for each talkgroup or radio in the patch. This can send the same
+  audio several times, so be careful which aliases you assign to each stream.</li>
+</ul>
+<h4 id="User-Preferences--mp3">MP3</h4>
+<p>Settings for converting audio to MP3, used for MP3 recordings and streaming.</p>
+<p><img alt="Audio - MP3" src="../images/user_preferences_audio_mp3.png" title="Audio - MP3" /></p>
+<ul>
+<li><strong>Normalize Audio Before Encoding</strong>: evens out the audio volume before encoding.</li>
+<li><strong>(LAME) Encoder Setting</strong>: the MP3 encoding mode and bit rate, for example <em>CBR - Constant Bit Rate 16 kbps</em>.</li>
+<li><strong>Input Audio Sample Rate</strong>: the sample rate sent to the encoder. sdrtrunk produces audio at 8 kHz. Any other value
+  is resampled first, which uses more CPU.</li>
+</ul>
+<h4 id="User-Preferences--playback--tones">Playback / Tones</h4>
+<p>The audio output device, and short tones inserted into playback.</p>
+<p><img alt="Audio - Playback/Tones" src="../images/user_preferences_audio_output_tones.png" title="Audio - Playback/Tones" /></p>
+<ul>
+<li><strong>Audio Playback Device</strong>: the device used for playback, and whether it's used in mono or stereo. sdrtrunk uses
+  the system default device, which is right for most computers. Click <strong>Test</strong> to play a test tone on the selected
+  device.</li>
+<li><strong>Audio Playback Insert Tones</strong>: short tones played to mark playback events:</li>
+<li><strong>Start Tone</strong>: before each call.</li>
+<li><strong>Drop Tone - Do Not Monitor</strong>: when a call is dropped because its alias is set to not listen.</li>
+<li>For each tone, choose the <strong>Frequency</strong> and <strong>Volume</strong>, and click <strong>Test</strong> to hear it.</li>
+</ul>
+<h4 id="User-Preferences--record">Record</h4>
+<p><img alt="Audio - Record" src="../images/user_preferences_audio_record.png" title="Audio - Record" /></p>
+<ul>
+<li><strong>Audio Recording Format</strong>: <strong>MP3</strong> or <strong>WAVE</strong> for call audio recordings.</li>
+<li><strong>Baseband I/Q Recording Format</strong>: the file format for tuner and channel baseband recordings: <strong>sdrtrunk (.wav)</strong>
+  or <strong>SDRSharp (.iq)</strong>. Both can be played back as <a href="#Tuners--recording-tuners">recording tuners</a>.</li>
+</ul>
+<h3 id="User-Preferences--cpu">CPU</h3>
+<h4 id="User-Preferences--vector-calibration">Vector Calibration</h4>
+<p>sdrtrunk can use your CPU's SIMD (Single Instruction, Multiple Data) instructions, through the Java Vector API, to
+run several calculations at once. This can make some signal processing several times faster. SIMD support differs
+between CPUs, and sometimes the plain (scalar) code is faster. So sdrtrunk benchmarks each implementation on your
+computer and uses the fastest one.</p>
+<p><img alt="CPU - Vector Calibration" src="../images/user_preferences_cpu_vector_calibration.png" title="CPU - Vector Calibration" /></p>
+<p>Calibration runs automatically the first time you start sdrtrunk, and again when a new release adds calibrations.</p>
+<ul>
+<li><strong>Enable SIMD Vector Operations</strong>: uses SIMD when your CPU supports it. Calibration must have been run.</li>
+<li><strong>Don't Show Calibration Dialog When New Calibrations Are Available</strong>: stops calibration from running
+  automatically at startup.</li>
+<li><strong>Calibrations To Perform</strong>: how many calibrations are waiting to run.</li>
+<li><strong>Calibrate</strong>: runs the waiting calibrations.</li>
+<li><strong>Reset All Calibrations</strong>: clears all calibration results so that they run again.</li>
+</ul>
+<h3 id="User-Preferences--decoder">Decoder</h3>
+<h4 id="User-Preferences--jmbe-audio-library">JMBE Audio Library</h4>
+<p>P25, DMR and NXDN digital voice needs the JMBE audio library to turn IMBE/AMBE voice frames into audio. The library
+isn't included in the sdrtrunk bundle, but sdrtrunk can download its source code and build it for you.</p>
+<p><img alt="Decoder - JMBE Audio Library" src="../images/user_preferences_jmbe.png" title="Decoder - JMBE Audio Library" /></p>
+<ul>
+<li><strong>Current Version</strong>: the version of the library in use.</li>
+<li><strong>File</strong>: the library file in use.</li>
+<li><strong>Create Library</strong>: downloads the JMBE source code and builds the library. Shown when no library is installed.</li>
+<li><strong>Check For Library Update</strong>: checks for a newer JMBE version and offers to build it.</li>
+<li><strong>Select...</strong>: selects a JMBE library file that you built yourself.</li>
+<li><strong>Reset</strong>: clears the selected library.</li>
+<li><strong>Alert when decoder requires missing JMBE library</strong>: warns you when you start a digital voice channel without the
+  library.</li>
+</ul>
+<h3 id="User-Preferences--display">Display</h3>
+<h4 id="User-Preferences--channel-events">Channel Events</h4>
+<p><img alt="Display - Channel Events" src="../images/user_preferences_channel_events.png" title="Display - Channel Events" /></p>
+<ul>
+<li><strong>Timestamp Format</strong>: the timestamp format used in the Now Playing <strong>Events</strong> tab.</li>
+</ul>
+<h4 id="User-Preferences--talkgroup--radio-id">Talkgroup &amp; Radio ID</h4>
+<p>How talkgroups and radio IDs are displayed for each protocol.</p>
+<p><img alt="Display - Talkgroup &amp; Radio ID" src="../images/user_preferences_talkgroup_radio_format.png" title="Display - Talkgroup &amp; Radio ID" /></p>
+<ul>
+<li><strong>Display Format</strong>:</li>
+<li><strong>Decimal</strong>: base 10.</li>
+<li><strong>Hexadecimal</strong>: base 16.</li>
+<li><strong>Formatted</strong>: the format normally used for that protocol's identifiers.</li>
+<li><strong>Fixed Width</strong>: pads values with leading zeros so that every value has the same number of digits.</li>
+</ul>
+<h3 id="User-Preferences--file-storage">File Storage</h3>
+<h4 id="User-Preferences--directories">Directories</h4>
+<p>Where sdrtrunk stores its files.</p>
+<p><img alt="File Storage - Directories" src="../images/user_preferences_file_directories.png" title="File Storage - Directories" /></p>
+<ul>
+<li><strong>Application Root</strong>: the parent folder of all the other folders (default <code>SDRTrunk</code> in your home folder).
+  Changing it moves the default location of every folder below, though each folder can still be set on its own.</li>
+<li><strong>Application Logs</strong>: application log files.</li>
+<li><strong>Configuration</strong>: configuration files.</li>
+<li><strong>Event Logs</strong>: channel event and message logs.</li>
+<li><strong>JMBE Libraries</strong>: where the JMBE library is built and looked for at startup.</li>
+<li><strong>Playlists</strong>: playlist files.</li>
+<li><strong>Recordings</strong>: call audio, tuner and channel baseband, bitstream and MBE recordings.</li>
+<li><strong>Screen Captures</strong>: screenshots.</li>
+<li><strong>Streaming</strong>: temporary files for calls waiting to be streamed.</li>
+</ul>
+<p>Click <strong>Change...</strong> to choose another folder, or <strong>Reset</strong> to restore the default.</p>
+<p><strong>File storage usage monitoring</strong>: the maximum size thresholds (MB) used to monitor the <strong>Event Logs</strong> and
+<strong>Recordings</strong> folders. Usage is shown in the <a href="#Primary-Application--resource-status-panel">Resource Status Panel</a>.</p>
+<h3 id="User-Preferences--source">Source</h3>
+<h4 id="User-Preferences--tuners">Tuners</h4>
+<p><img alt="Source - Tuners" src="../images/user_preferences_tuner_channelizer.png" title="Source - Tuners" /></p>
+<ul>
+<li><strong>Channelizer Type</strong>: how sdrtrunk extracts channels from a tuner's wideband samples. Restart sdrtrunk after
+  changing it.</li>
+<li><strong>Polyphase</strong> (default): processes every channel in the tuner's bandwidth at once. More efficient when you're
+    decoding 3 or more channels.</li>
+<li><strong>Heterodyne</strong>: processes each channel on demand. Can work better on computers with limited resources that
+    decode only a few channels, but its filters are less sharp, so strong adjacent channels can bleed through.</li>
+<li><strong>SDRPlay RSPduo Selection Mode</strong>: <strong>Single Tuner 1</strong>, <strong>Single Tuner 2</strong> or <strong>Dual Tuner</strong>. Restart sdrtrunk
+  after changing it. See <a href="#Tuners--sdrplay-rspduo">Tuners - SDRplay RSPduo</a>.</li>
+</ul></section><section id="Icon-Manager"><h1 class="chapter">Icon Manager</h1>
+<p>Open the Icon Manager from <strong>View &gt; Icon Manager</strong>.</p>
+<p>You can assign an icon to an <a href="#Aliases">alias</a>. The icon appears next to the alias name in the Now Playing view and in
+the alias editor. sdrtrunk includes a set of standard icons, and you can add your own.</p>
+<p><img alt="The Icon Manager" src="../images/icon_manager.png" title="Icon Manager" /></p>
+<h3 id="Icon-Manager--icon-table">Icon Table</h3>
+<ul>
+<li><strong>Type</strong>:</li>
+<li><strong>Standard</strong>: an icon included with sdrtrunk.</li>
+<li><strong>Custom</strong>: an icon you added.</li>
+<li><strong>Default</strong>: the icon used for aliases that don't specify one.</li>
+<li><strong>Icon</strong>: the image.</li>
+<li><strong>Name</strong>: the name you choose in the alias editor's <strong>Icon</strong> list.</li>
+</ul>
+<h3 id="Icon-Manager--buttons">Buttons</h3>
+<ul>
+<li><strong>Add</strong>: adds a custom icon.</li>
+<li><strong>Edit</strong>: edits a custom icon. Standard icons can't be edited.</li>
+<li><strong>Delete</strong>: deletes a custom icon. Standard icons can't be deleted.</li>
+<li><strong>Set As Default</strong>: makes the selected icon the default icon.</li>
+</ul>
+<h3 id="Icon-Manager--add-or-edit-a-custom-icon">Add or Edit a Custom Icon</h3>
+<p>Click <strong>Add</strong> or <strong>Edit</strong> to open the editor:</p>
+<p><img alt="Adding a custom icon" src="../images/icon_manager_add_icon.png" title="Add or Edit an Icon" /></p>
+<ul>
+<li><strong>Name</strong>: the name shown when you choose an icon for an alias.</li>
+<li><strong>File</strong>: selects the image file.</li>
+<li><strong>Save</strong>: saves the icon.</li>
+<li><strong>Cancel</strong>: closes the editor without saving.</li>
+</ul>
+<h3 id="Icon-Manager--icon-image-formats">Icon Image Formats</h3>
+<p>Several image formats work, but <strong>PNG with a transparent background</strong> looks best, because it blends in with the rest of
+the display. Use a small image, roughly the height of a table row.</p></section><section id="How-To-Guides"><h1 class="chapter">How-To Guides</h1>
+<p>Step-by-step instructions for common tasks. In each guide, the numbered steps match the numbered callouts in the
+screenshot.</p>
+<hr />
+<h3 id="How-To-Guides--playlists--channels">Playlists &amp; Channels</h3>
+<h4 id="How-To-Guides--how-to-create-a-copy-of-your-playlist">How To: Create a Copy of Your Playlist</h4>
+<p>Make a backup copy of your playlist before making big changes, or to experiment.</p>
+<ol>
+<li>Click the <strong>Playlists</strong> tab.</li>
+<li>Select the playlist you want to copy.</li>
+<li>Click <strong>Clone</strong> and enter a file name for the copy.</li>
+<li>To use the copy, select it and click <strong>Select</strong>.</li>
+</ol>
+<p><img alt="How to create a playlist copy" src="../images/how_to_create_playlist_copy.png" title="Create a Playlist Copy" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-set-up-a-channel">How To: Set Up a Channel</h4>
+<p>You need at least one working, calibrated tuner, and the channel's frequency and protocol.</p>
+<ol>
+<li>Click the <strong>Channels</strong> tab.</li>
+<li>Click <strong>New</strong> and choose the decoder (protocol). The new channel is added to the table and selected.</li>
+<li>Enter a <strong>Name</strong> (and optionally a <strong>System</strong> and <strong>Site</strong>).</li>
+<li>In the <strong>Source</strong> section, enter the <strong>Frequency</strong> in MHz, for example <code>460.5</code>.</li>
+<li>In the <strong>Decoder</strong> section, adjust the protocol settings if needed. See
+   <a href="#Playlist-Editor--decoder-section">Playlist Editor - Decoder Section</a>.</li>
+<li>Click <strong>Save</strong>.</li>
+<li>Click <strong>Play</strong> to start decoding. The channel appears in the main window's <strong>Now Playing</strong> tab.</li>
+<li>Optional: choose an <strong>Alias List</strong> so that your aliases are applied to this channel's calls.</li>
+</ol>
+<p><img alt="How to set up a channel" src="../images/how_to_setup_channel.png" title="Set Up a Channel" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-set-up-and-use-nbfm-squelch">How To: Set Up and Use NBFM Squelch</h4>
+<p>The NBFM decoder uses a noise squelch. Over FM, a transmission "quiets" the noise, and an empty channel is full of
+random noise. The squelch measures the noise in 10 ms windows and compares it to open and close thresholds.</p>
+<ol>
+<li>In the Playlist Editor <strong>Channels</strong> tab, click <strong>New</strong> and choose <strong>NBFM</strong>.</li>
+<li>Enter the <strong>Frequency</strong> and choose the <strong>Channel Bandwidth</strong> (12.5 or 25 kHz).</li>
+<li>Click <strong>Save</strong>, then <strong>Play</strong>.</li>
+<li>In the main window, select the channel in <strong>Now Playing</strong> and click the <strong>Channel</strong> tab below.</li>
+</ol>
+<p><img alt="NBFM noise squelch view" src="../images/nbfm_noise_squelch_view.png" title="NBFM Noise Squelch" /></p>
+<p>The squelch view has these controls:</p>
+<ul>
+<li><strong>Noise open / close threshold</strong> sliders.</li>
+<li><strong>Hysteresis open / close</strong> sliders, in units of 10 ms.</li>
+<li><strong>Override</strong>: turns off the squelch and passes all audio.</li>
+<li><strong>Reset</strong>: restores the default slider values.</li>
+</ul>
+<p><strong>How it works:</strong></p>
+<ul>
+<li>The <strong>squelch opens</strong> when the noise stays above the open threshold for longer than the open hysteresis.</li>
+<li>The <strong>squelch closes</strong> when the noise stays below the close threshold for longer than the close hysteresis.</li>
+<li>The display scales noise from 0 to 10, so that "signal present" reads high (close to 10) and "no signal" reads lower
+  and fluctuates (about 2 to 6). The audio is buffered for longer than the hysteresis, so no audio is lost while the
+  squelch decides to open.</li>
+</ul>
+<p><strong>Adjusting:</strong></p>
+<ul>
+<li>Watch the noise level with and without a transmission.</li>
+<li>If the squelch doesn't open on real transmissions, lower the open threshold to between the no-signal peaks and the
+  signal level. Set the close threshold to match.</li>
+<li>If the audio breaks up during transmissions, lower the close threshold to about the peaks of the no-signal noise.</li>
+<li>Make the open hysteresis long enough that noise bursts don't open the squelch, and the close hysteresis long enough
+  that brief fades don't close it.</li>
+</ul>
+<p>To pass audio only when a specific CTCSS tone or DCS code is present, set <strong>Squelch Decoder Type</strong> in the channel's
+decoder settings. See <a href="#Playlist-Editor--nbfm">Playlist Editor - NBFM</a>.</p>
+<hr />
+<h4 id="How-To-Guides--how-to-use-aliases-with-the-nbfm-decoder">How To: Use Aliases with the NBFM Decoder</h4>
+<p>NBFM calls have no talkgroup identifiers. To record, stream or prioritize them with aliases, have the channel attach a
+fixed talkgroup to every call.</p>
+<ol>
+<li>In the <strong>Channels</strong> tab, select (or create) your NBFM channel.</li>
+<li>Choose an <strong>Alias List</strong>, or click <strong>New Alias List</strong> to create one.</li>
+<li>In the <strong>Decoder: NBFM</strong> section, enter a <strong>Talkgroup To Assign</strong> (1 to 65,535). Click <strong>Save</strong>.</li>
+<li>In the <strong>Aliases</strong> tab, select the same <strong>Alias List</strong> and click <strong>New</strong>.</li>
+<li>Enter an <strong>Alias</strong> name. Click <strong>Add Identifier</strong>, choose <strong>NBFM &gt; Talkgroup</strong>, and enter the same talkgroup value.</li>
+<li>Set <strong>Listen</strong>, <strong>Record</strong>, <strong>Streaming</strong> and actions as you want, and click <strong>Save</strong>.</li>
+<li>Start the NBFM channel with <strong>Play</strong>.</li>
+</ol>
+<hr />
+<h3 id="How-To-Guides--aliases">Aliases</h3>
+<h4 id="How-To-Guides--how-to-set-up-aliases">How To: Set Up Aliases</h4>
+<p>Create an alias list and an alias for a talkgroup. Select the same alias list in your channel configuration.</p>
+<ol>
+<li>Click the <strong>Aliases</strong> tab.</li>
+<li>Click the <strong>View By: Alias</strong> tab.</li>
+<li>Choose an <strong>Alias List</strong>, or click <strong>New Alias List</strong>.</li>
+<li>Click <strong>New</strong>. A new alias is created and opened in the editor.</li>
+<li>Enter the <strong>Alias</strong> name.</li>
+<li>Optional: enter a <strong>Group</strong>.</li>
+<li>Click <strong>Add Identifier</strong>, choose the protocol and identifier type (for example <strong>APCO-25 &gt; Talkgroup</strong>), and enter
+   the value.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to set up an alias" src="../images/how_to_setup_alias.png" title="Set Up an Alias" /></p>
+<p><strong>Tip:</strong> for trunked systems listed on Radio Reference, import all of the talkgroups at once. See
+<a href="#How-To-Guides--how-to-import-talkgroups-from-radio-reference">How To: Import Talkgroups from Radio Reference</a>.</p>
+<hr />
+<h4 id="How-To-Guides--how-to-record-audio">How To: Record Audio</h4>
+<p>Call audio is recorded per alias. The alias's alias list must be selected in the channel configuration. Recordings are
+saved to the recordings folder (<strong>View &gt; Audio Recordings</strong>) in MP3 or WAVE format (see
+<a href="#User-Preferences--record">User Preferences - Record</a>).</p>
+<p><strong>Option 1: View By: Alias</strong></p>
+<ol>
+<li>Click the <strong>Aliases</strong> tab.</li>
+<li>Click the <strong>View By: Alias</strong> tab.</li>
+<li>Choose the <strong>Alias List</strong>.</li>
+<li>Select the alias.</li>
+<li>Turn on <strong>Record</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to record audio, option 1" src="../images/how_to_record_option_1.png" title="Record Audio - Option 1" /></p>
+<p><strong>Option 2: View By: Record</strong> (good for many aliases at once)</p>
+<ol>
+<li>Click the <strong>Aliases</strong> tab.</li>
+<li>Click the <strong>View By: Record</strong> tab.</li>
+<li>Choose the <strong>Alias List</strong>.</li>
+<li>Select one or more aliases in <strong>Don't Record Audio</strong>.</li>
+<li>Click <strong>&gt;</strong> to move them to <strong>Record Audio</strong>.</li>
+</ol>
+<p><img alt="How to record audio, option 2" src="../images/how_to_record_option_2.png" title="Record Audio - Option 2" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-block-mute-audio">How To: Block (Mute) Audio</h4>
+<ol>
+<li>Click the <strong>Aliases</strong> tab.</li>
+<li>Click the <strong>View By: Alias</strong> tab.</li>
+<li>Choose the <strong>Alias List</strong>.</li>
+<li>Select the alias.</li>
+<li>Turn off <strong>Listen</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to block audio" src="../images/how_to_block_audio.png" title="Block Audio" /></p>
+<hr />
+<h3 id="How-To-Guides--streaming">Streaming</h3>
+<p>After you set up a stream, choose which aliases to send to it. See
+<a href="#How-To-Guides--how-to-assign-aliases-to-an-audio-stream">How To: Assign Aliases to an Audio Stream</a>.
+When a stream is enabled and saved, its status appears in the <strong>Stream Status</strong> column and in the main window's
+<a href="#Primary-Application--streaming-status-panel">Streaming Status Panel</a>.</p>
+<h4 id="How-To-Guides--how-to-set-up-an-audio-stream">How To: Set Up an Audio Stream</h4>
+<p>For Icecast and Shoutcast servers.</p>
+<ol>
+<li>Click the <strong>Streaming</strong> tab.</li>
+<li>Click <strong>New</strong> and choose the server type, for example <strong>Icecast 2 (v2.4+)</strong>.</li>
+<li>Enter a unique <strong>Name</strong>.</li>
+<li>Enter the <strong>Server</strong> host name.</li>
+<li>Enter the <strong>Port</strong>.</li>
+<li>Enter the <strong>Mount Point</strong>.</li>
+<li>Enter the <strong>User Name</strong>.</li>
+<li>Enter the <strong>Password</strong>.</li>
+<li>Turn on <strong>Enabled</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to set up an audio stream" src="../images/how_to_setup_audio_stream.png" title="Set Up an Audio Stream" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-set-up-broadcastify-calls">How To: Set Up Broadcastify Calls</h4>
+<ol>
+<li>Click the <strong>Streaming</strong> tab.</li>
+<li>Click <strong>New</strong> and choose <strong>Broadcastify Call</strong>.</li>
+<li>Enter a unique <strong>Name</strong>.</li>
+<li>Enter your <strong>API Key</strong>.</li>
+<li>Enter your <strong>System ID</strong>.</li>
+<li>Turn on <strong>Enabled</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to set up Broadcastify Calls" src="../images/how_to_setup_broadcastify_calls.png" title="Set Up Broadcastify Calls" /></p>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>sdrtrunk will stream <strong>any</strong> alias you assign. Assign only talkgroups that belong to the system identified by the
+  system ID.</li>
+<li>If you stream two sites of the same system to two Broadcastify Calls configurations, assign each alias to only
+  <strong>one</strong> of them. Otherwise the same call is uploaded twice. Duplicate call suppression can also help; see
+  <a href="#User-Preferences--call-management">User Preferences - Call Management</a>.</li>
+<li>Broadcastify can reject calls when your computer's clock is wrong. Keep your clock synchronized.</li>
+</ul>
+<hr />
+<h4 id="How-To-Guides--how-to-set-up-a-broadcastify-feed">How To: Set Up a Broadcastify Feed</h4>
+<p>First <a href="#How-To-Guides--how-to-log-in-to-radio-reference">log in to Radio Reference</a>, so that your feeds appear in the <strong>New</strong> menu.</p>
+<ol>
+<li>Click the <strong>Streaming</strong> tab.</li>
+<li>Click <strong>New</strong> and choose your Broadcastify feed. The server, mount point, password and <strong>Feed ID</strong> are filled in
+   from your account.</li>
+<li>Check the <strong>Feed ID</strong>.</li>
+<li>Turn on <strong>Enabled</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to set up a Broadcastify feed" src="../images/how_to_setup_broadcastify_feed.png" title="Set Up a Broadcastify Feed" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-set-up-rdio-scanner-streaming">How To: Set Up Rdio Scanner Streaming</h4>
+<ol>
+<li>Click the <strong>Streaming</strong> tab.</li>
+<li>Click <strong>New</strong> and choose <strong>Rdio Scanner</strong>.</li>
+<li>Enter a unique <strong>Name</strong>.</li>
+<li>Enter your <strong>API Key</strong>.</li>
+<li>Enter the <strong>System ID</strong>.</li>
+<li>Enter your <strong>RdioScanner URL</strong> (host name, plus the port if it isn't 80 or 443).</li>
+<li>Turn on <strong>Enabled</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to set up Rdio Scanner" src="../images/how_to_setup_rdio_scanner.png" title="Set Up Rdio Scanner" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-set-up-thinline-radio-streaming">How To: Set Up Thinline Radio Streaming</h4>
+<ol>
+<li>Click the <strong>Streaming</strong> tab.</li>
+<li>Click <strong>New</strong> and choose <strong>Thinline Radio</strong>.</li>
+<li>Enter a unique <strong>Name</strong>.</li>
+<li>Enter your <strong>API Key</strong>.</li>
+<li>Enter the <strong>System ID</strong>.</li>
+<li>Enter your <strong>Thinline Radio URL</strong> (host name, plus the port if needed).</li>
+<li>Turn on <strong>Enabled</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to set up Thinline Radio" src="../images/how_to_setup_thinline_radio.png" title="Set Up Thinline Radio" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-set-up-openmhz-streaming">How To: Set Up OpenMHz Streaming</h4>
+<p>For <a href="https://www.openmhz.com">OpenMHz</a> or your own trunk-server.</p>
+<ol>
+<li>Click the <strong>Streaming</strong> tab.</li>
+<li>Click <strong>New</strong> and choose <strong>OpenMHz</strong>.</li>
+<li>Enter a unique <strong>Name</strong>.</li>
+<li>Enter your <strong>API Key</strong>.</li>
+<li>Enter the <strong>System Short Name</strong>.</li>
+<li>Check the <strong>OpenMHz Upload Server (API)</strong>. Change it only if you run your own trunk-server.</li>
+<li>Turn on <strong>Enabled</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="How to set up OpenMHz" src="../images/how_to_setup_openmhz.png" title="Set Up OpenMHz" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-assign-aliases-to-an-audio-stream">How To: Assign Aliases to an Audio Stream</h4>
+<p><strong>Option 1: from the alias editor</strong></p>
+<ol>
+<li>Click the <strong>Aliases</strong> tab.</li>
+<li>Click the <strong>View By: Alias</strong> tab.</li>
+<li>Choose the <strong>Alias List</strong>.</li>
+<li>Select the alias.</li>
+<li>Expand the <strong>Streaming</strong> section.</li>
+<li>Select a stream in the <strong>Available</strong> list.</li>
+<li>Click <strong>&gt;</strong> to move it to <strong>Selected</strong>, then click <strong>Save</strong>.</li>
+</ol>
+<p><img alt="Assign aliases to a stream, option 1" src="../images/how_to_assign_aliases_to_stream_option_1.png" title="Assign Aliases - Option 1" /></p>
+<p><strong>Option 2: from the streaming editor</strong> (good for many aliases at once)</p>
+<ol>
+<li>Click the <strong>Streaming</strong> tab.</li>
+<li>Select the stream.</li>
+<li>Click the <strong>Aliases</strong> tab below.</li>
+<li>Select one or more aliases in the <strong>Available</strong> list.</li>
+<li>Click <strong>&gt;</strong> to move them to <strong>Selected</strong>.</li>
+</ol>
+<p><img alt="Assign aliases to a stream, option 2" src="../images/how_to_assign_aliases_to_stream_option_2.png" title="Assign Aliases - Option 2" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-broadcastify-calls---manage-talkgroup-collisions-across-conventional-channels">How To: Broadcastify Calls - Manage Talkgroup Collisions Across Conventional Channels</h4>
+<p>When you send several P25 conventional (repeater) channels to one Broadcastify Calls stream, and they all use the same
+talkgroup (for example, talkgroup 1), the calls are indistinguishable. Give each channel its own streaming talkgroup:</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Original talkgroup</th>
+<th>Stream as talkgroup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>123.456 MHz</td>
+<td>1</td>
+<td>100</td>
+</tr>
+<tr>
+<td>123.789 MHz</td>
+<td>1</td>
+<td>200</td>
+</tr>
+<tr>
+<td>123.543 MHz</td>
+<td>1</td>
+<td>300</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Create a channel configuration for each frequency.</li>
+<li>Create a <strong>separate alias list</strong> for each channel (each with a unique name), and select it in that channel.</li>
+<li>In each alias list, create an alias with a <strong>Talkgroup</strong> identifier for the original talkgroup (for example, 1).</li>
+<li>Check that calls on each channel show the right alias in <strong>Now Playing</strong>.</li>
+<li>In each alias's <strong>Streaming</strong> section, select the Broadcastify Calls stream.</li>
+<li>In <strong>Stream this Alias as Talkgroup</strong>, enter that channel's streaming talkgroup (for example, 100).</li>
+</ol>
+<p>The original talkgroup matches the alias for its own channel only, because each channel has its own alias list. When
+the call is streamed, the talkgroup value is replaced with the <strong>Stream this Alias as Talkgroup</strong> value.</p>
+<hr />
+<h3 id="How-To-Guides--radio-reference">Radio Reference</h3>
+<p>These guides need a <a href="https://www.radioreference.com/premium/">Radio Reference premium subscription</a>.</p>
+<h4 id="How-To-Guides--how-to-log-in-to-radio-reference">How To: Log In to Radio Reference</h4>
+<p>Click the <strong>Radio Reference</strong> tab, then click <strong>Login</strong>:</p>
+<p><img alt="The Login button" src="../images/how_to_radio_reference_login_button.png" title="Login Button" /></p>
+<ol>
+<li>Enter your Radio Reference <strong>User Name</strong>.</li>
+<li>Enter your <strong>Password</strong>.</li>
+<li>Check <strong>Store Login Credentials</strong> to log in automatically at startup. Uncheck it to remove stored credentials and
+   be asked each time.</li>
+<li>Click <strong>Test Connection</strong>. A green check mark means success.</li>
+<li>Click <strong>OK</strong>. Your user name and subscription expiration date appear at the top of the tab.</li>
+</ol>
+<p><img alt="How to log in to Radio Reference" src="../images/how_to_radio_reference_login.png" title="Radio Reference Login" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-search-radio-reference">How To: Search Radio Reference</h4>
+<ol>
+<li>Click the <strong>Radio Reference</strong> tab.</li>
+<li>Choose a <strong>Country</strong>.</li>
+<li>Choose a <strong>State</strong> (optional).</li>
+<li>Choose a <strong>County</strong> (optional).</li>
+<li>Click a result tab: <strong>County/State Trunked Systems</strong> or <strong>County/State/National Agencies</strong>.</li>
+</ol>
+<p><img alt="How to search Radio Reference" src="../images/how_to_search_radio_reference.png" title="Search Radio Reference" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-import-trunked-systems-from-radio-reference">How To: Import Trunked Systems from Radio Reference</h4>
+<p>First <a href="#How-To-Guides--how-to-search-radio-reference">search Radio Reference</a> for your area.</p>
+<ol>
+<li>Click <strong>County Trunked Systems</strong> or <strong>State Trunked Systems</strong>.</li>
+<li>Choose a <strong>System</strong>.</li>
+<li>Click the <strong>System View</strong> tab.</li>
+<li>Select a <strong>Site</strong>.</li>
+<li>Review the <strong>Frequencies</strong> and <strong>Configurations</strong> choices. The defaults are usually right.</li>
+<li>Choose an <strong>Alias List</strong>, or click <strong>New Alias List</strong>.</li>
+<li>Check <strong>Go To Channel Editor</strong> to open the new channel after it is created.</li>
+<li>Click <strong>Create Channel Configuration</strong>. Then click <strong>Play</strong> in the channel editor to start decoding.</li>
+</ol>
+<p><img alt="How to import a trunked system" src="../images/how_to_import_radio_reference_trunked_systems.png" title="Import a Trunked System" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-import-talkgroups-from-radio-reference">How To: Import Talkgroups from Radio Reference</h4>
+<ol>
+<li>Click <strong>County Trunked Systems</strong> or <strong>State Trunked Systems</strong>.</li>
+<li>Choose a <strong>System</strong>.</li>
+<li>Click the <strong>Talkgroup View</strong> tab.</li>
+<li>Choose the <strong>Import To Alias List</strong>. Use the alias list that your channel configuration uses.</li>
+<li>Click <strong>Import All Talkgroups</strong>.</li>
+</ol>
+<p><img alt="How to import talkgroups" src="../images/how_to_import_radio_reference_talkgroups.png" title="Import Talkgroups" /></p>
+<hr />
+<h4 id="How-To-Guides--how-to-import-agency-channels-from-radio-reference">How To: Import Agency Channels from Radio Reference</h4>
+<ol>
+<li>Click <strong>County Agencies</strong>, <strong>State Agencies</strong> or <strong>National Agencies</strong>.</li>
+<li>Select an agency.</li>
+<li>Select a channel frequency.</li>
+<li>Review the <strong>System</strong> label.</li>
+<li>Review the <strong>Site</strong> label.</li>
+<li>Review the <strong>Name</strong> label.</li>
+<li>Check <strong>View Channel Editor After Create</strong> to open the new channel after it is created.</li>
+<li>Click <strong>Create</strong>.</li>
+</ol>
+<p><img alt="How to import an agency channel" src="../images/how_to_import_radio_reference_agencies.png" title="Import an Agency Channel" /></p>
+<hr />
+<h3 id="How-To-Guides--tuners--audio">Tuners &amp; Audio</h3>
+<h4 id="How-To-Guides--how-to-add-an-rtl_tcp-network-tuner">How To: Add an rtl_tcp Network Tuner</h4>
+<ol>
+<li>On the computer with the SDR, start rtl_tcp so that it accepts network connections, for example
+   <code>rtl_tcp -a 0.0.0.0 -p 1234</code>.</li>
+<li>In sdrtrunk's <strong>Tuners</strong> tab, click <strong>Add Network Tuner</strong>.</li>
+<li>Choose <strong>Type</strong> <code>rtl-tcp</code>, and enter the <strong>Host</strong>, <strong>Port</strong> and an initial <strong>Frequency (Hz)</strong>.</li>
+<li>Click <strong>Add</strong>.</li>
+</ol>
+<p><img alt="Add Network Tuner dialog" src="../images/add_network_tuner_dialog.png" title="Add Network Tuner" /></p>
+<p>See <a href="#Tuners--network-tuners-rtl_tcp">Tuners - Network Tuners</a>.</p>
+<hr />
+<h4 id="How-To-Guides--how-to-record-a-tuner-and-play-it-back">How To: Record a Tuner and Play It Back</h4>
+<ol>
+<li>In the <strong>Tuners</strong> tab, select the tuner and set its frequency to cover the channels you want.</li>
+<li>Click <strong>Record</strong>. The editor shows the recording file and its size. Click <strong>Record</strong> again to stop.</li>
+<li>Click <strong>Add Recording Tuner</strong> and select the recording file. Enter the center frequency if sdrtrunk can't read it
+   from the file name.</li>
+<li>Start channels as usual. sdrtrunk uses the recording tuner for channels inside its frequency range.</li>
+</ol>
+<p>See <a href="#Tuners--recording-tuners">Tuners - Recording Tuners</a>.</p>
+<hr />
+<h4 id="How-To-Guides--how-to-install-the-jmbe-audio-library">How To: Install the JMBE Audio Library</h4>
+<p>P25, DMR and NXDN voice need the JMBE library.</p>
+<ol>
+<li>Open <strong>View &gt; User Preferences</strong>.</li>
+<li>Select <strong>Decoder &gt; JMBE Audio Library</strong>.</li>
+<li>Click <strong>Create Library</strong> (if shown), and follow the prompts. sdrtrunk downloads the JMBE source code and builds the
+   library.</li>
+<li>Check that <strong>Current Version</strong> and <strong>File</strong> show the new library. Restart any decoding channels.</li>
+</ol>
+<p>See <a href="#User-Preferences--jmbe-audio-library">User Preferences - JMBE Audio Library</a>.</p></section><section id="FAQ"><h1 class="chapter">Frequently Asked Questions</h1>
+<h3 id="FAQ--general">General</h3>
+<h4 id="FAQ--nothing-decodes-or-decoding-is-poor-what-should-i-check-first">Nothing decodes, or decoding is poor. What should I check first?</h4>
+<ol>
+<li><strong>Tuner calibration</strong>: correct the tuner's PPM error and set its gain. See
+   <a href="#Tuners--calibrating-sdr-tuners">Calibrating SDR Tuners</a>. This fixes most problems.</li>
+<li><strong>Decoder settings</strong>: for P25, choose <strong>LSM</strong> modulation for simulcast systems and <strong>C4FM</strong> for everything else.</li>
+<li><strong>Signal quality</strong>: select the channel in Now Playing and open the <strong>Channel</strong> tab. The demodulated symbols should
+   form tight, separate horizontal bands. See <a href="#Primary-Application--channel-tab">Channel Tab</a>.</li>
+<li><strong>Dropped samples</strong>: horizontal lines spreading out from signals in the waterfall mean the SDR is dropping samples.
+   See <a href="#Tuners--troubleshooting">Troubleshooting</a>.</li>
+</ol>
+<h4 id="FAQ--why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-or-nxdn">Why do I see calls but hear no audio on P25, DMR or NXDN?</h4>
+<p>Digital voice needs the JMBE audio library. See
+<a href="#How-To-Guides--how-to-install-the-jmbe-audio-library">How To: Install the JMBE Audio Library</a>. Also check:</p>
+<ul>
+<li>The call isn't <strong>ENCRYPTED</strong>.</li>
+<li>The alias has <strong>Listen</strong> turned on.</li>
+<li>Audio isn't muted (the speaker button in the <a href="#Primary-Application--audio-playback-panel">audio panel</a>).</li>
+<li>The correct playback device is selected (<a href="#User-Preferences--playback--tones">Playback/Tones</a>).</li>
+</ul>
+<h4 id="FAQ--my-aliases-dont-show-up-for-calls-why">My aliases don't show up for calls. Why?</h4>
+<p>The channel's <strong>Alias List</strong> must be the alias list that holds your aliases. Check the identifier type and protocol
+too, for example <strong>APCO-25 Talkgroup</strong> for a P25 talkgroup. Use <strong>View By: Identifier</strong> in the
+<a href="#Aliases--view-by-identifier">Aliases</a> tab to check your identifiers.</p>
+<h4 id="FAQ--what-does-audio-segment-detected-with-no-to-identifiers-mean">What does "Audio segment detected with NO to identifiers" mean?</h4>
+<p>sdrtrunk decoded enough voice frames to make an audio segment (a call), but didn't decode any of the messages that
+carry the call's radio or talkgroup identifiers. This usually means poor reception or decode quality.</p>
+<h3 id="FAQ--launching-sdrtrunk">Launching sdrtrunk</h3>
+<h4 id="FAQ--macos">macOS</h4>
+<p>macOS may block the bundled <code>java</code> and <code>sdr-trunk</code> executables because they aren't from an identified developer.</p>
+<p><strong>macOS 13.5.1 and later:</strong></p>
+<ol>
+<li>Download and unzip the sdrtrunk bundle.</li>
+<li>In Terminal, change to the bundle's <code>bin</code> folder and run <code>./java</code>. It is blocked.</li>
+<li>Open <strong>System Settings &gt; Privacy &amp; Security</strong> and scroll down. You'll see a notice that <em>"java" was blocked from
+   use because it is not from an identified developer</em>. Click <strong>Allow Anyway</strong> and authenticate.</li>
+<li>Do the same for <code>./sdr-trunk</code>. If you get another notice about Java, click <strong>Open</strong>.</li>
+</ol>
+<p><strong>macOS 13.4 and earlier:</strong> in the bundle's <code>bin</code> folder, right-click <code>java</code>, choose <strong>Open</strong>, and accept the prompt.</p>
+<h3 id="FAQ--tuners">Tuners</h3>
+<h4 id="FAQ--what-does-unable-to-source-channel-from-preferred-tuner-mean">What does "Unable to source channel from preferred tuner" mean?</h4>
+<pre><code>INFO  i.g.d.s.t.m.TunerManager - Unable to source channel [851187500] from preferred tuner [RTL2832 SDR/R820T 00000001] - searching for another tuner
+</code></pre>
+<p>A channel configuration names a <strong>Preferred Tuner</strong>, and sdrtrunk couldn't get the channel (often a traffic channel)
+from that tuner. Either:</p>
+<ol>
+<li>The preferred tuner is already tuned elsewhere and can't fit the new channel within its bandwidth together with its
+   current channels. sdrtrunk tries other tuners. If none can tune it, the event shows <strong>NO TUNER AVAILABLE</strong>. Add
+   another tuner, or raise the tuner's sample rate if it supports more.</li>
+<li>The preferred tuner isn't connected anymore. Choose a different preferred tuner in the channel configuration.</li>
+</ol>
+<h4 id="FAQ--what-does-no-tuner-available-mean">What does "No Tuner Available" mean?</h4>
+<p>No enabled tuner can cover the channel's frequency together with the channels it's already supplying. For example, a
+10 MHz wide tuner centered for channels near 455 MHz can't also cover a channel at 465 MHz. Add a tuner, raise the
+sample rate, or decode fewer channels that are spread far apart.</p>
+<h4 id="FAQ--how-do-i-set-the-gain-on-sdrplay-rsp-tuners">How do I set the gain on SDRplay RSP tuners?</h4>
+<p>SDRplay recommends turning on <strong>AGC</strong> and setting the gain to <strong>maximum</strong>. If the <strong>Gain Overload</strong> indicator lights,
+lower the gain until it stops.</p>
+<h4 id="FAQ--how-can-i-use-sdrplay-receivers-on-macos">How can I use SDRplay receivers on macOS?</h4>
+<p><strong>SDRplay API 3.12 and later:</strong> the macOS API (version 3.15, released May 2024) works with sdrtrunk with no extra
+steps. If you installed an older API, download and install the current one.</p>
+<p>If sdrtrunk logs <code>Discovered [0] RSP devices from SDRplay API</code> with an RSP connected, the SDRplay API service may
+not be running. Load and check it:</p>
+<pre><code>$ cd /Library/SDRplayAPI/3.15.0
+$ launchctl load plist/com.sdrplay.service.plist
+$ launchctl list | grep sdrplay
+-   78  com.sdrplay.service
+</code></pre>
+<p><strong>SDRplay API 3.11 and earlier:</strong> create a symbolic link with the file name that Java expects, then restart sdrtrunk:</p>
+<pre><code>sudo ln -s /usr/local/lib/libsdrplay_api.so /usr/local/lib/libsdrplay_api.dylib
+</code></pre>
+<h3 id="FAQ--decoders">Decoders</h3>
+<h4 id="FAQ--how-do-i-recover-the-channel-map-for-an-mpt-1327-system">How do I recover the channel map for an MPT-1327 system?</h4>
+<p>MPT-1327 control channels refer to traffic channels by <strong>logical channel number</strong> (1 to 1023). sdrtrunk needs a
+channel map to convert channel numbers into frequencies. If you only know the control channel frequency, first set up
+a channel to monitor it, and use the <strong>Events</strong> tab to note the channel numbers used in call events. sdrtrunk reports
+that it doesn't know the frequency, but you only need the numbers for now. Then find the frequencies, using one or more
+of these methods:</p>
+<p><strong>Option 1: look up the license.</strong></p>
+<ol>
+<li>Find the system operator's license (for example, from the FCC) and list every licensed frequency, including the
+   control channel.</li>
+<li>Create MPT-1327 channels on each of these frequencies and run them.</li>
+<li>At the end of each call, the system sends CLEAR messages that tell radios to return to the control channel, by its
+   channel number. That gives you your first confirmed number-to-frequency pair: the control channel.</li>
+<li>Keep watching the control channel's call events, and match each call's channel number with the frequency that
+   becomes active.</li>
+</ol>
+<p><strong>Option 2: watch the spectrum.</strong></p>
+<ol>
+<li>Watch the control channel's <strong>Events</strong> tab for channel grants.</li>
+<li>Watch the spectrum for a channel that becomes active at the same time.</li>
+<li>Create an MPT-1327 channel on that frequency to capture its CLEAR messages.</li>
+<li>You now have the number-to-frequency pair for that traffic channel and for the control channel.</li>
+</ol>
+<p><strong>Option 3: find neighbor control channels.</strong>
+Larger systems have several sites, each with its own control channel, and they usually share one channel map.</p>
+<ol>
+<li>List every control channel frequency you can find.</li>
+<li>Decode the control channel messages, and list the neighbor site control channel numbers they announce.</li>
+<li>Sort both lists in numeric order. They often line up and give you several number-to-frequency pairs.</li>
+<li>If they don't line up, the system probably uses overlapping channel ranges (see below).</li>
+</ol>
+<h5 id="FAQ--building-the-channel-map">Building the Channel Map</h5>
+<p><strong>UHF (around 450 MHz):</strong> a common map starts at 450.000 MHz:</p>
+<ul>
+<li>Base: 450.0000 or 450.0125 MHz</li>
+<li>First: 1</li>
+<li>Last: 1023</li>
+<li>Step: 12500 Hz</li>
+</ul>
+<p><strong>VHF (150 to 180 MHz):</strong> VHF licenses usually don't follow a clean 12.5 kHz raster. Systems often divide the channel
+numbers into several ranges with different base frequencies (often in blocks of 100 or 200) to map the numbers onto
+their licensed frequencies. Some systems use other spacings, such as 20 kHz. For example:</p>
+<table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Base</th>
+<th>First</th>
+<th>Last</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>150.000000</td>
+<td>1</td>
+<td>199</td>
+<td>12500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>150.006250</td>
+<td>200</td>
+<td>399</td>
+<td>12500</td>
+</tr>
+</tbody>
+</table>
+<p>Together, these ranges reach any frequency on a 6.25 kHz raster:</p>
+<ul>
+<li>150.00000 = channel 1</li>
+<li>150.00625 = channel 200</li>
+<li>150.01250 = channel 2</li>
+<li>150.01875 = channel 201</li>
+</ul>
+<p>Once you know one pair, for example channel 215 = 152.6875 MHz, start with:</p>
+<ul>
+<li>Base: 152.6875</li>
+<li>First: 215</li>
+<li>Last: 1023</li>
+<li>Step: 12500</li>
+</ul>
+<p>Then monitor the system. If a traffic channel has only static, the map is wrong for that channel number. Lower
+<strong>Last</strong> to just below that number. Ranges often follow a pattern such as 1-199, 200-399, 400-599.</p>
+<p>A range can be extended downward without changing its frequencies: base 152.6750 with first channel 214 maps channel
+215 to the same 152.6875 MHz. Use this to test whether lower channel numbers belong to the same range.</p>
+<p>A spreadsheet helps: calculate frequencies from channel numbers for different base frequencies, steps and ranges. If
+you've recovered several pairs and still can't work out the map, ask for help on the
+<a href="#Support">support forums</a> or on Radio Reference.</p></section><section id="Support"><h1 class="chapter">Help and Support</h1>
+<h3 id="Support--getting-help">Getting Help</h3>
+<p>The sdrtrunk user community offers help on these forums:</p>
+<ul>
+<li><strong><a href="https://discord.gg/HJQaKYE">Discord</a></strong>: chat server with #general, #support and #devel channels.</li>
+<li><strong><a href="https://groups.google.com/forum/#!forum/sdrtrunk">Google Groups</a></strong>: email discussion group.</li>
+<li><strong><a href="https://www.facebook.com/groups/349869155471147/">Facebook</a></strong>: user group.</li>
+</ul>
+<p>Before you ask, check the <a href="#FAQ">FAQ</a> and the <a href="#User-Manual">User Manual</a>. Most decoding problems are solved by
+<a href="#Tuners--calibrating-sdr-tuners">calibrating your tuner</a>.</p>
+<h3 id="Support--reporting-bugs-and-requesting-features">Reporting Bugs and Requesting Features</h3>
+<p>Use <a href="https://github.com/DSheirer/sdrtrunk/issues">GitHub Issues</a> to report bugs and request features. GitHub Issues
+is <strong>not</strong> a support forum. Please post questions on the forums above, not as new issues.</p>
+<h4 id="Support--tips-for-reporting-a-bug">Tips for Reporting a Bug</h4>
+<ol>
+<li>Search the existing GitHub issues and the support forums. Someone may already have reported it.</li>
+<li>Ask on a support forum to see if others have the same problem. The developer usually opens an issue to track
+   confirmed bugs.</li>
+<li>If you open an issue, include:
+   * sdrtrunk version (shown in the main window title).
+   * Operating system, CPU and memory.
+   * Your SDR(s).
+   * The application log, or the relevant error from it (<strong>View &gt; Application Log Files</strong>).
+   * For performance or hanging problems, a <strong>File &gt; Reports &gt; Processing Diagnostic Report</strong> and/or
+     <strong>Thread Dump Report</strong>.
+   * What you were doing when the problem happened, and how to reproduce it.</li>
+</ol>
+<p><strong>Don't post your playlist file, logs or screenshots without checking them first.</strong> Playlists can contain streaming
+passwords and API keys, and screenshots of the Radio Reference tab or map can show your user name and location.</p></section><section id="Developing"><h1 class="chapter">Developers</h1>
+<p>This page is for developers who want to build sdrtrunk from source, contribute, or experiment with the code.</p>
+<h3 id="Developing--source-code">Source Code</h3>
+<ul>
+<li>Repository: <a href="https://github.com/DSheirer/sdrtrunk">github.com/DSheirer/sdrtrunk</a></li>
+<li>All dependencies and versions are managed in <code>build.gradle</code>.</li>
+</ul>
+<h3 id="Developing--java-development-kit">Java Development Kit</h3>
+<p>sdrtrunk needs a <strong>JDK 27 that includes JavaFX</strong>. The Gradle build uses a Java toolchain set to
+<strong>BellSoft Liberica JDK 27 (Full)</strong>, which bundles JavaFX. If no matching JDK is installed, Gradle downloads one
+automatically. A check in the build stops with a clear message if the selected JDK is missing JavaFX.</p>
+<p>Useful JDK sources:</p>
+<ul>
+<li><a href="https://bell-sw.com/pages/downloads/">BellSoft Liberica JDK</a> (choose the <strong>Full JDK</strong> package)</li>
+<li><a href="https://www.azul.com/downloads/?package=jdk-fx">Azul Zulu JDK FX</a></li>
+<li><a href="https://sdkman.io/">SDKMAN!</a> for installing and switching JDKs on Linux and macOS</li>
+</ul>
+<p>sdrtrunk uses the incubating Java Vector API and preview features. The build adds the required
+<code>--add-modules=jdk.incubator.vector</code> and <code>--enable-preview</code> options for you.</p>
+<h3 id="Developing--build">Build</h3>
+<p>Use the Gradle wrapper included in the repository.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Linux / macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build</td>
+<td><code>./gradlew clean build</code></td>
+<td><code>gradlew.bat clean build</code></td>
+</tr>
+<tr>
+<td>Run from source</td>
+<td><code>./gradlew run</code></td>
+<td><code>gradlew.bat run</code></td>
+</tr>
+<tr>
+<td>Install a runnable copy into <code>build/install</code></td>
+<td><code>./gradlew installDist</code></td>
+<td><code>gradlew.bat installDist</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>build/distributions</code> folder contains a zip of the compiled program. Unzip it and launch it with the scripts in
+its <code>bin</code> folder.</p>
+<h3 id="Developing--release-bundles">Release Bundles</h3>
+<p>These tasks create self-contained application bundles that include a trimmed Java runtime:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Creates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./gradlew runtimeZipCurrent</code></td>
+<td>A bundle for the current operating system and architecture.</td>
+</tr>
+<tr>
+<td><code>./gradlew runtimeZipWindows</code></td>
+<td>Windows x86-64 and aarch64 bundles (JDKs downloaded automatically).</td>
+</tr>
+<tr>
+<td><code>./gradlew runtimeZipOthers</code></td>
+<td>Linux and macOS x86-64 and aarch64 bundles (JDKs downloaded automatically).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="Developing--diagnostics">Diagnostics</h3>
+<ul>
+<li><strong>File &gt; Reports &gt; Processing Diagnostic Report</strong> and <strong>Thread Dump Report</strong> create diagnostic reports about the
+  decoding channels and threads.</li>
+<li>Java Flight Recorder (JFR) can record performance and memory data from a running sdrtrunk:
+  1. Find sdrtrunk's process ID with <code>jcmd</code>. Look for <code>io.github.dsheirer.gui.SDRTrunk</code>.
+  2. Start a recording: <code>jcmd &lt;PID&gt; JFR.start</code>
+  3. After 60 seconds or more, save it: <code>jcmd &lt;PID&gt; JFR.dump name=1</code>. The output shows the file name.
+  4. Stop the recording: <code>jcmd &lt;PID&gt; JFR.stop name=1</code>
+  5. Open the <code>.jfr</code> file in <a href="https://jdk.java.net/jmc/">JDK Mission Control</a>, or attach it to a GitHub issue.</li>
+</ul>
+<h3 id="Developing--message-recordings">Message Recordings</h3>
+<p>The <strong>Demodulated Bitstream (.bits)</strong> channel recording option, together with the
+<a href="#Primary-Application--message-recording-viewer">Message Recording Viewer</a>, is useful for developing and debugging
+decoders.</p></section><section id="Change-Log"><h1 class="chapter">Change Log</h1>
+<p>Each sdrtrunk release lists its changes on the <a href="https://github.com/DSheirer/sdrtrunk/releases">GitHub Releases</a> page.
+Each release includes a <strong>What's Changed</strong> list of the pull requests it contains.</p>
+<h3 id="Change-Log--notable-recent-additions-10-series">Notable Recent Additions (1.0 series)</h3>
+<p>Features added recently and covered in this manual:</p>
+<ul>
+<li><strong>New JavaFX spectral display and waterfall</strong>, with a display settings panel, color themes (including high-contrast
+  and color-blind-friendly palettes) and Radio Reference hover candidates.
+  See <a href="#Primary-Application--spectral-and-waterfall-display">Primary Application</a>.</li>
+<li><strong>Enhanced Radio Reference integration</strong>: an offline cache of nearby systems, candidate systems on the spectrum and
+  tower sites on the map. See <a href="#Radio-Reference">Radio Reference</a>.</li>
+<li><strong>Now Playing</strong>: a talker alias column and column management. See <a href="#Primary-Application--now-playing">Now Playing</a>.</li>
+<li><strong>Decoders</strong>: NXDN (including Type-D), redesigned DMR, AM squelch improvements, NBFM noise squelch and channel
+  CTCSS/DCS squelch. See <a href="#Playlist-Editor--decoder-section">Playlist Editor - Decoder Section</a>.</li>
+<li><strong>Tuners</strong>: HydraSDR, LimeSDR and bladeRF support; rtl_tcp network tuners; Bias-T for Airspy, Airspy HF+ and
+  Funcube; SDRSharp <code>.iq</code> recordings. See <a href="#Tuners">Tuners</a>.</li>
+<li><strong>Streaming</strong>: Thinline Radio, and per-alias "Stream as Talkgroup". See <a href="#Streaming">Streaming</a>.</li>
+<li><strong>Appearance</strong>: application themes and GUI scaling. See <a href="#User-Preferences--appearance">User Preferences</a>.</li>
+<li><strong>Platforms</strong>: Windows ARM (aarch64) and newer macOS versions.</li>
+</ul></section></body></html>

@@ -1,112 +1,83 @@
 # sdrtrunk User Manual
-The sdrtrunk user's manual is documented across several wiki pages that are accessible from the
-sidebar menu displayed alongside each wiki page.  This user's manual overview wiki page details
-high-level concepts and themes and then directs the reader to the appropriate wiki page that 
-details how to use the sdrtrunk application feature.
 
-<!-- TOC -->
-* [sdrtrunk User Manual](#sdrtrunk-user-manual)
-  * [Getting Started](#getting-started)
-  * [Concepts](#concepts)
-    * [Where To Find Radio Signals](#where-to-find-radio-signals)
-    * [Playlist Editor](#playlist-editor)
-    * [Tuners & Software Defined Radios (SDR)](#tuners--software-defined-radios--sdr-)
-    * [Channels](#channels)
-    * [Decoders](#decoders)
-    * [Aliases](#aliases)
-    * [Audio Playback](#audio-playback)
-    * [Recording](#recording)
-    * [Streaming](#streaming)
-<!-- TOC -->
+This manual describes sdrtrunk version **1.0** and later. Each chapter is a separate wiki page, also linked from the
+sidebar. This page explains the key concepts and points you to the chapter that covers each feature.
 
-## Getting Started
-The [Getting Started](Getting-Started) wiki details the steps that you need to complete to initially setup the software 
-and related SDR and tuner hardware devices.
+New to sdrtrunk? Start with [Getting Started](Getting-Started).
+
+## Contents
+
+| Chapter | What it covers |
+|---|---|
+| 1. [Getting Started](Getting-Started) | Download, install drivers, first launch, calibration, first channel. |
+| 2. [Primary Application Window](Primary-Application) | Menus, spectrum and waterfall, audio panel, Now Playing, Map, Tuners tab, status panels. |
+| 3. [Tuners & SDRs](Tuners) | Supported SDRs, driver setup, tuner editor, recording and network tuners, calibration, troubleshooting. |
+| 4. [Playlist Editor](Playlist-Editor) | Playlists, channel configurations and every decoder's settings. |
+| 5. [Aliases](Aliases) | Naming identifiers, and using aliases to control listening, recording, streaming and actions. |
+| 6. [Streaming](Streaming) | Broadcastify, Rdio Scanner, Thinline Radio, OpenMHz, Icecast and Shoutcast streaming. |
+| 7. [Radio Reference](Radio-Reference) | Importing systems, sites, talkgroups and agency channels from RadioReference.com. |
+| 8. [User Preferences](User-Preferences) | Application, appearance, audio, CPU, decoder, display, file storage and tuner settings. |
+| 9. [Icon Manager](Icon-Manager) | Standard and custom alias icons. |
+| 10. [How-To Guides](How-To-Guides) | Step-by-step instructions for common tasks. |
+| Appendix | [FAQ](FAQ), [Help / Support](Support), [Developers](Developing) |
 
 ## Concepts
 
+### How sdrtrunk Works
+sdrtrunk connects four building blocks:
+
+1. **Tuners**: SDRs (or recordings) that capture a wide slice of radio spectrum. One SDR can supply many channels
+   at the same time.
+2. **Channels**: a channel configuration names a frequency (or frequencies) and the **decoder** used to decode it.
+   When a trunking decoder sees a call, it automatically creates **traffic channels** to follow the call.
+3. **Aliases**: names for the radio and talkgroup identifiers that the decoders produce. Aliases also decide what
+   happens to each call: listen, record, stream, set priority or trigger an action.
+4. **Outputs**: audio playback, recordings, event and message logs, and audio streams.
+
+Channels, aliases and streaming configurations are stored together in a **playlist** file, which you manage in the
+[Playlist Editor](Playlist-Editor).
+
 ### Where To Find Radio Signals
-The radio frequency spectrum is very wide and diverse and it can be challenging for new users to figure out where in the
-radio frequency spectrum they can find signals to decode and listen to audio.  Software Defined Radios (SDR) can tune
-into most of these frequency bands across the spectrum.  However, the sdrtrunk application is designed to work with 
-a small subset of these radio bands, primarily the AM and FM bands and the commercial and trunked radio bands.
+* **[RadioReference.com](https://www.radioreference.com)**: a crowd-sourced database of radio systems, sites,
+  frequencies and talkgroups. With a [premium subscription](https://www.radioreference.com/premium/), you can import
+  this data directly in the [Radio Reference](Radio-Reference) tab, and see nearby systems on the spectrum display
+  and map.
+* **[RTL-SDR.com](https://www.rtl-sdr.com/)**: news and a signal identification guide for the SDR hobby.
+* **Explore**: tune a tuner manually, watch the spectrum and waterfall, and right-click a signal to work with it.
 
-* **[Radio Reference](https://www.radioreference.com)** - the radio reference website provides crowd-sourced observations and 
-government-published details about radio systems and users around the world.  sdrtrunk's [Playlist Editor](Playlist-Editor) 
-includes a plugin to browse and select radio channels and automatically setup channel configurations to to tune and
-decode the channels so that you can listen to audio.  You need a [Premium Subscription](https://www.radioreference.com/premium/) 
-to access the radio reference database from sdrtrunk's playlist editor. 
+### Tuners & Software Defined Radios
+An SDR captures a wide band of spectrum (for example, 10 MHz), and sdrtrunk decodes every channel inside that band
+at the same time. Unlike a scanner, it doesn't have to pick one channel. sdrtrunk manages your SDRs as a pool and
+automatically tunes them to cover the channels you start. See [Tuners & SDRs](Tuners).
 
-
-* **[RTL-SDR.com](https://www.rtl-sdr.com/)** - this website is geared to the SDR hobby but also includes blog entries 
-and a Signal ID wiki to help you visually identify signals you may see in the radio spectrum.
-
-
-* **Other Websites/Social Media** - there are many social media and local and regional websites that contain details on 
-radio systems and signals that you may encounter when using sdrtrunk and other SDR applications.
-
-
-* **Just Start Exploring** - sdrtrunk allows you to manual tune and view the radio spectrum around you and then you can 
-select radio channel frequencies to decode.
-
-### Playlist Editor
-The playlist editor is the central tool for configuring the sdrtrunk application to decode radio signals.  sdrtrunk uses 
-the concept of playlists to organize channels and aliases.  The [Playlist Editor](Playlist-Editor) wiki contains 
-information to help you understand how to configure channels, decoders and aliases.
-
-### Tuners & Software Defined Radios (SDR)
-sdrtrunk uses SDRs/Tuners to select individual radio channels for decoding.  SDRs can tune/receive a wide chunk of radio 
-spectrum that contains many individual radio channels.  Unlike a traditional radio scanner, sdrtrunk can tune and decode 
-all radio channels that are present in this wide tuner spectrum provided by the SDR, at the same time.  
-
-sdrtrunk can also record the wide frequency spectrum from SDRs and then mount the wide radio band
-recording as an offline tuner for decoding individual channels from the recording.
-
-See the [Tuners](Tuners) wiki page for details on 
-
-### Channels
-sdrtrunk uses channel configurations to pull together all of the elements that are needed to decode a radio channel, 
-including radio frequency, protocol decoder, logging and audio recording and streaming.  The 
-[Playlist Editor](Playlist-Editor) wiki details playlists and channels and how to configure channels
-to start decoding.
-
-### Decoders
-sdrtrunk includes a number of different radio protocol decoders.  You can select from several primary radio protocol
-and additional secondary radio protocol decoders in each Channel configuration.  A primary protocol decoder is one that
-decodes teh primary signaling on a digital radio protocol channel.  Secondary decoders work with analog (FM) radio 
-channels that employ short digital bursts for Automatic Number Identificaton (ANI) and GPS position reporting and
-other auxiliary radio reporting tasks.
-
-Radio protocol decoders are specified for each Channel configuration.  The [Playlist Editor](Playlist-Editor) wiki 
-details playlists and channel configurations and how to select decoders for your channel(s).
+### Channels and Decoders
+A channel configuration holds everything needed to decode a channel: system/site/name labels, frequencies, the
+**primary decoder** (e.g. P25 Phase 1, DMR, NBFM), optional **additional decoders** (e.g. MDC-1200 on an FM channel),
+plus logging and recording options. See [Playlist Editor - Channels](Playlist-Editor#channels).
 
 ### Aliases
-Modern radio protocols use radio and talkgroup identifiers, IP addresses and other numeric values to 
-identify the many entities involved in radio communication.  sdrtrunk provides a rich mechanism for attaching
-labels to these identifiers so that you don't have to memorize all of these number values.
+Radio protocols identify talkgroups and radios with numbers. An alias attaches a name, color and icon to one or more
+identifiers, and also controls what sdrtrunk does with the matching calls:
 
-However, aliases are much more than simple label substitutions that help you to easily identify radio entities.  Aliases
-also control everything that you want to do with the activities and call audio that is associated with each of 
-these aliases.  Aliases are a foundational aspect of the way that sdrtrunk manages the decoded 
-activies and audio from radio channels and it's important for you understand Aliases and how to use them so
-that you can realize the maximum value from the software.
+* **Listen** or mute, and set the **priority** used when several calls compete for the speakers.
+* **Record** the call audio.
+* **Stream** the call audio to one or more streaming services.
+* Run **actions**: beep, play an audio clip or run a script.
 
-See the [Playlist Editor](Playlist-Editor) wiki for information on using and configuring aliases.
+Aliases are grouped into **alias lists**, and each channel selects one alias list. See [Aliases](Aliases).
 
 ### Audio Playback
-The [User Preferences](User-Preferences) wiki describes how to setup your computer for audio playback
-and listening to audio produced by each of the decoding channels.
-
-Playback and muting of audio produced by each decoding channel is controlled by Aliases.  See the 
-[Playlist Editor](Playlist-Editor) wiki for details on how to configure Aliases to control the playback and
-muting of radio audio.
+Decoded call audio is played on your computer's audio device in mono or stereo. Aliases control which calls play and
+their priority. See [Primary Application - Audio Playback Panel](Primary-Application#audio-playback-panel) and
+[User Preferences - Audio](User-Preferences#audio).
 
 ### Recording
-Recording of audio produced by each decoding channel is controlled by Aliases.  See the
-[Playlist Editor](Playlist-Editor) wiki for details on how to configure Aliases to control recording of call audio.  Additionally, 
-the playlist editor wiki provides details on how to setup logging and recording of messages, events, and
-baseband sample data produced by the channel decoders.
+* **Call audio recording** is turned on per alias. See [How To: Record Audio](How-To-Guides#how-to-record-audio).
+* **Baseband I/Q, demodulated bitstream and MBE frame recordings** are turned on per channel. See
+  [Playlist Editor - Recording](Playlist-Editor#recording-section).
+* **Tuner (wideband) recordings** capture an SDR's entire bandwidth for later playback as a recording tuner. See
+  [Tuners - Recording Tuners](Tuners#recording-tuners).
 
 ### Streaming
-Streaming of audio produced by each decoding channel is controlled by Aliases.  See the [Playlist Editor](Playlist-Editor) 
-wiki for details on how to configure Aliases to control streaming of call audio.
+Call audio for selected aliases can be streamed to services such as Broadcastify Calls, Broadcastify Feeds,
+Rdio Scanner, Thinline Radio, OpenMHz and Icecast/Shoutcast servers. See [Streaming](Streaming).

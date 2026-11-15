@@ -1,30 +1,31 @@
-# Support
+# Help / Support
 
-## User Help & Questions
-There are a number of sdrtrunk users that provide online help and support to our user community.
+## Getting Help
+The sdrtrunk user community offers help on these forums:
 
-### [Discord](https://discord.gg/HJQaKYE)
-An online chat server with several support channels (#general, #support, #devel)
+* **[Discord](https://discord.gg/HJQaKYE)**: chat server with #general, #support and #devel channels.
+* **[Google Groups](https://groups.google.com/forum/#!forum/sdrtrunk)**: email discussion group.
+* **[Facebook](https://www.facebook.com/groups/349869155471147/)**: user group.
 
-### [Google Groups](https://groups.google.com/forum/#!forum/sdrtrunk)
-This is an email support group
+Before you ask, check the [FAQ](FAQ) and the [User Manual](User-Manual). Most decoding problems are solved by
+[calibrating your tuner](Tuners#calibrating-sdr-tuners).
 
-### [Facebook](https://www.facebook.com/groups/349869155471147/)
-A Facebook user group.
+## Reporting Bugs and Requesting Features
+Use [GitHub Issues](https://github.com/DSheirer/sdrtrunk/issues) to report bugs and request features. GitHub Issues
+is **not** a support forum. Please post questions on the forums above, not as new issues.
 
-## Reporting Bugs/Errors and Feature Requests
+### Tips for Reporting a Bug
+1. Search the existing GitHub issues and the support forums. Someone may already have reported it.
+2. Ask on a support forum to see if others have the same problem. The developer usually opens an issue to track
+   confirmed bugs.
+3. If you open an issue, include:
+   * sdrtrunk version (shown in the main window title).
+   * Operating system, CPU and memory.
+   * Your SDR(s).
+   * The application log, or the relevant error from it (**View > Application Log Files**).
+   * For performance or hanging problems, a **File > Reports > Processing Diagnostic Report** and/or
+     **Thread Dump Report**.
+   * What you were doing when the problem happened, and how to reproduce it.
 
-### [GitHub Issues](https://github.com/DSheirer/sdrtrunk/issues)
-The Github Issues feature allows users to report bugs and request features to add to the software.  This is not a user
-support forum, so **please DO NOT open new issues to post user questions.**  This wastes developer time by 
-creating a mess that the developer has to clean up.
-
-### Tips for Reporting Bugs & Errors
-1. Search the list of GitHub issues and support forums to see if someone had already reported the error.
-2. Post a message on one of the support forums to see if someone else is having the same issue.  The developer will
-normally create a new GitHub issue to track the error through to resolution.
-3. If you don't get a response, go ahead and create a new issue.  Please provide as many details as possible:
-* Version of sdrtrunk
-* Operating System & Machine Specs (CPU & Memory)
-* sdrtrunk Application Log or relevant error printout from the log
-* What were you doing or how were you using the application when the error occurred?
+**Don't post your playlist file, logs or screenshots without checking them first.** Playlists can contain streaming
+passwords and API keys, and screenshots of the Radio Reference tab or map can show your user name and location.

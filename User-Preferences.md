@@ -1,191 +1,201 @@
-# User Preferences Editor
-You can access the User Preferences editor from the main application window via the **View** menu.
+# User Preferences
+Open the User Preferences editor from **View > User Preferences**. Settings are grouped by category in the tree on the
+left. Changes take effect right away unless a setting says that a restart is required.
 
-The user preferences editor contains sdrtrunk application settings that the user can customize.  These
-settings are organized by category.
+<!-- TOC -->
+* [Application](#application)
+  * [General](#general)
+  * [Appearance](#appearance)
+* [Audio](#audio)
+  * [Call Management](#call-management)
+  * [MP3](#mp3)
+  * [Playback / Tones](#playback--tones)
+  * [Record](#record)
+* [CPU](#cpu)
+  * [Vector Calibration](#vector-calibration)
+* [Decoder](#decoder)
+  * [JMBE Audio Library](#jmbe-audio-library)
+* [Display](#display)
+  * [Channel Events](#channel-events)
+  * [Talkgroup & Radio ID](#talkgroup--radio-id)
+* [File Storage](#file-storage)
+  * [Directories](#directories)
+* [Source](#source)
+  * [Tuners](#tuners)
+<!-- TOC -->
+
+## Application
+
+### General
+
+![Application - General](images/user_preferences_application.png "Application - General")
+
+* **Enable Diagnostic Monitoring**: turns on application health monitoring. sdrtrunk watches for problems such as
+  blocked processing threads and writes diagnostic details to the application log. These details help the developer
+  find problems, so leave this on.
+* **Channel Auto-Start Timeout**: when a playlist has auto-start channels, sdrtrunk counts down this many seconds
+  before starting them, so that you can cancel the auto-start.
+
+### Appearance
+
+![Application - Appearance](images/user_preferences_appearance.png "Application - Appearance")
+
+* **Theme**: the application theme: **Light**, **Dark**, **Nord**, **Dracula**, **Solarized Light**,
+  **Solarized Dark**, **Material Deep Ocean** or **Arc Dark**.
+* **Use Complementary Alias Colors**: for dark themes only. Alias colors that are hard to read on a dark background
+  are replaced with a complementary color.
+* **GUI Scale**: scales the size of all user interface components. Takes effect immediately. **Reset** returns to
+  100%.
+
+The spectral display and waterfall have their own color themes. See
+[Primary Application - Display Settings Panel](Primary-Application#display-settings-panel).
 
 ## Audio
-The audio tab contains settings for audio playback, recording and call handling.
 
 ### Call Management
-The call management editor contains settings for managing patch group streaming and duplicate call audio that can occur when 
-you are decoding multiple sites or control channels from the same trunked system.  In order for this
-duplicate call feature to work you must ensure that each of the decoding channels share a common
-**System** name.
+Settings for duplicate calls and patch group streaming.
 
-![Image of the user preferences editor with the Audio category and Calls Management editor pane showing](https://github.com/DSheirer/sdrtrunk/assets/4079756/65986c06-116b-40f5-8f5d-20a133496032)
+![Audio - Call Management](images/user_preferences_audio_duplicate_calls.png "Audio - Call Management")
 
-#### Duplicate Call Detection
-This section contains settings for enabling various methods of duplicate call detection.
+**Duplicate Call Detection.** When you monitor several sites or control channels of the same trunked system (for
+example, a P25 network), the same call is often broadcast on every site that has a participating radio, so sdrtrunk
+decodes it more than once. Duplicate call detection compares calls on channels that share the **same System name**
+in their channel configuration. It flags all but one copy as duplicates.
 
-* **Talkgroup** - enables duplicate call detection by called talkgroup.  This is the most-common method for
-duplicate call detection and handling.
-* **Radio ID** - enables duplicate call detection by calling radio ID.  This method of duplicate call 
-detection is disabled by default because it can have unintended side-effects as documented in the 
-preference editor pane.
+* **Talkgroup**: detects duplicates by matching talkgroup or patch group values. This is the usual method.
+* **Radio ID**: detects duplicates by matching the calling radio ID. Use with care: a radio dispatching to two
+  talkgroups at the same time can cause one of those calls to be flagged as a duplicate.
 
-Duplicate call detection is designed to work on radio systems where you are monitoring the control channels for multiple sites at the same time.  In P25 networks, the system will rebroadcast call audio on each site where a participating radio is currently registered.  This causes duplicate calls to be decoded by sdrtrunk.
+**Duplicate Call Suppression.** What to suppress for calls flagged as duplicates:
+* **Listening**: don't play duplicate audio.
+* **Recording**: don't record duplicate audio.
+* **Streaming**: don't stream duplicate audio.
 
-To enable duplicate call detection, make sure that all control channel configurations in the playlist editor have the same 'System' name in the channel configuration editor and specify how you want duplicate calls to be handled in the User Preferences as described in the next section.
-
-When the same call is simulcast or duplicated across multiple sites and control channels, sdrtrunk will compare the TO (ie talkgroup) and/or the FROM (ie radio) identifiers and if the values are the same, sdrtrunk will flag all but one of the calls as duplicate.  Each call that is flagged as a duplicate will be handled/suppressed according to your preferences for listening, recording and streaming.  
-
-#### Duplicate Call Suppression
-The settings in this section determines how duplicate call suppression is applied.
-
-* **Listening** - suppress monitoring of duplicate call audio.
-* **Recording** - suppress recording of duplicate call audio.
-* **Streaming** - suppress streaming of duplicate call audio.
-
-#### Patch Group Streaming.
-
-This setting controls how patch group audio calls are managed for streaming.
-
-* **Patch Group** - default setting allows patch group calls to stream just once using the patch group identifier.
-* **Individual Talkgroups** - causes each patch group call to be streamed multiple times, once for each patched talkgroup or radio identifier that is combined within the patch group.  
-
-Note: the **Individual Talkgroups** setting can cause the same call audio to be streamed multiple times where each time the audio is streamed for each distinct talkgroup or radio identifier.  Use caution when assigning talkgroups or radios for streaming to avoid situations where a patched audio call is sent multiple times over the same stream. 
+**Patch Group Streaming.** How a patch group call is streamed:
+* **Patch Group**: stream the call once, using the patch group identifier.
+* **Individual Talkgroups**: stream the call once for each talkgroup or radio in the patch. This can send the same
+  audio several times, so be careful which aliases you assign to each stream.
 
 ### MP3
-The MP3 preference editor contains settings that control the conversion/encoding of decoded audio to MP3
-audio format.
-![Image of the user preferences editor with the audio category and the MP3 editor pane showing](images/user_preferences_audio_mp3.png "User Preferences Editor - MP3 Audio")
+Settings for converting audio to MP3, used for MP3 recordings and streaming.
 
-* **Normalize Audio Before Encoding** - enables a process that attempts to normalize the audio volume
-before it is encoded to MP3.
-* **LAME Encoder Setting** - identifies the MP3 encoding format to use
-* **Input Audio Sample Rate** - identifies the input audio format to the MP3 encoder.  sdtrunk uses
-an application default of 8kHz sample rate with 32-bit sample size when generating audio.  Selecting
-another input sample rate will cause sdrtrunk to resample the audio from the system default format
-before it is sent to the MP3 encoder and incur additional CPU processing workload.
+![Audio - MP3](images/user_preferences_audio_mp3.png "Audio - MP3")
 
-### Output / Tones
-The output/tones editor controls audio playback device selection and playback tones insertion.
-![Image of the user preferences editor with the Audio category and the Output/Tones editor pane showing](images/user_preferences_audio_output_tones.png "User Preferences Editor - Audio Output / Tones")
+* **Normalize Audio Before Encoding**: evens out the audio volume before encoding.
+* **(LAME) Encoder Setting**: the MP3 encoding mode and bit rate, for example *CBR - Constant Bit Rate 16 kbps*.
+* **Input Audio Sample Rate**: the sample rate sent to the encoder. sdrtrunk produces audio at 8 kHz. Any other value
+  is resampled first, which uses more CPU.
 
-#### Audio Output Device
-* **Audio Output Device** - selects the audio output to use for audio playback.  sdrtrunk attempts
-to use the system default audio device which is generally correct for most users.  However, users
-with alternate audio hardware configurations can select from among the audio playback devices
-provided by the operating system. Click the **Test** button to generate a short tone on the selected
-audio output device to verify that sdrtrunk audio playback is configured correctly.
+### Playback / Tones
+The audio output device, and short tones inserted into playback.
 
-#### Audio Playback Insert Tones
-This feature inserts short tones during audio playback to indicate audio playback events.  sdrtrunk
-can insert these tones before audio playback to let you know what's going on with audio playback.
-* **Start Tone** - a short tone is injected before playback of each audio call.
-* **Priority PreemptTone** - a short one is injected when a higher priority call interrupts
-playback of the current audio call and starts playback of the higher priority call.
-* **Drop Tone** - a short tone is inserted when playback of a call is interrupted and dropped because
-an alias associated with the call indicates Do Not Monitor the audio.
+![Audio - Playback/Tones](images/user_preferences_audio_output_tones.png "Audio - Playback/Tones")
 
-You can select from among several tones and tone volumes for each of these tone insert events:
-* **Frequency** - controls the frequency of the generated insert tone.
-* **Volume** - controls the volume of the generated insert tone.
-* **Test** - the selected frequency and volume settings by clicking the test button.
+* **Audio Playback Device**: the device used for playback, and whether it's used in mono or stereo. sdrtrunk uses
+  the system default device, which is right for most computers. Click **Test** to play a test tone on the selected
+  device.
+* **Audio Playback Insert Tones**: short tones played to mark playback events:
+  * **Start Tone**: before each call.
+  * **Drop Tone - Do Not Monitor**: when a call is dropped because its alias is set to not listen.
+  * For each tone, choose the **Frequency** and **Volume**, and click **Test** to hear it.
 
 ### Record
-This preference editor allows you to select the default format for audio recordings.
-* **MP3** - the default recording format for all audio recordings.
-* **WAVE** - an alternate recording format.
+
+![Audio - Record](images/user_preferences_audio_record.png "Audio - Record")
+
+* **Audio Recording Format**: **MP3** or **WAVE** for call audio recordings.
+* **Baseband I/Q Recording Format**: the file format for tuner and channel baseband recordings: **sdrtrunk (.wav)**
+  or **SDRSharp (.iq)**. Both can be played back as [recording tuners](Tuners#recording-tuners).
 
 ## CPU
-![Image of the user preferences editor with the CPU category and the Vector Calibration editor pane showing](images/user_preferences_cpu_vector_calibration.png "User Preferences Editor - CPU Vector Calibration")
+
 ### Vector Calibration
-The sdrtrunk application can take advantage of advanced CPU processing capabilities called Single
-Instruction Multiple Data (SIMD) that enables the CPU to efficiently execute several calculations in parallel
-during the same CPU cycle.  The Java runtime was updated starting in JDK 17 to enable Java applications
-to use these CPU SIMD instructions.  However, as of Java 19 this SIMD support continues to be in a 
-preview status and has not been finalized yet.  Despite this preview status, the capability is 
-stable enough for use in the sdrtrunk application.
+sdrtrunk can use your CPU's SIMD (Single Instruction, Multiple Data) instructions, through the Java Vector API, to
+run several calculations at once. This can make some signal processing several times faster. SIMD support differs
+between CPUs, and sometimes the plain (scalar) code is faster. So sdrtrunk benchmarks each implementation on your
+computer and uses the fastest one.
 
-You may or may not notice any change in the processing workload on your computer with SIMD enabled
-or disabled.  Sometimes the performance impacts are minimal.  However, SIMD does speed up some of the
-data processing intensive operations by 4x or 8x.
+![CPU - Vector Calibration](images/user_preferences_cpu_vector_calibration.png "CPU - Vector Calibration")
 
-SIMD feature support across CPUs is not consistent and sometimes the SIMD operations can actually run slower
-than the non-SIMD operations.  Depending on the CPU, SIMD operations can process 2, 4, 8 or 16 operations
-at the same time. For these reasons, the sdrtrunk application has several options available to choose from for various
-processing-intensive tasks and the application must choose which SIMD option performs the best on 
-your computer.  The best SIMD processing option is determined through the vector calibraton process.
+Calibration runs automatically the first time you start sdrtrunk, and again when a new release adds calibrations.
 
-The Vector Calibration feature runs by default the first time that you launch the 
-application.  You can choose to cancel this calibration and run it at a later time by clicking the
-**Calibrate** button in this editor.
-
-Additional SIMD processing options will be added to the application over time.  As these options
-are included in releases, the vector calibration dialog will appear on application startup and 
-automatically run the calibration routines for only the newly added processing options.
-
-* **Enable SIMD Vector Operations** - enables using SIMD processing when your CPU supports it.  You
-must run the vector calibrations for this to have an effect.
-* **Don't Show Calibration Dialog** - disables automatic vector calibration dialog on application startup.
-* **Calibrations To Perform** - indicates the number of calibrations that will be run when you click the **Calibrate** 
-button
-* **Calibrate** - starts the calibration process.
-* **Reset All Calibrations** - resets all calibrations to default (ie not calibrated) so that they can be run again.
+* **Enable SIMD Vector Operations**: uses SIMD when your CPU supports it. Calibration must have been run.
+* **Don't Show Calibration Dialog When New Calibrations Are Available**: stops calibration from running
+  automatically at startup.
+* **Calibrations To Perform**: how many calibrations are waiting to run.
+* **Calibrate**: runs the waiting calibrations.
+* **Reset All Calibrations**: clears all calibration results so that they run again.
 
 ## Decoder
-![Image of the user preferences editor with the Decoder category and the JMBE Audio Library editor pane showing](images/user_preferences_jmbe.png "User Preferences Editor - JMBE Audio Library")
-### JMBE Audio Library
-The JMBE audio library can be used to decode digital audio frames for some decoders like APCO25 and DMR.  The
-sdrtrunk application bundle does not include the JMBE library.  However, you can download the source code for the
-JMBE library and compile it yourself and then update sdrtrunk to use that library.
 
-* **Current Version** - displays the current version of the library that's being used by sdrtrunk.
-* **File** - file location for the user-created JMBE library.
-* **Create Library** - opens a dialog to download the JMBE source code and compile the JMBE Audio Library.
-* **Check For Library Updates** - checks to see if there is a newer version of the JMBE library source code.
-* **Select** - allows you to select a compiled JMBE library file to use.
-* **Reset** - clears the currently selected JMBE library file.
-* **Alert when decoder requires missing JMBE library** - when selected, alerts you when you start a channel
-with a decoder that requires the JMBE audio library to produce audio, whenever the library is missing.
+### JMBE Audio Library
+P25, DMR and NXDN digital voice needs the JMBE audio library to turn IMBE/AMBE voice frames into audio. The library
+isn't included in the sdrtrunk bundle, but sdrtrunk can download its source code and build it for you.
+
+![Decoder - JMBE Audio Library](images/user_preferences_jmbe.png "Decoder - JMBE Audio Library")
+
+* **Current Version**: the version of the library in use.
+* **File**: the library file in use.
+* **Create Library**: downloads the JMBE source code and builds the library. Shown when no library is installed.
+* **Check For Library Update**: checks for a newer JMBE version and offers to build it.
+* **Select...**: selects a JMBE library file that you built yourself.
+* **Reset**: clears the selected library.
+* **Alert when decoder requires missing JMBE library**: warns you when you start a digital voice channel without the
+  library.
 
 ## Display
+
 ### Channel Events
-* **Timestamp Format** - selects the display format for timestamps in the Events tab for a decoding channel.
 
-![Image of the user preferences editor with the Display category and the Talkgroup and Radio ID editor pane showing](images/user_preferences_talkgroup_radio_format.png "User Preferences Editor - Talkgroup & Radio ID Formats")
+![Display - Channel Events](images/user_preferences_channel_events.png "Display - Channel Events")
+
+* **Timestamp Format**: the timestamp format used in the Now Playing **Events** tab.
+
 ### Talkgroup & Radio ID
-Select the display format for talkgroups and radio identifiers for each of the radio protocols 
-supported by the sdtrunk application.
+How talkgroups and radio IDs are displayed for each protocol.
 
-* **Decimal** - decimal (base-10) format.
-* **Hexadecimal** - hexadecimal (base-16) format
-* **Formatted** - custom format generally used for identifiers in that protocol.
-* **Fixed Width** - formats all values to the same number of digits, using zero prefix padding as necessary.
+![Display - Talkgroup & Radio ID](images/user_preferences_talkgroup_radio_format.png "Display - Talkgroup & Radio ID")
+
+* **Display Format**:
+  * **Decimal**: base 10.
+  * **Hexadecimal**: base 16.
+  * **Formatted**: the format normally used for that protocol's identifiers.
+* **Fixed Width**: pads values with leading zeros so that every value has the same number of digits.
 
 ## File Storage
-### Directories
-![Image of the user preferences editor with the File Storage category and the Directories editor pane showing](images/user_preferences_file_directories.png "User Preferences Editor - File Storage Directories")
-Select default or alternate file storage locations that sdtrunk uses to store file artifacts.
 
-* **Application Root** - the root folder for all application folders.  When you change this, it changes all of
-the other folder preferences to set the root for each of them.  However, you can override these changes
-for each of the child folders.
-* **Application Logs** - application log files.
-* **Configuration** - configuration files used by sdrtrunk
-* **Event Logs** - event logs generated by the channel decoders when event logging is enabled.
-* **JMBE Libraries** - location where sdrtrunk looks for the JMBE library on startup and the location
-where the JMBE audio library will be stored when the user downloads and compiles the library.
-* **PLaylists** - sdtrunk playlist directory.
-* **Recordings** - folder where channel recordings, tuner wideband recordings, demodulated bit stream
-recordings, and MBE frame recordings are stored.
-* **Screen Captures** - storage for screen captures generated by the user.
-* **Streaming** - temporary folder used for storing audio recordings awaiting streaming.  
+### Directories
+Where sdrtrunk stores its files.
+
+![File Storage - Directories](images/user_preferences_file_directories.png "File Storage - Directories")
+
+* **Application Root**: the parent folder of all the other folders (default `SDRTrunk` in your home folder).
+  Changing it moves the default location of every folder below, though each folder can still be set on its own.
+* **Application Logs**: application log files.
+* **Configuration**: configuration files.
+* **Event Logs**: channel event and message logs.
+* **JMBE Libraries**: where the JMBE library is built and looked for at startup.
+* **Playlists**: playlist files.
+* **Recordings**: call audio, tuner and channel baseband, bitstream and MBE recordings.
+* **Screen Captures**: screenshots.
+* **Streaming**: temporary files for calls waiting to be streamed.
+
+Click **Change...** to choose another folder, or **Reset** to restore the default.
+
+**File storage usage monitoring**: the maximum size thresholds (MB) used to monitor the **Event Logs** and
+**Recordings** folders. Usage is shown in the [Resource Status Panel](Primary-Application#resource-status-panel).
 
 ## Source
-### Tuner Channelizer
-SDR tuners capture a broad swath of the frequency spectrum containing multiple radio channels.  sdrtrunk 
-employs a channelizer to extract each radio channel for decoding.  sdrtrunk provides two channelizers to choose from.
-![Image of the user preferences editor with the Source category and the Tuner Channelizer editor pane showing](images/user_preferences_tuner_channelizer.png "User Preferences Editor - Tuner Channelizer")
 
-* **Heterdyne** - the heterdyne channelizer applies a mixing frequency to mix the channel of interest
-down to the zero frequency and then it uses a sequence of half-band decimation filters to incrementally
-divide the sample rate and bandwidth in half.  These half-band decimation filters are computationally
-efficient.  However, the filters do not provide a sharp cutoff at the channel band edges and this can sometimes 
-allow bleedover from strong adjacent channels.  Use this channelizer if you are only decoding a few channels to
-reduce the processing workload.
-* **Polyphase** - the polyphase channelizer uses a single filter and an FFT to break the entire bandwidth of the SDR
-into equal bandwidth channels.  This channelizer is more efficient than the heterodyne channelizer when you are decoding 
-three or more channels at the same time.  This is the default channelizer.
+### Tuners
+
+![Source - Tuners](images/user_preferences_tuner_channelizer.png "Source - Tuners")
+
+* **Channelizer Type**: how sdrtrunk extracts channels from a tuner's wideband samples. Restart sdrtrunk after
+  changing it.
+  * **Polyphase** (default): processes every channel in the tuner's bandwidth at once. More efficient when you're
+    decoding 3 or more channels.
+  * **Heterodyne**: processes each channel on demand. Can work better on computers with limited resources that
+    decode only a few channels, but its filters are less sharp, so strong adjacent channels can bleed through.
+* **SDRPlay RSPduo Selection Mode**: **Single Tuner 1**, **Single Tuner 2** or **Dual Tuner**. Restart sdrtrunk
+  after changing it. See [Tuners - SDRplay RSPduo](Tuners#sdrplay-rspduo).

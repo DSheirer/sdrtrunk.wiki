@@ -1,381 +1,294 @@
 # Primary Application Window
-The following sections detail how to use the features available in the sdrtrunk primary application window.
+The primary application window is where you watch spectrum activity, listen to calls and monitor the channels that
+are decoding.
 
 <!-- TOC -->
-* [Primary Application Window](#primary-application-window)
 * [Overview](#overview)
 * [Menus](#menus)
-* [Spectral & Waterfall Display Panels](#spectral--waterfall-display-panels)
-  * [Spectral Display Panel](#spectral-display-panel)
-    * [Spectral Display - Context Menus](#spectral-display---context-menus)
-  * [Waterfall Display Panel](#waterfall-display-panel)
-    * [Waterfall - Context Menus](#waterfall---context-menus)
-  * [Zooming - Spectral and Waterfall Display](#zooming---spectral-and-waterfall-display)
+* [Spectral and Waterfall Display](#spectral-and-waterfall-display)
+  * [Display Settings Panel](#display-settings-panel)
+  * [Spectrum and Waterfall Context Menu](#spectrum-and-waterfall-context-menu)
+  * [Zooming and Panning](#zooming-and-panning)
+  * [Radio Reference Hover Candidates](#radio-reference-hover-candidates)
 * [Audio Playback Panel](#audio-playback-panel)
-  * [Audio Playback Panel - Context Menus](#audio-playback-panel---context-menus)
-* [Tabbed Views](#tabbed-views)
-  * [Now Playing](#now-playing)
-    * [Decoding Channels Table](#decoding-channels-table)
-    * [Selected Channel - Tabbed Views](#selected-channel---tabbed-views)
-    * [Selected Channel - Details View](#selected-channel---details-view)
-    * [Selected Channel - Events View](#selected-channel---events-view)
-    * [Selected Channel - Messages View](#selected-channel---messages-view)
-    * [Selected Channel - Channel View](#selected-channel---channel-view)
-  * [Map](#map)
-    * [Map Controls](#map-controls)
-  * [Tuners](#tuners)
-  * [Playlist Editor](#playlist-editor)
+* [Now Playing](#now-playing)
+  * [Decoding Channels Table](#decoding-channels-table)
+  * [Choosing Table Columns](#choosing-table-columns)
+  * [Details Tab](#details-tab)
+  * [Events Tab](#events-tab)
+  * [Messages Tab](#messages-tab)
+  * [Channel Tab](#channel-tab)
+* [Map](#map)
+* [Tuners](#tuners)
+* [Playlist Editor](#playlist-editor)
 * [Streaming Status Panel](#streaming-status-panel)
+* [Resource Status Panel](#resource-status-panel)
+* [Message Recording Viewer](#message-recording-viewer)
 <!-- TOC -->
 
 # Overview
-The sdrtrunk primary application window is composed of the following sections:
-* **Spectral Display** - displays the frequency content of the currently selected tuner
-* **Waterfall** - displays a running history of the frequency content from the spectral display.
-* **Audio Playback** - displays in-progress call audio playback
-* **Tabbed Views** - a set of tabbed views:
-  * **Now Playing** - a table of channels currently decoding with a selected channel activity detail panel
-  * **Map** - a map view for displaying decoded mobile radio GPS locations
-  * **Tuners** - view of tuners and tuner control editors
-  * **Playlist Editor** - quick-access button to open the [Playlist Editor](Playlist-Editor)
-* **Streaming Status** - status of audio streaming call activity
+From top to bottom, the window contains:
 
-![Image of the primary application window with highlighting of the main functional sections](images/application_overview.png "Application Overview")
+* **Menu bar**: File, View and Screen Capture.
+* **Spectral display and waterfall**: the frequency content of the selected tuner, with overlays for decoding
+  channels.
+* **Audio playback panel**: the call audio that is currently playing.
+* **Tabbed views**:
+  * **Now Playing**: the decoding channels and details about the selected channel.
+  * **Map**: GPS positions reported by radios, and Radio Reference tower sites.
+  * **Tuners**: your SDRs and their settings.
+  * **Playlist Editor**: a shortcut that opens the [Playlist Editor](Playlist-Editor).
+* **Streaming status panel** (optional): audio streaming activity.
+* **Resource status panel**: CPU, memory and disk use.
+
+![The primary application window](images/application_overview.png "Primary Application Window")
 
 # Menus
-The following menus are available at the top of the primary application window.
-* **File** Menu
-  * **Exit** - shutdown the application.
-* **View** Menu
-  * **Playlist Editor** - opens the [Playlist Editor](Playlist-Editor) window
-  * **User Preferences** - opens the [User Preferences](User-Preferences) editor.
-  * **Icon Manager** - opens the [Icon Manager](Icon-Manager) editor.
-  * **Logs & Recordings** - opens a system file explorer to the sdrtrunk applicaton directory where the log files and 
-recordings are stored
-  * **Tuners** - presents a list of system tuners allowing you to select a specific tuner for display in the Spectral 
-Display window.
-  * **Disable Spectrum & Waterfall** - disables the Spectral Display and Waterfall and pauses FFT calculations.  Use 
-the **View >> Tuners** menu to select a tuner and restart the displays.
-  * **Show Streaming Status** - toggle button to turn on or off the streaming status panel at the bottom of the primary 
-application window.
-* **Screen Capture** Menu - button to take a screenshot of the primary application window.  Screenshots are stored in the 
-sdrtrunk screenshots directory.  Use the **View >> Logs & Recordings** menu item to open a file explorer to the
-sdrtrunk directory and access screenshots.
 
-# Spectral & Waterfall Display Panels
-## Spectral Display Panel
-The spectral display panel provides a zoomable view of the frequency content from the currently selected tuner.  On 
-startup, the application automatically selects the first tuner for display, unless the user has disabled the 
-spectral and waterfall displays.  
+![The File menu](images/menu_file.png "File Menu")
 
-The spectral display overlays the frequency spectrum with channel overlays for each decoding channel that you define in 
-the playlist manager as well as dynamically allocated traffic channels when decoding trunked radio systems.  The cursor 
-also displays the frequency value and current zoom levels when you hover your mouse over the spectral display areas.
+**File** menu
+* **Reports**
+  * **Processing Diagnostic Report**: creates a report of the state of the decoding channels and processing
+    threads. Attach it when you report a performance or decoding problem.
+  * **Thread Dump Report**: creates a Java thread dump for troubleshooting a frozen or unresponsive application.
+* **Exit**: shuts down sdrtrunk.
 
-![Image of the context menu that appears when you right-click on the spectral display panel](images/spectral_display_context_menu.png "Spectral Display Context MenuA")
+![The View menu](images/menu_view.png "View Menu")
 
-### Spectral Display - Context Menus
-Use a mouse right-click anywhere in the spectral display area to access the context menus.
+**View** menu
+* **Playlist Editor**: opens the [Playlist Editor](Playlist-Editor).
+* **Application Log Files**: opens a file browser at the application log folder.
+* **Audio Recordings**: opens a file browser at the recordings folder.
+* **Channel Event Log Files**: opens a file browser at the event log folder.
+* **Icon Manager**: opens the [Icon Manager](Icon-Manager).
+* **Message Recording Viewer (.bits)**: opens the [Message Recording Viewer](#message-recording-viewer).
+* **Screen Captures**: opens a file browser at the screen capture folder.
+* **User Preferences**: opens the [User Preferences](User-Preferences) editor.
+* **Tuners**: selects which tuner is shown in the spectral display.
+* **Disable Spectrum & Waterfall**: turns off the spectral display and waterfall and stops their FFT processing. Use
+  **View > Tuners** to turn them back on.
+* **Show Now Playing Channel Details**: shows or hides the Details/Events/Messages/Channel tabs below the Now
+  Playing table.
+* **Show Streaming Status**: shows or hides the [Streaming Status Panel](#streaming-status-panel).
+* **Show Resource Status**: shows or hides the [Resource Status Panel](#resource-status-panel).
 
-* **Channels** Menu - displays a list of channels currently under the cursor area and presents menu option(s) to display 
-each channel in the [Playlist Editor](Playlist-Editor)
+**Screen Capture** (keyboard shortcut **Alt+C**) saves a screenshot of the main window to the screen capture folder.
+Use **View > Screen Captures** to find it.
 
+# Spectral and Waterfall Display
+The upper panel shows the selected tuner's spectrum: the current frequency content on top, and the waterfall
+(recent history) below. Channels you are decoding, and traffic channels created by trunking decoders, appear as
+overlays. Hover the mouse to read the frequency under the cursor.
 
-* **Color** Menu - presents submenu options for configuring the color setting for each of the features displayed in the 
-Spectral Display and Waterfall panels.  A color chooser is presented for each submenu.  These settings are remembered
-across application restarts.
-  * **Channel** - channel overlay for a channel that is not currently enabled for processing.
-  * **Channel Processing** - channel overlay color for a channel that is currently enabled for processing.
-  * **Channel Selected** - channel overlay color for a channel that is currently selected in the Now Playing table.
-  * **Cursor** - color for the cursor and frequency/zoom details
-  * **Line** - color for frequency reference line details
-  * **Background** - background color for the spectral display
-  * **Gradient Bottom** - foreground color of the frequency content gradient.
-  * **Gradient Top** - foreground color of the frequency content gradient.
+![The spectral display and waterfall](images/spectral_waterfall_panel.png "Spectral and Waterfall Display")
 
+## Display Settings Panel
+Click the settings icon in the upper-right corner of the spectral display to open the **Display Settings** panel.
+It closes automatically when the mouse leaves it, unless you pin it open with the pin icon. All settings are
+remembered across restarts.
 
-* **Display** Menu - provides submenu options for configuring the spectral display.
-  * **Averaging** - controls the averaging of successive FFT calculation results.  A setting of 1 turns off 
-averaging and presents a dynamically changing spectral display.  Values higher than one indicate the quantity of FFT
-calculation results that are averaged together before display.  Higher values present a more stable frequency content
-display, but may not be dynamic enough to display very short duration signals.
-  * **Channel** - controls the display of channel overlays.  When you have a wide bandwidth tuner displayed with many 
-channels, the display can become cluttered.  Use these menu options to manage this display.
-    * **All** - displays all channel overlays.
-    * **Enabled** - only displays channels that are enabled for processing.
-    * **None** - turns off display of channel overlays.
-  * **FFT Width** - controls the size of the FFT used for calculating the frequency content from the currently selected 
-tuner.  Smaller values require less processing power but provide very coarse frequency resolution.  Higher values provide
-finer-grained frequency resolution but also require more processing power.
-  * **Frame Rate** - controls the number of FFT calculations per second.  Setting this value lower will decrease
-processing requirements, but the Spectral Display will be slow to refresh.  Setting this value higher will update the 
-spectral display more quickly, but will also require more processing.
-  * **Window Type** - configures the window used in the FFT calculation.  Different windows can affect the FFT 
-calculation in different ways with some windows producing a 'splattering' effect where higher strength
-signals splatter across the frequency spectrum.  Experiment with each window setting to find one that you prefer.
-  * **Smoothing** - controls the averaging of frequency bins across the FFT results.  Turning on smoothing will flatten
-out the frequency content and can reduce the peak values of signals while smoothing the signals and noise floor into a 
-softer appearance. Smoothing is turned off by default.  The submenu options control the averaging algorithm
-that is used and the number value range controls how many frequency bins are averaged together.
+![The display settings panel](images/spectral_display_settings_full.png "Display Settings Panel")
 
+* **Source**
+  * **Tuner**: the tuner shown in the display.
+* **Display**
+  * **Spectrum / Waterfall**: show or hide each section.
+  * **Pause**: freezes the waterfall so you can inspect a signal that has already gone by.
+  * **Theme**: the color theme for the spectrum and waterfall, including high-contrast, monochrome and color-blind
+    friendly palettes (Classic, Dark, Medium, Light, Green Phosphor, Amber, Grayscale, High Contrast Dark/Light,
+    Viridis, Cividis, Inferno).
+  * **dB Scale**: shows the decibel scale.
+* **FFT**
+  * **Size**: FFT size and the resulting frequency resolution (Hz per bin). Larger sizes show finer detail but use
+    more CPU.
+  * **Window**: the FFT window function. Some windows reduce "splatter" from strong signals.
+  * **Frame Rate**: spectral updates per second. Lower values use less CPU.
+  * **Averaging**: smooths the spectrum over successive FFTs, from **Fast** (no averaging) to **Slow**.
+  * **Peak Hold**: keeps the peak level of each frequency bin.
+* **Channels**
+  * **Show**: which channel overlays to draw (for example, all channels or only processing channels).
+  * **Hover Details**: shows channel details when you hover over a channel overlay.
+* **Radio Reference**
+  * **Hover Candidates**: shows nearby Radio Reference systems and frequencies when you hover over a signal (see
+    [below](#radio-reference-hover-candidates)).
+  * **Nearby**: how many cached Radio Reference frequencies are within range of your location.
 
-* **Zoom** Menu - allows you to zoom the spectral and waterfall displays.  
+## Spectrum and Waterfall Context Menu
+Right-click anywhere in the spectrum or waterfall to open the context menu. The items depend on what is under the
+cursor:
 
+![Right-click menu in the waterfall over a decoding channel](images/waterfall_context_menu.png "Waterfall Context Menu")
 
-* **Disable Spectrum & Waterfall** Menu - a toggle button controlling FFT calculations and the
-spectral and waterfall displays.  When disabled, both displays show empty frequency content and a label 
-indicating **DISABLED - Right Click to Select a Tuner**.  Use the context menu to select a tuner and 
-enable FFT calculations and spectral and waterfall displays.
+![Right-click menu in the spectrum away from any channel](images/spectral_display_context_menu.png "Spectrum Context Menu")
 
+* **View/Edit: _channel_**: opens the channel under the cursor in the [Playlist Editor](Playlist-Editor).
+* **Disable: _channel_**: stops a decoding channel.
+* **Radio Reference**: Radio Reference systems or frequencies near the cursor (premium subscription and a saved
+  location required).
+* **Zoom**: selects a zoom level.
+* **Pause Waterfall**: freezes the waterfall.
 
-* **Show - TUNER** Menu - an optional menu item that appears for each tuner that can be displayed in the 
-spectral and waterfall displays.  Use one of the show tuner menu options to reenable display of frequency content
-after you have disabled the spectral and waterfall displays.
+## Zooming and Panning
+* **Zoom**: scroll the mouse wheel to zoom in and out around the frequency under the mouse.
+* **Pan**: left-click and drag to scroll across a zoomed display.
 
-## Waterfall Display Panel
-The waterfall panel displays a running history of the frequency content from the spectral display.
-
-![Image of the context menu that appears when you right-click on the waterfall panel](images/waterfall_context_menu.png "Waterfall Context MenuA")
-
-### Waterfall - Context Menus
-Use a mouse right-click anywhere in the waterfall display area to access the context menus.
-
-* **Pause** Menu - toggles on/off pausing of the waterfall display.  This allows you to pause the display to inspect the frequency
-values for signals that have appeared in the recent past history so that you can configure a decoding channel for the 
-correct frequency.  
-
-
-* **Color / Display / Zoom / Disable Spectrum & Waterfall** Menus - these are the same menu options that are available in the Spectral Display context menu (see above).
-
-## Zooming - Spectral and Waterfall Display
-* **Zoom** - use your mouse scroll wheel to zoom in and out of the spectral and waterfall displays.  The panels zoom
-about the frequency center currently under the mouse so that you can hover over a signal and quickly zoom in on that
-signal.  A zoom control appears at the bottom of the waterfall display panel to show the zoom size and the location of 
-the zoomed area relative to the unzoomed frequency spectrum.
-
-
-* **Drag To Scroll** - use the mouse left-click drag to scroll across the zoomed-in displays and change the currently
-visible portion of the frequency spectrum.
+## Radio Reference Hover Candidates
+If you have a Radio Reference premium subscription and have set **My Location** (see [Map](#map)), sdrtrunk builds an
+offline cache of nearby Radio Reference data in the background. When **Hover Candidates** is on, hovering over a
+signal shows a card with candidate systems or frequencies near that frequency, ordered by distance from your
+location.
 
 # Audio Playback Panel
-The audio playback panel displays the current audio playback of either a single (mono) channel to both speakers or two 
-channels (stereo) with separate call audio in each of the left and right audio channels.
+The audio panel shows the call that is playing: a single **MONO** channel, or **LEFT** and **RIGHT** channels when
+your audio device is set up for stereo playback. The panel shows the alias of the call that is playing.
 
-* **Mute Button** - the speaker icon controls muting of audio playback.  Green indicates the audio is unmuted.  Red
-indicates the audio is muted.  Click the speaker icon to toggle between muted and unmuted.
+* **Speaker button**: click to mute or unmute all audio playback. A red, crossed-out speaker means muted.
+* **M**: shown in a channel when it is muted.
 
+Right-click the audio panel for the context menu:
 
-* **MONO Panel** - displays the current call audio information when configured for a single playback channel.
+![The audio playback panel context menu](images/audio_playback_context_menu.png "Audio Playback Context Menu")
 
+* **Audio Playback Device ...**: opens [User Preferences - Playback/Tones](User-Preferences#playback--tones) to choose
+  the output device.
+* **Audio Volume**: a volume slider, shown when the audio device supports gain control.
 
-* **LEFT Panel** - displays call audio details for the left audio channel when configured for stereo playback channels.
+# Now Playing
+The Now Playing tab lists the channels that are decoding. Select a channel to see its details in the tabs below the
+table. Use **View > Show Now Playing Channel Details** to hide or show those tabs.
 
+![Now Playing tab](images/now_playing_decoding_channels.png "Now Playing - Decoding Channels")
 
-* **RIGHT Panel** - displays call audio details for the right audio channel when configured for stereo playback channels.
+## Decoding Channels Table
+* **Status**: the state of the channel's decoder.
+  * **ACTIVE**: decoding signaling.
+  * **CALL**: an unencrypted voice call is in progress.
+  * **CONTROL**: decoding a trunked system's control channel.
+  * **DATA**: decoding a data transmission.
+  * **ENCRYPTED**: an encrypted call is in progress.
+  * **FADE**: nothing decoded for the last couple of seconds.
+  * **IDLE**: no activity.
+  * **RESET**: the channel is being reset for reuse.
+  * **TEARDOWN**: a traffic channel's call has ended and the channel is shutting down.
+* **Decoder**: the protocol decoder, for example `P25-1` or `DMR`.
+* **From**: the calling radio identifier.
+* **Talker**: the talker alias broadcast by the calling radio, when the system sends one (P25 and DMR).
+* **Alias** (From): your alias for the calling radio.
+* **To**: the called talkgroup or radio identifier.
+* **Alias** (To): your alias for the called identifier.
+* **Channel**: the logical channel number.
+* **Frequency**: the channel frequency.
+* **Channel Name**: the name from the channel configuration. Traffic channels created by trunking decoders show the
+  name of their control channel's configuration, for example `T-Control`.
 
-![Image of the context menu that appears when you right-click on the audio playback panel](images/audio_playback_context_menu.png "Audio Playback Panel - Context Menu")
+## Choosing Table Columns
+Click **Columns** (upper-right of the table) to choose which columns are shown. Check or uncheck columns, use
+**Move Up**/**Move Down** to reorder them, or drag column headers in the table. **Reset** restores the default
+layout. The Events and Messages tabs have their own **Columns** buttons.
 
-## Audio Playback Panel - Context Menus
-Right-click anywhere along the audio playback panel to access the context menu.
+![The Now Playing columns editor](images/now_playing_columns_editor.png "Now Playing Columns")
 
-* **Configure** - button to open the [User Preferences](User-Preferences) editor and configure the mixer or sound 
-card to use for audio playback.  Each sound card or mixer device can be selected and configured for mono or stereo 
-audio playback, when supported by the audio device.
+## Details Tab
+Shows the selected channel's **System**, **Site** and **Channel Name**, and a summary built by the decoder. For
+trunked systems like P25, the summary includes the network (WACN/system/NAC), the current site and its control
+channels, neighbor sites, and active talker aliases. Click **Refresh** to update it.
 
+![Details tab](images/selected_channel_tabbed_view.png "Selected Channel - Details")
 
-* **Channel: MONO** Menu - presents submenu options for configuring the MONO playback channel.
-  * **Mute** Menu - mutes just this channel.  When muted, a red 'R' appears in the channel panel.
-  * **Volume** - controls audio volume for just this channel.
+## Events Tab
+Lists the events decoded on the selected channel, such as calls, registrations, affiliations and data calls.
+To log events to a file, enable event logging in the channel configuration's [Logging](Playlist-Editor#logging-section)
+section.
 
+![Events tab](images/selected_channel_events_view.png "Selected Channel - Events")
 
-* **Channel: LEFT** Menu - presents submenu options for configuring the LEFT playback channel with the same Mute and 
-Volume submenu options.
+* **Filters**: choose which event types are shown. Filters are specific to each protocol.
+* **Clear**: removes the events from the table.
+* **History**: how many events are kept in the table.
+* **Columns**: choose which columns are shown.
 
+Columns: **Time**, **Duration**, **Event**, **From**, **Talker**, **Alias**, **To**, **Alias**, **Channel**,
+**Frequency** and **Details**. The timestamp format is set in
+[User Preferences - Channel Events](User-Preferences#channel-events).
 
-* **Channel: RIGHT** Menu - presents submenu options for configuring the RIGHT playback channel with the same Mute and
-  Volume submenu options.
+## Messages Tab
+Lists every message decoded on the selected channel, with **Time**, **Protocol**, **Timeslot** (0 for non-TDMA
+protocols) and **Message**. The **Filters**, **Clear**, **History** and **Columns** controls work the same as in the
+Events tab. To log messages to a file, enable message logging in the channel configuration's
+[Logging](Playlist-Editor#logging-section) section.
 
-![Image of the tabbed views in the primary application window](images/now_playing_tabbed_views.png "Now Playing - Tabbed Views")
+![Messages tab](images/selected_channel_messages_view.png "Selected Channel - Messages")
 
-# Tabbed Views
-At the middle of the application window are a collection of tabbed views that provide access to the Now Playing view, 
-Map view, Tuners view and Playlist Editor access button.
+## Channel Tab
+Shows the selected channel's own spectrum and signal quality:
 
-## Now Playing
-The **Now Playing** tabbed view displays a table of channels currently decoding in the application.  Each channel row
-can be selected and you can access details about the channel in the Selected Channel tabbed views below.
+* **Channel spectrum**: the channel's narrowband spectrum and waterfall, centered on the channel, with its bandwidth
+  marked. The header shows the tuner PPM, the frequency corrections applied by the decoder, and the tuner, channel and
+  decoder frequency offsets. Click the settings icon to adjust this display.
+* **Demodulated symbols** (digital decoders): a plot of the demodulated symbols. Tight, well-separated horizontal
+  bands indicate a clean signal. Smeared or overlapping bands indicate a weak signal, interference, simulcast
+  distortion or the wrong modulation setting.
+* **Audio squelch** (analog decoders such as NBFM): the noise squelch plot and controls. See
+  [How To: Set Up and Use NBFM Squelch](How-To-Guides#how-to-set-up-and-use-nbfm-squelch).
 
-![Image of the active decoding channels table in the primary application window](images/now_playing_decoding_channels.png "Now Playing - Decoding Channels Table")
+![Channel tab showing a P25 channel spectrum and demodulated symbols](images/selected_channel_channel_view.png "Selected Channel - Channel")
 
-### Decoding Channels Table
-The decoding channels table lists the channels currently enabled for decoding.  The following is a description of the 
-column contents.
+# Map
+The Map tab shows positions reported by radios over GPS-capable protocols (P25, DMR, Fleetsync, Tait, LoJack), plus
+the locations of Radio Reference tower sites.
 
-* **Status** - indicates the status or state of the decoder assigned to the channel.  User-activated channels will 
-normally decode until the user stops the channel.  Traffic channels that are dynamically created by the decoders will
-exist in a sequence of states until the decoder decides to stop the channel when the activity on that traffic channel
-has ceased.
-  * **ACTIVE** - the decoder is actively decoding information from the channel.
-  * **CALL** - unencrypted call audio is active on the channel.
-  * **CONTROL** - the decoder is actively decoding control messaging.
-  * **DATA** - the decoder is decoding a data packet.
-  * **ENCRYPTED** - channel messages are encrypted, normally associated with an encrypted call.
-  * **FADE** - the decoder has not decoded any messages or audio in at least the preceding two seconds.
-  * **IDLE** - channel is idle and the decoder is not decoding any messages or audio activity.
-  * **RESET** - channel is being reset to be reused.
-  * **TEARDOWN** - traffic channel activity has ceased and the channel is being torn down and stopped.
+![Map tab](images/map_view_tab.png "Map")
 
-* **Decoder** - the radio protocol decoder selected for the channel.
-* **From** - one or more identifiers for the calling or sending entity.
-* **Alias** - alias(es) for the identifiers listed in the **From** column
-* **To** - one or more identifiers for the called or receiving entity.
-* **Alias** - alias(es) for the identifiers listed in the **To** column
-* **Channel** - logical channel identifier
-* **Frequency** - center tuned frequency for the channel
-* **Channel Name** - name assigned to the channel by the user in the channel configuration.  Dynamically created traffic 
-channels will display **TRAFFIC** in this column.
+* **My Location**: your saved location. Radio Reference features use it to sort nearby systems by distance.
+  * **Set Current**: saves the center of the map as your location. You can also right-click the map and choose
+    **Set My Location Here**.
+  * **Center On**: centers the map on your location.
+* **Zoom**: the map zoom level. You can also zoom with the mouse wheel and pan by dragging.
+* **Radio Reference Sites**: shows Radio Reference tower sites on the map (premium subscription required). Hover over
+  a site to see its frequencies.
+* **Tracked entities table**: radios that have reported a position. Select one to see its track.
+  * **Delete / Delete All**: removes the selected or all tracked entities.
+  * **Clear Map**: clears plotted tracks.
+  * **Replot All**: redraws all tracks.
+  * **Follow**: keeps the map centered on the selected entity.
+* **Track History Length**: how many positions are kept for each track.
+* **Center on Selection**: centers the map when you select an entity.
+* **Selected System** and position table: the time, latitude and longitude of each position in the selected track.
 
-![Image of the selected channel tabbed views in the Now Playing tab](images/selected_channel_tabbed_view.png "Selected Channel - Tabbed and Details View")
+# Tuners
+The Tuners tab lists your SDRs, and shows the editor for the selected tuner. See [Tuners & SDRs](Tuners).
 
-### Selected Channel - Tabbed Views
-You can select individual channel rows in the decoding channels table and see channel and decoder status information in
-the tabbed views below the table.
+# Playlist Editor
+The **Playlist Editor** tab button opens the [Playlist Editor](Playlist-Editor) window.
 
-### Selected Channel - Details View
-The selected channel details view displays summary information about the channel or radio system produced by the channel
-decoder.  For certain radio protocols like the APCO25, the decoder assembles summary details about the radio
-network and individual radio sites and channels.  For other radio protocols, the decoder assembles a list of
-observed entities active on the radio channel.
-
-* **System** - the user-assigned system label specified in the channel configuration.
-* **Site** - the user-assigned site label specified in the channel configuration.
-* **Channel Name** - the user-assigned channel name specified in the channel configuration.
-* **Refresh** Button - refreshes the details panel with the latest summary information from the decoder.
-
-![Image of the selected channel events view in the Now Playing tab](images/selected_channel_events_view.png "Selected Channel - Events View")
-
-### Selected Channel - Events View
-The events view displays a list of events occurring on the currently selected channel.  You can enable logging of
-these events in the [Playlist Editor](Playlist-Editor) channel configuration in the **Logging** tab.
-
-* **Filter** Button - provides options for filtering the contents of the events view.  The set of filters are 
-specific to each decoder protocol.
-
-
-* **Clear** Button - clears the contents of the events table.  This button also has a down-click arrow submenu where you can
-specify the quantity of events to keep in the table view.  The default history value is 500.
-
-The following describes the columns of the events table.
-* **Time** - timestamp for the event.  You can configure the timestamp format in the [User Preferences](User-Preferences) editor.
-* **Duration** - duration for events like audio calls that are not discrete time events.
-* **Event** - description of the event type
-* **From** - one or more entity identifiers that initiated the event.
-* **Alias** - alias(es) for the from identifiers.
-* **To** - one or more entity identifiers involved in the event.
-* **Alias** - alias(es) for the to identifiers.
-* **Channel** - logical channel ID where the event occurred.
-* **Frequency** - of the channel for the event.
-* **Details** - of the event.
-
-![Image of the selected channel messages view in the Now Playing tab](images/selected_channel_messages_view.png "Selected Channel - Messages View")
-
-### Selected Channel - Messages View
-This view displays a table of messages decoded from the channel.  You can enable logging of these messages in the 
-[Playlist Editor](Playlist-Editor) channel configuration in the **Logging** tab.
-
-The following describes the columns of this table:
-
-* **Time** - timestamp of the message
-* **Protocol** - decoded radio protocol for the message
-* **Timeslot** - timeslot where the message occurred.  This will always be zero for non-TDMA radio protocols.
-* **Message** - a description of the decoded message.
-
-![Image of the channel view tab for the selected channel in the Now Playing tab](images/selected_channel_channel_view.png "Selected Channel - Channel View")
-
-### Selected Channel - Channel View
-The channel view provides details about the signal quality for the decoding channel and access to adjusting squelch 
-control when the channel uses the NBFM decoder.  Each decoding channel produces occasional signal strength measurements
-and those measurement details are displayed in the **Power(dB)** meter.  This meter is not calibrated and the power 
-readings are as measured from the digitized channel sample stream.
-
-**Note:** the power meter details will be empty until you select a channel in the Now Playing Decoding Channels table.  
-Additionally, the peak power measurement is reset each time you navigate away from the channel tab view by clicking on 
-another tab in the selected channel tabbed views or by selecting another channel in the Decoding Channels table while
-continuing to view the channel view tab for the selected channel.
-
-* **Power (dB)** - meter that displays squelch and power measurement details for the currently selected channel.
-  * **Grey Bar** - current power level
-  * **Blue Line** - current squelch threshold (when supported by the decoder)
-  * **Pink LIne** - peak power level observed on the channel.  This value is reset each time you refresh the channel 
-view by switching to another tab in the selected channel tabs and then revisiting the channel tab.
-
-
-* **Peak** - peak observed channel power (dB)
-
-
-* **Power** - current channel power (dB)
-
-
-* **Squelch** - current squelch threshold (dB),  Displays **Not Available** when squelch is not supported by the decoder.
-
-
-* **Up Arrow** - increases the squelch threshold
-
-
-* **Down Arrow** - decreases the squelch threshold
-
-![Image of the map view tab](images/map_view_tab.png "Selected Channel - Messages View")
-
-## Map
-Displays an Open Street Maps view for displaying geo-registered events produced by the channel decoders.  Certain protocols 
-like APCO25, DMR and Fleetsync can produce radio GPS position reports and display those reports on the map.
-
-### Map Controls
-* **Zoom** - mouse scroll wheel controls zoom in/out of the map
-* **Drag** - mouse left-click and hold to drag and reposition the map view.
-* **Context Menu** - mouse right-click anywhere in the map area to access the context menu.
-  * **Set Default Location & Zoom** Menu - stores the map's current view coordinates and zoom level as the default map view 
-used when the application starts.
-
-## Tuners
-The tuners tab displays a list of tuners currently accessible by the sdrtrunk application.  See the [Tuners](Tuners)
-wiki page for details on configuring and using the SDR tuners.
-
-## Playlist Editor
-
-The playlist editor button in the tabbed views provides quick access to launch the [Playlist Editor](Playlist-Editor)
-
-![Image of the streaming status panel](images/streaming_status_panel.png "Streaming Status Panel")
 # Streaming Status Panel
-The streaming status panel displays a status table for the enabled audio streaming configurations.  Streaming is 
-configured in the [Playlist Editor](Playlist-Editor) and aliases are assigned to one or more streaming configuration. 
-This status panel displays the status of audio call streaming for each streaming configuration.  The following 
-describes the columns of the status table:
+Turn this panel on with **View > Show Streaming Status**. It shows each enabled streaming configuration and the
+progress of its uploads. Streaming is configured in the [Streaming](Streaming) tab of the Playlist Editor.
 
-You can control display of the streaming status panel via the **View >> Show Streaming Status** menu option in the 
-primary application window.
+![The streaming status panel](images/streaming_status_panel.png "Streaming Status Panel")
 
-* **Streaming** - icon to indicate the stream format
+* **Stream Type** and **Name**: the configuration.
+* **Status**: connection status, for example *Connected*, *Disabled* or an error.
+* **Queued**: completed calls waiting to be streamed.
+* **Streamed/Uploaded**: calls that have been streamed or uploaded.
+* **Duplicate Rejected**: calls the service rejected as duplicates, for example when another listener already
+  uploaded the same call to Broadcastify Calls.
+* **Aged Off**: calls dropped because they waited longer than the stream's maximum recording age. This happens when
+  more call audio is assigned to a stream than it can keep up with.
+* **Upload Error**: calls that failed to upload. Broadcastify can also reject calls when your computer's clock is
+  wrong.
 
+# Resource Status Panel
+The bar at the bottom of the window shows **CPU** use, **Allocated Memory**, **Used Memory**, and the disk space used
+by **Event Logs** and **Recordings**. Turn it on or off with **View > Show Resource Status**. The event log and
+recording size thresholds are set in [User Preferences - Directories](User-Preferences#directories).
 
-* **Name** - of the streaming configuration
+# Message Recording Viewer
+**View > Message Recording Viewer (.bits)** opens a viewer for demodulated bitstream recordings (`.bits` files)
+created with the channel **Demodulated Bitstream** recording option. Each protocol (DMR, NXDN, P25 Phase 1,
+P25 Phase 2) has its own tab. Use **Select...** to open a recording, then **Find** and **Message Filter** to search
+the decoded messages, and the event tables to inspect decoder state and decode events. This tool is mostly useful
+for troubleshooting and for developers.
 
-
-* **Status** - connection status for the stream
-
-
-* **Queued** - number of completed audio calls that have not yet been streamed.
-
-
-* **Streamed/Uploaded** - number of audio calls that have been streamed.
-
-
-* **Aged Off** - number of completed audio calls that could not be streamed or uploaded because the call audio is too 
-old.  This can happen when the call volume for the number of aliases assigned to the channel exceeds capacity of 
-the streaming channel and calls are aged off so that more current call audio can be streamed instead.
-
-
-* **Upload Error** - number of calls that were rejected for streaming.  This can happen with broadcastify 
-when multiple users are streaming for the same system.  Broadcastify accepts the first stream request and will
-reject subsequent and duplicate requests, based on call talkgroup and call timestamp.  Broadcastify can also reject call
-audio streaming requests when the service detects that your local computer system clock is not correct.
+![The message recording viewer](images/message_recording_viewer.png "Message Recording Viewer")

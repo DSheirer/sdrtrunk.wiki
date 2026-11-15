@@ -1,39 +1,35 @@
 # Icon Manager
-Access the Icon Manager from the main application window via the **View** menu.
-sdrtrunk provides a set of standard icons that can be used with Aliases (see [Playlist Editor](Playlist-Editor)) to 
-display an icon next to talkgroups, individual radios and other identifiers.  You can also add your own custom icons.
+Open the Icon Manager from **View > Icon Manager**.
 
-These icons are used in the **Now Playing** window in the columns where talkgroups and radio identifiers
-are listed.
+You can assign an icon to an [alias](Aliases). The icon appears next to the alias name in the Now Playing view and in
+the alias editor. sdrtrunk includes a set of standard icons, and you can add your own.
 
-## Type
-The type column indicates the type of icon.
-* **Standard** - a standard icon that is part of the sdrtrunk application bundle.
-* **Custom** - an icon added by the user.
-* **Default** - the default icon to use for all identifiers that do not have an icon specified.
+![The Icon Manager](images/icon_manager.png "Icon Manager")
 
-![Image of the icon manager](images/icon_manager.png "Icon Manager")
+## Icon Table
+* **Type**:
+  * **Standard**: an icon included with sdrtrunk.
+  * **Custom**: an icon you added.
+  * **Default**: the icon used for aliases that don't specify one.
+* **Icon**: the image.
+* **Name**: the name you choose in the alias editor's **Icon** list.
 
-* **Add** - adds a new icon to the list.  Presents a dialog where you select the icon file and the
-name to assign to the icon.
-* **Edit** - edit a custom icon that you have previously added.  Note: you cannot edit standard icons.
-* **Delete** - delete a custom icon that you have previously added.  Note: you cannot delete standard icons.
-* **Set As Default** - assigns the currently selected icon as the default icon.
+## Buttons
+* **Add**: adds a custom icon.
+* **Edit**: edits a custom icon. Standard icons can't be edited.
+* **Delete**: deletes a custom icon. Standard icons can't be deleted.
+* **Set As Default**: makes the selected icon the default icon.
 
-## Add or Edit Custom Icon
-Click the **Add** or **Edit** button in the Icon Manager window to add or edit a previously added
-icon file.
-![Image of the icon manager](images/icon_manager_add_icon.png "Icon Manager - Add Icon Dialog")
+## Add or Edit a Custom Icon
+Click **Add** or **Edit** to open the editor:
 
-* **Name** - name for referring to the icon when assigning the icon to various aliases in the Playist editor
-* **File** - button to open a file selection dialog for selecting an icon file.
-* **Save** - saves the current settings.
-* **Cancel** - cancels the add or edit session.
+![Adding a custom icon](images/icon_manager_add_icon.png "Add or Edit an Icon")
 
-## Icon/Image Formats
-You can add icons from a variety of image formats but the PNG image format is optimal.  Your icon 
-should have a transparent background so that it blends in with the other elements in the display 
-window.
+* **Name**: the name shown when you choose an icon for an alias.
+* **File**: selects the image file.
+* **Save**: saves the icon.
+* **Cancel**: closes the editor without saving.
 
-
-
+## Icon Image Formats
+Several image formats work, but **PNG with a transparent background** looks best, because it blends in with the rest of
+the display. Use a small image, roughly the height of a table row.

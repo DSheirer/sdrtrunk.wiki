@@ -1,278 +1,247 @@
 # Tuners and Software Defined Radios (SDR)
-<!-- TOC -->
-* [Tuners and Software Defined Radios (SDR)](#tuners-and-software-defined-radios--sdr-)
-  * [Supported SDRs](#supported-sdrs)
-  * [Overview](#overview)
-    * [Enable/Disable Tuner Use](#enabledisable-tuner-use)
-    * [USB HotPlug Detection](#usb-hotplug-detection)
-    * [Preferred Tuners](#preferred-tuners)
-  * [SDR Driver Setup](#sdr-driver-setup)
-    * [Install udev Rules](#install-udev-rules)
-  * [General Tuner Use](#general-tuner-use)
-    * [Tuner Table](#tuner-table)
-    * [Recording Tuners](#recording-tuners)
-    * [Tuner Editor](#tuner-editor)
-    * [Frequency Control](#frequency-control)
-    * [PPM Correction](#ppm-correction)
-    * [Enable Auto-Adjust PPM](#enable-auto-adjust-ppm)
-    * [Tuner-Specific Controls](#tuner-specific-controls)
-  * [Calibrating SDR Tuners](#calibrating-sdr-tuners)
-    * [Calibrating Tuner PPM](#calibrating-tuner-ppm)
-    * [Calibrating Tuner Gain](#calibrating-tuner-gain)
-  * [SDRPlay RSP Tuners](#sdrplay-rsp-tuners)
-    * [Setting Gain on RSP Tuners](#setting-gain-on-rsp-tuners)
-    * [SDRPlay RSPduo](#sdrplay-rspduo)
-    * [SDRPlay on Mac OS](#sdrplay-on-mac-os)
-  * [Troubleshooting](#troubleshooting)
-    * [Airspy R1/R2 - Dropped Samples At 10 MHz Sample Rate](#airspy-r1r2---dropped-samples-at-10-mhz-sample-rate)
 
+<!-- TOC -->
+* [Supported SDRs](#supported-sdrs)
+* [How sdrtrunk Uses Tuners](#how-sdrtrunk-uses-tuners)
+* [SDR Driver Setup](#sdr-driver-setup)
+* [Tuners Tab](#tuners-tab)
+  * [Tuner Table](#tuner-table)
+  * [Tuner Editor](#tuner-editor)
+  * [Frequency, PPM and Sample Rate](#frequency-ppm-and-sample-rate)
+  * [Tuner-Specific Controls](#tuner-specific-controls)
+* [Recording Tuners](#recording-tuners)
+* [Network Tuners (rtl_tcp)](#network-tuners-rtl_tcp)
+* [Preferred Tuners](#preferred-tuners)
+* [Calibrating SDR Tuners](#calibrating-sdr-tuners)
+  * [Calibrating Tuner PPM](#calibrating-tuner-ppm)
+  * [Auto-Adjust PPM](#auto-adjust-ppm)
+  * [Calibrating Tuner Gain](#calibrating-tuner-gain)
+* [SDRplay RSP Tuners](#sdrplay-rsp-tuners)
+* [Troubleshooting](#troubleshooting)
 <!-- TOC -->
 
 ## Supported SDRs
-sdrtrunk supports the following SDR dongles:
 
-* Airspy (Mini, R1, R2, Discovery HF+)
-* bladeRF
-* Funcube Dongle (Pro, Plus)
-* HackRF (HackRF One, Jawbreaker, RAD1O)
-* RTL-2832 (E4000, R820T, R820T2)
-* SDRPlay (RSP1, RSP1A, RSP1B, RSP2/pro, RSPduo, RSPdx) in Version 0.6.0
+| SDR | Notes |
+|---|---|
+| Airspy R1, R2, Mini | Bias-T supported. |
+| Airspy Discovery HF+ | Bias-T supported. |
+| bladeRF | All models, sample rates up to 122 MHz. |
+| Funcube Dongle Pro / Pro+ | Bias-T supported. |
+| HackRF One, Pro, Jawbreaker, RAD1O | |
+| HydraSDR RFOne | R828D tuner, up to 10 MHz sample rate, Bias-T. |
+| LimeSDR | |
+| RTL-2832 dongles | E4000, FC0012, FC0013, FC2580, R820T/R820T2 and R828D tuners. |
+| SDRplay RSP1, RSP1A, RSP1B, RSP2, RSPduo, RSPdx | Requires the SDRplay API. |
+| rtl_tcp server | See [Network Tuners](#network-tuners-rtl_tcp). |
+| Baseband recordings | sdrtrunk `.wav` and SDRSharp `.iq`. See [Recording Tuners](#recording-tuners). |
 
-## Overview
-sdrtrunk uses USB SDR dongles as a source of radio signals for decoding.  The application can also use wide bandwidth
-baseband recordings generated from SDR dongles.
+## How sdrtrunk Uses Tuners
+An SDR captures a block of spectrum as wide as its sample rate, and sdrtrunk can decode any number of channels inside
+that block at the same time. sdrtrunk manages your tuners as a pool. When a channel starts, including a traffic
+channel created by a trunking decoder, sdrtrunk finds a tuner that can cover the frequency. Once a tuner is supplying
+channels, sdrtrunk controls its center frequency and keeps all of its channels in range.
 
-### Enable/Disable Tuner Use
-sdrtrunk attempts to claim and use all SDRs that it finds when the application starts up.  You can disable individual
-SDRs so that sdrtrunk doesn't automatically claim them.  Some of the RTL-2832 based SDRs do not provide a consistently
-unique identifier, so if you move the SDR to a different USB port, this can impact the disabled setting for that SDR.
-
-### USB HotPlug Detection
-On Linux and OS-X systems, sdrtrunk can detect when you plugin or remove an SDR dongle.  The application will 
-automatically claim a newly added USB dongle and make it available for application use, unless the dongle was previously
-disabled by the user.  The Windows LibUsb library does not currently support USB Hot Plug detection to notify sdrtrunk 
-when new USB devices are available.  However, you can restart the application after adding a new USB device so that the 
-device can be used.
-
-### Preferred Tuners
-You can edit Channel configurations in the Playlist Editor to select a 'Preferred Tuner' to use with a channel.  When
-sdrtrunk starts the channel for decoding, it will attempt to use the preferred tuner that you selected if that tuner is 
-currently available and can also tune the channel.  When the preferred tuner is not available or can't tune the 
-channel's frequency, sdrtrunk will automatically select the another available tuner.
+* **Startup**: sdrtrunk claims every supported SDR it finds, unless you have disabled that SDR.
+* **Hot-plug**: on Linux and macOS, SDRs plugged in while sdrtrunk is running are detected and added automatically.
+  On Windows, restart sdrtrunk after plugging in a new SDR.
+* **Disabling**: a disabled SDR stays disabled across restarts. Some RTL-2832 dongles don't report a unique serial
+  number, so moving one to a different USB port can change which dongle the setting applies to.
+* **Edges and DC spike**: sdrtrunk avoids placing channels at the very edges of a tuner's bandwidth (filter roll-off)
+  and on the center DC spike, where signal quality suffers.
 
 ## SDR Driver Setup
-Install the driver(s) for your USB based SDR dongles.  Like many other SDR applications, sdrtrunk uses
-LibUsb to interface with SDR dongles.  If your dongle is supported by sdrtrunk and it is already configured to work
-correctly with other SDR applications, it should also work with sdrtrunk.
+sdrtrunk uses LibUsb to talk to most SDRs. If your SDR already works with other SDR software on your computer, it
+will usually work with sdrtrunk.
 
-<details><summary>Windows</summary>
+<details open><summary>Windows</summary>
 
-Some dongles require the Zadig USB driver software:
-* [Zadig Website](https://zadig.akeo.ie/)
-* [RTL-SDR Zadig Articles](https://www.rtl-sdr.com/tag/zadig/)
-
-SDRPlay RSP tuner support requires installing the API.  Note: the API is installed/included when you install SDRUno application.
-* [SDRPlay Software Download](https://www.sdrplay.com/softwarehome/)
+* RTL-2832, Airspy, HackRF, HydraSDR and similar USB dongles need the **WinUSB** driver, installed with
+  [Zadig](https://zadig.akeo.ie/). See also [RTL-SDR's Zadig articles](https://www.rtl-sdr.com/tag/zadig/).
+* SDRplay RSP devices need the [SDRplay API](https://www.sdrplay.com/softwarehome/) (also installed with SDRuno).
 
 </details>
 
-<details><summary>Linux / OS-X</summary>
+<details open><summary>Linux</summary>
 
-### Install udev Rules
-Install udev rules file for any tuners you'll be using into the /etc/udev/rules.d/ directory. The following udev files 
-are available here: https://github.com/DSheirer/sdrtrunk/tree/master/src/main/resources
+Install the udev rules file for each SDR you use into `/etc/udev/rules.d/`, then reload the rules (or reboot) and
+reconnect the SDR. The rules files are in the sdrtrunk source repository under
+[src/main/resources](https://github.com/DSheirer/sdrtrunk/tree/master/src/main/resources):
 
-**funcube-dongle.rules**
-**52-airspy.rules**
-**53-hackrf.rules**
-**88-nuand-bladerf.rules**
-**rtl-sdr.rules**
+* `52-airspy.rules`, `52-airspyhf.rules`
+* `52-hydrasdr.rules`
+* `53-hackrf.rules`
+* `65-limesdr.rules`
+* `88-nuand-bladerf.rules`
+* `funcube-dongle.rules`
+* `rtl-sdr.rules`
 
-Ensure that the user account used to start the application also has access to these dongle resources.
+Make sure the user account that runs sdrtrunk is allowed to access the devices (usually the `plugdev` group).
 
-SDRPlay RSP tuner support requires installing the API.  Note: the API is installed separately.
-* [SDRPlay API Software Download](https://www.sdrplay.com/api/)
+SDRplay RSP devices need the [SDRplay API](https://www.sdrplay.com/api/).
 
 </details>
 
-## General Tuner Use
-SDRs are capable of sourcing many radio channels simultaneously, limited only by the bandwidth (ie sample rate) of the
-SDR and the supported frequency range(s).  sdrtrunk manages SDRs as a pooled set of resources.  When the application allocates new radio traffic channels, it
-simply iterates through the set of SDRs until it finds an SDR that is capable of tuning the requested channel frequency.
+<details open><summary>macOS</summary>
 
+USB SDRs normally work without extra drivers. SDRplay RSP devices need the [SDRplay API](https://www.sdrplay.com/api/).
+See the [FAQ](FAQ#how-can-i-use-sdrplay-receivers-on-macos) if sdrtrunk doesn't find your RSP device.
 
-![Image of the tuner's frequency control, PPM control and a checkbox to allow decoders to automatically adjust PPM error](images/tuner_manager.png "Tuner Frequency Control Panel")
+</details>
+
+## Tuners Tab
+The **Tuners** tab in the main window lists your tuners. Select a tuner to open its editor on the right.
+
+![Tuners tab with a HydraSDR selected](images/tuner_manager.png "Tuners Tab")
 
 ### Tuner Table
-The Tuners tab presents a list of tuners that are discovered by the sdrtrunk application. Clicking on a row in the 
-tuner list will **select** that tuner and display a tuner editor in the right-hand panel where you can control the tuner.
+* **Status**: **Enabled** (in use), **Disabled** (turned off by you), or **Error** (a problem must be fixed before
+  the tuner can be used).
+* **Class**: the tuner family, for example RTL-2832, Airspy or HydraSDR.
+* **Type**: the specific model or tuner chip.
+* **Frequency**: the current center frequency.
+* **Channels**: how many channels the tuner is supplying. **(LOCKED)** means the tuner is supplying channels, so its
+  frequency and sample rate can't be changed until those channels stop.
 
-The following columns are displayed in the tuner list table:
-* **Status** indicates the status of the tuner.  
-  * **Enabled** indicates that the tuner is being used by the application.
-  * **Disabled** indicates that the user has disabled this tuner and it will not be used by sdrtrunk.
-  * **Error** indicates that there is an error with the tuner that must be resolved before the tuner can be used.
-* **Class** is the general category or class of the tuner
-* **Type** is the specific type or model of the tuner
-* **Frequency** indicates the current center tuned frequency of the tuner
-* **Channels** indicates how many channels are being sourced from the tuner.  A value of **0 (UNLOCKED)** will be 
-displayed when the tuner is not sourcing any channels.  A non-zero value, for example: **1 (LOCKED)**, indicates the
-number of channels being sourced from the tuner.  The **LOCKED** label indicates that the tuner editor's frequency and
-sample rate controls are locked and cannot be changed by the user until all of the decoding channels being sourced by
-the tuner have been stopped.
-
-### Recording Tuners
-You can manually create baseband recordings from each tuner and use these recordings to simulate an actual
-tuner for offline decoding or visualizing the frequency spectrum.  This is useful if you want to capture the entire 
-frequency spectrum of a tuner and later playback that recording to setup new decoder channels or make recordings of 
-individual channels that you extract from the larger tuner baseband recording.
-
-The recording tuner feature only works with baseband recordings generated by sdrtrunk using the WAV file format where 
-the signed 16-bit samples are stored with inphase samples in channel 1 and quadrature samples in channel 2.
-
-The following buttons control use of recording tuners:
-
-* **Add Recording Tuner** - adds a previously generated baseband recording as an available tuner that can be used with
-all of the decoders and application features.  Once added, the recording tuner will continue to be available across 
-application restarts until you remove the recording tuner.  The add recording dialog will automatically infer the 
-center frequency for the recording from the filename, however you may have to manually enter the frequency if this process fails.
-* **Remove Recording Tuner** - removes the currently selected recording tuner.
+Buttons below the table:
+* **Add Recording Tuner**: adds a baseband recording as a tuner. See [Recording Tuners](#recording-tuners).
+* **Add Network Tuner**: adds an rtl_tcp server as a tuner. See [Network Tuners](#network-tuners-rtl_tcp).
+* **Remove Tuner**: removes the selected recording or network tuner.
 
 ### Tuner Editor
-Each tuner editor panel provides controls for changing the operating configuration of the tuner and for interacting
-with the spectral display to visualize the frequency spectrum of the tuner.
 
-![Image of the tuner editor's buttons panel containing Enable, Disable, Record, View Spectrum, and New Spectrum Display buttons](images/tuner_editor_buttons.png "Tuner Editor Buttons")
+![Tuner editor buttons](images/tuner_editor_buttons.png "Tuner Editor Buttons")
 
-The following buttons are available:
-* **Enable/Disable** - controls sdrtrunk use of the dongle.  Clicking **Disable** removes the tuner from use by the 
-application.  This setting is saved across application restarts and will remain disabled until you click Enable again.
-* **Record** - turns on/off baseband recording for the tuner.  When recording, the label below the button row 
-displays the recording file size, recording number, and recording file path.  The baseband recorder will automatically 
-roll-over to a new file once the maximum recording file size **(4 GB)** is reached.  See the Recording Tuners section above for details on using baseband 
-recordings offline to simulate a tuner or to replay a previous recording and decode channels.
-* **View Spectrum** - shows the current tuner in the primary application spectral display.
-* **New Spectrum Display** - shows the current tuner in a new separate spectral display window.  You can open multiple
-spectral display windows for the same tuner with each display independently zoomable into a specific frequency region. 
-* **Restart** - attempts to restart a tuner that is showing an **Error** status.  This button is only visible when the
-tuner has an **Error** status.  It attempts to restart the error tuner, however it may not clear the error issue.
+* **Tuner** and **Status**: the selected tuner and its serial number.
+* **Info**: shows information about the device.
+* **Enable / Disable**: turns sdrtrunk's use of the tuner on or off. The setting is saved.
+* **Record**: starts or stops a wideband baseband recording of the tuner. While recording, the editor shows the file
+  size and path. Recordings roll over to a new file at 4 GB. See [Recording Tuners](#recording-tuners).
+* **View Spectrum**: shows this tuner in the main window's spectral display.
+* **New Spectrum Display**: opens this tuner in a separate spectrum window. You can open several windows for the same
+  tuner, each zoomed to a different area.
+* **Restart Tuner**: shown only when the tuner has an **Error** status. It tries to restart the tuner.
 
-### Frequency Control
-The tuner editor frequency control allows you to manually change the center tuned frequency for the SDR tuner, when the
-tuner is not supplying decoder channels.
+### Frequency, PPM and Sample Rate
 
-During decoding, sdrtrunk automatically manages the center tuned frequency for each SDR.  When you are not actively 
-decoding channels, the application allows you to manually tune and view the tuner's frequency spectrum.  However, once 
-you activate a channel for decoding, sdrtrunk takes control of the SDR tuning and locks the tuner editor's frequency 
-control so that you can no longer manually tune the SDR.  sdrtrunk will automatically select the optimal center tune 
-frequency for the tuner based on the set of channels that are sourced from the SDR.
+![Tuner frequency control, PPM and sample rate](images/tuner_frequency_control.png "Tuner Frequency Control")
 
-![Image of the tuner editor's frequency control, PPM control and a checkbox to allow decoders to automatically adjust PPM error](images/tuner_frequency_control.png "Tuner Frequency Control Panel")
-
-### PPM Correction
-Consumer-grade USB SDR dongles can have significant clock drift causing frequency error. As the dongle heats up and cools
-down, this error can change.  If you don't manually adjust each of your tuners to compensate for this error, it can
-prevent sdrtrunk from correctly tuning channel frequencies and result in poor or no decoding of channel's digital 
-signal.  By default, sdrtrunk sets this PPM offset to 0 and you must calibrate each SDR dongle to remove this 
-frequency error.
-
-### Enable Decoders to Auto-Adjust PPM
-Some of sdrtrunk's digital decoders (APCO 25 & DMR) can provide frequency error reporting to an Automatic PPM correction
-feature that can automatically adjust/correct the tuner's PPM value during the decoding process to maintain calibration 
-of the tuner.  However, this feature only works when the tuner PPM is initially calibrated by the user so that the 
-decoder can see the signal.  As the PPM calibration error changes over time while the application is running, each of 
-the channel decoders will report the frequency error for their channel and the Auto PPM function will average these 
-error reports and adjust the tuner PPM value periodically.
-
-When you are using a decoder that provides frequency error reporting to the Auto-PPM feature, the current average error 
-value as reported by the decoders will be displayed in the tuner editor next to the PPM adjust control.
-
-### Sample Rate
-Most SDR dongles support various sample rates.  The sample rate control allows you to select among the supported 
-sample rate options.  There is a direct correlation between sample rate and the bandwidth or range of frequencies
-that can be tuned by the SDR.  
-
-**Note:** some of the bandwidth provided by SDRs can be unusable due to filter roll-off at the spectral edges and a DC 
-spectral component.  sdrtrunk avoids placing decoding channels into these frequency regions because the signal
-quality can be compromised and negatively impact decoding.
+* **Frequency (MHz)**: the center frequency.
+  **Minimum** and **Maximum** show the tuning range. You can tune manually only when the tuner isn't supplying
+  channels. The message *Channel(s) active - frequency and sample rate controls are locked* tells you it is.
+* **PPM**: frequency error correction in parts-per-million. See [Calibrating Tuner PPM](#calibrating-tuner-ppm).
+* **Average Channel Error**: the average frequency error measured by the decoders that support auto-PPM.
+* **Enable decoder(s) to auto-adjust PPM**: see [Auto-Adjust PPM](#auto-adjust-ppm).
+* **Sample Rate**: the tuner's sample rate, which sets how much spectrum it covers. Higher sample rates cover more
+  channels but need more CPU and USB bandwidth.
 
 ### Tuner-Specific Controls
-Each SDR tuner can provide a number of configuration parameters that you can adjust such as Gain, Bias-T and clock 
-reference signals.  The tuner editor displayed for each tuner contains controls that allow you to adjust these options.
+Below the common controls, each tuner type has its own controls, such as gain mode and gain stages (LNA, mixer, IF,
+master/linearity/sensitivity), AGC, **Bias-T** power for an external amplifier, and clock settings. See
+[Calibrating Tuner Gain](#calibrating-tuner-gain).
+
+## Recording Tuners
+A recording tuner plays back a wideband baseband recording as if it were a live tuner. You can decode channels from
+it, view its spectrum, and set up new channels offline. This is useful to capture an event and decode it later,
+or to troubleshoot a decoding problem.
+
+* **Create a recording**: click **Record** in a tuner's editor. The file format (sdrtrunk `.wav` or SDRSharp `.iq`) is
+  set in [User Preferences - Record](User-Preferences#record).
+* **Add a recording tuner**: click **Add Recording Tuner** and select the file. sdrtrunk reads the center frequency
+  from the file name; enter it yourself if it can't. The recording tuner stays available across restarts until you
+  remove it.
+* **Supported formats**: baseband recordings made by sdrtrunk (WAV, 16-bit I/Q) and SDRSharp `.iq` recordings.
+
+## Network Tuners (rtl_tcp)
+sdrtrunk can use an SDR attached to another computer through an **rtl_tcp** server.
+
+![The Add Network Tuner dialog](images/add_network_tuner_dialog.png "Add Network Tuner")
+
+1. Start `rtl_tcp` on the computer that has the SDR. For example: `rtl_tcp -a 0.0.0.0 -p 1234`.
+2. In sdrtrunk's **Tuners** tab, click **Add Network Tuner**.
+3. Select the **Type** (`rtl-tcp`), and enter the server's **Host**, **Port** and an initial **Frequency (Hz)**.
+4. Click **Add**. The network tuner appears in the tuner table and can be used like a local tuner.
+
+Network bandwidth limits the usable sample rate. A reliable wired network connection is recommended.
+
+## Preferred Tuners
+In a channel configuration, you can choose a **Preferred Tuner** for that channel (see
+[Playlist Editor - Source Section](Playlist-Editor#source-section)). sdrtrunk uses that tuner if it is available and
+can cover the channel's frequency. Otherwise, it picks another tuner.
 
 ## Calibrating SDR Tuners
-It is critically important that you calibrate each of your SDR tuners before you attempt to decode any signals.
+**Calibrate every tuner before you try to decode signals.** Frequency error and badly set gain are the most common
+causes of poor decoding.
 
 ### Calibrating Tuner PPM
-Use the following steps to correct the tuner drift error for each of your SDR tuners:
-1. Select the tuner for display in the primary application window by clicking the **View Spectrum** button.
-1. Allow the tuner to operate for a few minutes to allow the operating temperature to stabilize.
-1. Manually adjust the tuner frequency to bring a known, accurate signal into the spectral view.  This signal should
-   be in the same frequency region that contains the signals that you'll be decoding.  You DO NOT have to tune this known
-   signal to the center of the display as that may hinder your ability to accurately align the signal to the frequency
-   values.  U.S. NOAA weather channels (162.xxx MHz) and APCO25 channels are generally good reference signals.
-1. Zoom (mouse wheel) in the Spectral Display to this signal so that you can clearly see the signal and the frequency values shown
-   immediately below the signal.
-1. Adjust the PPM value (+/-) until you align the signal with the known frequency value for that signal.
+Inexpensive SDRs have oscillator error that shifts every frequency slightly, and the error changes as the SDR warms
+up. To correct it:
 
-Note: you can manually adjust this tuner PPM value when channels are decoding when you see that the signals are not lining
-up with the channel overlay in the spectral display.  You should do this when you're not using decoders that provide
-measurements to the auto-PPM feature.
+1. Click **View Spectrum** to show the tuner in the main window.
+2. Let the SDR run for a few minutes so its temperature stabilizes.
+3. Tune to a strong signal with a known, accurate frequency, in the same band you plan to decode. US NOAA weather
+   radio (162.400 to 162.550 MHz) and P25 control channels are good references. The signal doesn't need to be in the
+   center of the display.
+4. Zoom in (mouse wheel) until you can clearly read the signal against the frequency scale.
+5. Adjust **PPM** up or down until the signal is centered on its known frequency.
+
+You can also adjust PPM while channels are decoding, if signals drift away from their channel overlays.
+
+### Auto-Adjust PPM
+Digital decoders such as P25 and DMR measure their channel's frequency error. With **Enable decoder(s) to auto-adjust PPM**
+checked, sdrtrunk averages these measurements and adjusts the tuner's PPM periodically to keep it calibrated.
+Auto-PPM only works if the tuner is calibrated well enough for the decoder to lock onto the signal in the first place,
+so calibrate manually first.
 
 ### Calibrating Tuner Gain
-It is important for you to adjust the gain levels for each SDR tuner that you are using with sdrtrunk.  Setting the 
-gain level too high or too low will critically impact the signal decoding capability.  Follow these
-steps to adjust tuner gain:
+Too little gain hides weak signals. Too much gain overloads the SDR, raises the noise floor and creates false signals.
+To set gain:
 
-1. Turn off all gain controls and set all gain sliders to the minimum value.
-1. Watch the spectral display to see how the frequency spectrum changes as you adjust the gain values.
-1. Incrementally increase the gain level while the individual signals continue to increase in height/amplitude.
-1. Stop increasing the gain level when the noise floor starts to rise along with the signals.
+1. Turn off automatic gain and set the gain controls to their minimum.
+2. Watch the spectral display while you slowly increase gain.
+3. Keep increasing gain while the signals rise above the **noise floor** (the baseline level where there are no
+   signals).
+4. Stop when the noise floor starts rising along with the signals. Back off a step if strong signals start
+   producing spurious signals elsewhere in the spectrum.
 
-**Noise Floor** - the general level of the frequency spectrum display in the areas where there are no signals.
+## SDRplay RSP Tuners
 
-## SDRPlay RSP Tuners
+### Setting Gain on RSP Tuners
+SDRplay recommends turning on **AGC** and setting the gain to **maximum**. If the overload indicator flashes, lower the
+gain one step at a time until it stops.
 
-### Setting Gain on RSP tuners
-The gain settings for SDRPlay tuners works differently than other tuners.  Enable the automatic gain control (AGC) and set the gain level to the maximum value.  If you see the overload indicator flashing, consider turning down the gain level a tick at a time until the overload subsides. 
+### SDRplay RSPduo
+The RSPduo can run as a single tuner (up to 10 MHz sample rate) or as two tuners (each up to 2 MHz). Choose the mode in
+[User Preferences - Tuners](User-Preferences#tuners) (**SDRPlay RSPduo Selection Mode**), or from the RSPduo tuner
+editor. Restart sdrtrunk after changing it.
 
-### SDRPlay RSPduo
-The RSPduo can be configured for either single tuner or dual tuner.  In single tuner mode, you have access up to 10 MHz sample rate.  In dual-tuner mode, you have access to two tuners each operating up to 2 MHz sample rate.  You must configure sdrtrunk for how you want to use the RSPduo.
+* **Single Tuner 1** or **Single Tuner 2**: one tuner, using either antenna port.
+* **Dual Tuner**: both tuners.
 
-Open the User Preferences dialog and select the Tuners tab to access the RSPduo tuner selection mode that sdrtrunk uses when starting the application.  You can also access this dialog from the RSPduo tuner editor screen when you select the RSPduo in the Tuners tab.  In this dialog, you can choose how sdrtrunk configures your RSPduo.  If you make any changes to this setting, you must restart sdrtrunk:
-
-* Single Tuner 1 - configures for single tuner 1 mode
-* Single Tuner 2 - configures for single tuner 2 mode
-* Dual Tuner - configures for dual, tuner 1 and 2 mode
-
-### SDRPlay on Mac OS
-See the [FAQ](FAQ#how-can-i-use-sdrplay-receivers-on-a-mac-os-computer) wiki for instructions on creating a symbolic link to the sdrplay API driver that sdrtrunk can use.
+### SDRplay on macOS
+See the [FAQ](FAQ#how-can-i-use-sdrplay-receivers-on-macos).
 
 ## Troubleshooting
 
-### Airspy R1/R2 - Dropped Samples At 10 MHz Sample Rate
-Running the airspy at the full 10 MHz sample rate can be a challenge for some CPU and USB bus configurations.  In the following screenshot, you can see in the waterfall the horizontal lines stretching out from the signal of interest at 451.250 MHz.  These are caused by dropped samples.  The airspy is attempting to send data to the computer at the full 10 MHz sample rate, but some of the samples are getting dropped.  These holes in the sample stream cause these visual artifacts in the FFT and can also significantly impact decoder performance.
+### Dropped Samples at High Sample Rates (Airspy, HydraSDR and others)
+Running a USB SDR at a high sample rate (for example, 10 MHz) can exceed what some CPU, USB port or hub combinations
+can sustain. When samples are dropped, the waterfall shows horizontal lines extending out from signals, and decoding
+suffers. In this screenshot, the lines from the signal at 451.250 MHz are caused by dropped samples:
 
-Note: this can happen with any USB tuner that is experiencing dropped samples.
+![Waterfall showing horizontal lines caused by dropped samples](images/airspy_dropped_samples.png "Dropped Samples")
 
-![20250613_061702_screen_capture](https://github.com/user-attachments/assets/5bd98d0d-d139-4731-abb3-83c5b38df5e4)
+The same computer and Airspy, plugged into a USB port that can sustain the full 10 MHz sample rate:
 
-Compare that with this screenshot that shows the same computer and same airspy, where the airspy is plugged into a USB port that is capable of providing the full 10 MHz sample rate:
+![Waterfall with no dropped samples](images/airspy_full_sample_rate.png "No Dropped Samples")
 
-![20250613_062455_screen_capture](https://github.com/user-attachments/assets/d36b31ce-82db-485e-83d8-c5d29c0374a8)
+You can confirm dropped samples with the Airspy command-line tool `airspy_rx`. In the first run below, the Airspy is on
+an unpowered USB 3 hub and averages 9.9767 MSPS (about 23,000 samples dropped per second). In the second run, it is
+plugged directly into the computer and delivers the full 10.0 MSPS:
 
-You can also use the airspy command line tools to diagnose if you are suffering from dropped samples in your airspy.  
+![airspy_rx console output comparing a USB hub and a direct USB port](images/airspy_rx_console_test.png "airspy_rx Test")
 
-In the following console screenshot, I'm using **airspy_rx** to test receiving and recording airspy samples at 10 MHz sample rate.  In the first run, the airspy is plugged into an unpowered USB 3 hub that isn't able to deliver the full sample rate and it's dropping ~23,000 samples every second for an average of 9.9767 MSPS sample rate.  
-
-In the second run, the airspy is plugged directly into a USB 3 port on the host computer (ie no hub) and it is able to deliver the full 10.0 MHz sample rate to the host computer.
-
-![image](https://github.com/user-attachments/assets/7352b2a3-88f9-441b-8df4-ff040716420a)
-
-**How do you fix this?  **
-
-* Try plugging your airspy into each of the USB ports on your host computer to see which port(s) can provide the full sample rate.  
-* Consider purchasing a powered external USB hub.  
-* Some users have had success with a dedicated add-in PCI card with USB interfaces.  
-* Reduce the sample rate from 10 MHz to a lower supported sample rate.
-* If your computer is too slow/old, that may also be the problem.  
+**Fixes:**
+* Try each USB port on your computer to find one that sustains the full sample rate.
+* Use a powered USB hub, or a dedicated USB add-in card.
+* Lower the sample rate.
+* An older or slower computer may not be able to keep up at the highest sample rates.

@@ -1,60 +1,79 @@
-# Overview
+# sdrtrunk
 
-sdrtrunk is a java application for decoding and trunk tracking multiple analog and digital radio channels across 
-multiple USB dongle tuners or baseband recordings. The application provides local monitoring of decoded audio, 
-recording, and streaming of audio to local and remote streaming services.
+sdrtrunk is a cross-platform Java application for decoding, monitoring, recording and streaming analog and digital
+radio communications using Software Defined Radios (SDR). It can trunk-track multiple radio systems at once across
+several SDR tuners, or decode from wideband baseband recordings, and it can play back, record and stream the
+decoded call audio.
 
-## Radio Protocols
-sdrtrunk can decode the following radio protocols:
+![The sdrtrunk primary application window decoding a P25 trunked radio system](images/application_overview.png "sdrtrunk Primary Application Window")
 
-* **AM** - AM demodulator
-* **APCO-25 Phase 1 (C4FM/Simulcast)** - P25 message decoder and automatic trunked channel following.
-* **APCO-25 Phase 2** - Phase 1 control channels with automatic Phase 2 trunked channel following.
-* **DCS** - Digital Coded Squelch (DCS) decoder for NBFM channels
-* **Fleetsync II** - FM demodulator and decoder for ANI, Acknowledge, Status, Paging and GPS bursts
-* **FM/NBFM** - narrow-band FM demodulator with squelch control.
-* **LJ1200** - FM demodulator and decoder for LoJack data bursts on 173.075 MHz in US.
-* **LTR-Net** - FM demodulator and LTR-Net trunked radio signaling decoder
-* **LTR-Standard** - FM demodulator and Logic Trunked Radio (LTR) trunked radio signaling decoder
-* **MDC-1200** - FM demodulator and decoder for MDC-1200 ANI bursts.
-* **MPT-1327** - FM demodulator and MPT-1327 trunked radio signaling decoder and automatic trunked channel following.
-* **NXDN** - NXDN conventional and trunked systems
-* **Passport** - FM demodulator and Passport trunked radio signaling decoder.
-* **Tait 1200** - FM demodulator and decoder for Tait CCDI protocol GPS location bursts.
+## Where To Start
 
-## Documentation
+| If you want to... | Read |
+|---|---|
+| Install and run sdrtrunk for the first time | [Getting Started](Getting-Started) |
+| Learn how sdrtrunk works and find a feature | [User Manual](User-Manual) |
+| Follow step-by-step instructions for a common task | [How-To Guides](How-To-Guides) |
+| Set up your SDR tuners | [Tuners & SDRs](Tuners) |
+| Get help or report a problem | [Help / Support](Support) and [FAQ](FAQ) |
+| Build sdrtrunk from source | [Developers](Developing) |
 
-Access links in the sidebar for Getting Started, User Manual and other support documentation.
+## Supported Radio Protocols
+
+| Protocol | Description |
+|---|---|
+| **AM** | AM demodulator with squelch, for aviation and other AM voice channels. |
+| **APCO-25 Phase 1** | P25 C4FM and simulcast (LSM) decoder with automatic trunked channel following. |
+| **APCO-25 Phase 2** | Phase 2 TDMA traffic channels, followed from a Phase 1 (FDMA) or Phase 2 (TDMA) control channel. |
+| **DMR** | DMR conventional and trunked (Tier III, Capacity Plus, Capacity Max, Connect Plus) systems, including talker aliases and text messages. |
+| **NXDN** | NXDN 4800 and 9600 conventional and trunked systems (including Type-D). |
+| **MPT-1327** | MPT-1327 trunked radio signaling with automatic traffic channel following. |
+| **LTR-Standard** | Logic Trunked Radio (LTR) signaling. |
+| **LTR-Net** | LTR-Net trunked radio signaling. |
+| **Passport** | Passport trunked radio signaling. |
+| **NBFM** | Narrowband FM demodulator with noise squelch and optional CTCSS/DCS tone squelch. |
+
+The following secondary decoders work alongside an NBFM (or LTR) channel:
+
+| Protocol | Description |
+|---|---|
+| **CTCSS / DCS** | Continuous Tone Coded Squelch (CTCSS) and Digital Coded Squelch (DCS). |
+| **Fleetsync II** | ANI, acknowledge, status, paging and GPS bursts. |
+| **LJ1200** | LoJack data bursts on 173.075 MHz (US). |
+| **MDC-1200** | MDC-1200 ANI bursts. |
+| **Tait 1200** | Tait CCDI GPS location bursts. |
+
+Digital voice (P25, DMR and NXDN) requires the JMBE audio library. sdrtrunk can build it for you; see
+[User Preferences - JMBE Audio Library](User-Preferences#jmbe-audio-library).
+
+## Supported Software Defined Radios
+
+* **Airspy**: R1, R2, Mini, Discovery HF+
+* **bladeRF**: all models, up to 122 MHz sample rate
+* **Funcube Dongle**: Pro, Pro+
+* **HackRF**: One, Pro, Jawbreaker, RAD1O
+* **HydraSDR**: RFOne
+* **LimeSDR**
+* **RTL-2832**: E4000, FC0012, FC0013, FC2580, R820T, R820T2, R828D tuners
+* **SDRplay**: RSP1, RSP1A, RSP1B, RSP2, RSPduo, RSPdx
+* **Network tuners**: rtl_tcp servers
+* **Recording tuners**: sdrtrunk (.wav) and SDRSharp (.iq) baseband recordings
+
+See [Tuners & SDRs](Tuners) for driver setup and calibration.
 
 ## Requirements
 
-sdrtrunk is released as a stand-alone application bundle that does not have to be installed.  Simply download and
-unzip/untar the application and run the launch script.  sdrtrunk releases include a complete Java Runtime
-Environment (JRE) so that you do NOT have to install Java.  The bundled OpenJDK JRE is a lightweight version of the
-full JRE that has been stripped down to include only the minimum components needed to run the sdrtrunk application.
+sdrtrunk is released as a self-contained application bundle with its own Java runtime. You don't have to install Java.
+Download, unzip and run the launch script.
 
-### Operating System
+Application bundles are available for 64-bit:
 
-sdrtrunk application bundles are available for the following **64-bit** operating systems 
+* **Linux**: x86-64 and ARM (aarch64)
+* **macOS**: Intel (x86-64) and Apple Silicon (aarch64)
+* **Windows**: x86-64 and ARM (aarch64)
 
-* Linux
-* OS-X
-* Windows
+Download the latest release from the [GitHub Releases](https://github.com/DSheirer/sdrtrunk/releases) page.
 
-Note: sdrtrunk, as a Java-based application, can run on any operating system supported by Java and libusb.  However, other 
-operating systems have not yet been tested.
-
-### Software Defined Radios (SDR)
-
-Refer to the [Tuners](Tuners) documentation for specific details on supported SDRs
-
-* Airspy (Mini, R1, R2, Discovery HF+)
-* bladeRF (all)
-* Funcube Dongle (Pro, Plus)
-* HackRF (HackRF One, Jawbreaker, RAD1O)
-* RTL-2832 (E4000, FC0013, R820T, R820T2, R828D)
-* SDRPlay (RSP1, RSP1A, RSP2, RSPduo, RSPdx)
-
-Note: nomitive use of protocol names are for identification. Registered trademarks are the property of their respective owners.
-
-This application uses some of the fantastic components available from [JIDE Software](http://www.jidesoft.com).
+---
+Nominative use of protocol names is for identification only. Registered trademarks are the property of their
+respective owners. This application uses components from [JIDE Software](http://www.jidesoft.com).

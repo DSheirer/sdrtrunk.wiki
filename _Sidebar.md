@@ -1,22 +1,26 @@
-# Getting Started
-* [Wiki Home](Home)
-* [Getting Started](Getting-Started)
-* [Download Application Bundle](https://github.com/DSheirer/sdrtrunk/releases)
-* [README](https://github.com/DSheirer/sdrtrunk#readme)
+**[sdrtrunk Wiki Home](Home)**
 
-# User Manual
-* [User Manual](User-Manual)
+**Get Started**
 * [Getting Started](Getting-Started)
-* [Tuners & SDRs](Tuners)
+* [Download sdrtrunk](https://github.com/DSheirer/sdrtrunk/releases)
+
+**User Manual**
+* [User Manual Contents](User-Manual)
 * [Primary Application Window](Primary-Application)
+* [Tuners & SDRs](Tuners)
 * [Playlist Editor](Playlist-Editor)
-* [User Preferences Editor](User-Preferences)
+  * [Channels & Decoders](Playlist-Editor#channels)
+  * [Aliases](Aliases)
+  * [Streaming](Streaming)
+  * [Radio Reference](Radio-Reference)
+* [User Preferences](User-Preferences)
 * [Icon Manager](Icon-Manager)
+* [How-To Guides](How-To-Guides)
 
-# Support
+**Help**
 * [Help / Support](Support)
-* [Frequently Asked Questions (FAQ)](FAQ)
+* [Frequently Asked Questions](FAQ)
 * [Change Log](Change-Log)
 
-# Contributing
+**Contributing**
 * [Developers](Developing)
