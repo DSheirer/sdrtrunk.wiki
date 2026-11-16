@@ -4,80 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d1058fb6-fbbb-44ed-bbe7-ed7990b2e9f7" name="Changes" comment="Wiki updates">
-      <change beforePath="$PROJECT_DIR$/Change-Log.md" beforeDir="false" afterPath="$PROJECT_DIR$/Change-Log.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Developing.md" beforeDir="false" afterPath="$PROJECT_DIR$/Developing.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FAQ.md" beforeDir="false" afterPath="$PROJECT_DIR$/FAQ.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Getting-Started.md" beforeDir="false" afterPath="$PROJECT_DIR$/Getting-Started.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Home.md" beforeDir="false" afterPath="$PROJECT_DIR$/Home.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Icon-Manager.md" beforeDir="false" afterPath="$PROJECT_DIR$/Icon-Manager.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Playlist-Editor.md" beforeDir="false" afterPath="$PROJECT_DIR$/Playlist-Editor.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Primary-Application.md" beforeDir="false" afterPath="$PROJECT_DIR$/Primary-Application.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Support.md" beforeDir="false" afterPath="$PROJECT_DIR$/Support.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Tuners.md" beforeDir="false" afterPath="$PROJECT_DIR$/Tuners.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User-Manual.md" beforeDir="false" afterPath="$PROJECT_DIR$/User-Manual.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/User-Preferences.md" beforeDir="false" afterPath="$PROJECT_DIR$/User-Preferences.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/_Sidebar.md" beforeDir="false" afterPath="$PROJECT_DIR$/_Sidebar.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/access_playlist_editor.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/access_playlist_editor.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/application_overview.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/application_overview.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/audio_playback_context_menu.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/audio_playback_context_menu.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/channel_editor.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/channel_editor.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_assign_aliases_to_stream_option_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_assign_aliases_to_stream_option_1.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_assign_aliases_to_stream_option_2.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_assign_aliases_to_stream_option_2.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_block_audio.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_block_audio.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_create_playlist_copy.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_create_playlist_copy.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_import_radio_reference_agencies.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_import_radio_reference_agencies.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_import_radio_reference_talkgroups.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_import_radio_reference_talkgroups.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_import_radio_reference_trunked_systems.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_import_radio_reference_trunked_systems.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_radio_reference_login.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_radio_reference_login.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_radio_reference_login_button.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_radio_reference_login_button.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_record_option_1.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_record_option_1.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_record_option_2.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_record_option_2.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_search_radio_reference.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_search_radio_reference.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_setup_alias.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_setup_alias.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_setup_audio_stream.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_setup_audio_stream.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_setup_broadcastify_calls.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_setup_broadcastify_calls.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_setup_broadcastify_feed.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_setup_broadcastify_feed.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/how_to_setup_channel.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/how_to_setup_channel.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/icon_manager.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/icon_manager.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/icon_manager_add_icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/icon_manager_add_icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/map_view_tab.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/map_view_tab.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/now_playing_decoding_channels.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/now_playing_decoding_channels.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/now_playing_tabbed_views.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/now_playing_tabbed_views.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/playlists_editor.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/playlists_editor.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_agencies.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_agencies.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_channel_editor.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_channel_editor.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_login.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_login.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_overview.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_overview.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_site_list.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_site_list.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_supported_systems.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_supported_systems.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_talkgroup_editor.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_talkgroup_editor.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/radio_reference_talkgroup_view.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/radio_reference_talkgroup_view.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/sdrtrunk.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/sdrtrunk.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/selected_channel_channel_view.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/selected_channel_channel_view.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/selected_channel_events_view.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/selected_channel_events_view.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/selected_channel_messages_view.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/selected_channel_messages_view.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/selected_channel_tabbed_view.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/selected_channel_tabbed_view.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/spectral_display_context_menu.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/spectral_display_context_menu.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/streaming_alias_selection.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/streaming_alias_selection.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/streaming_configuration.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/streaming_configuration.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/streaming_status_panel.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/streaming_status_panel.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/tuner_editor_buttons.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/tuner_editor_buttons.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/tuner_frequency_control.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/tuner_frequency_control.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/tuner_manager.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/tuner_manager.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_audio_duplicate_calls.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_audio_duplicate_calls.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_audio_mp3.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_audio_mp3.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_audio_output_tones.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_audio_output_tones.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_cpu_vector_calibration.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_cpu_vector_calibration.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_file_directories.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_file_directories.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_jmbe.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_jmbe.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_talkgroup_radio_format.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_talkgroup_radio_format.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/user_preferences_tuner_channelizer.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/user_preferences_tuner_channelizer.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/view_by_alias_editor.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/view_by_alias_editor.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/view_by_alias_identifier.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/view_by_alias_identifier.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/view_by_alias_record.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/view_by_alias_record.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/images/waterfall_context_menu.png" beforeDir="false" afterPath="$PROJECT_DIR$/images/waterfall_context_menu.png" afterDir="false" />
-    </list>
+    <list default="true" id="d1058fb6-fbbb-44ed-bbe7-ed7990b2e9f7" name="Changes" comment="Wiki updates with latest additions" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -92,6 +19,65 @@
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0260832886483242" />
+      <entry key="MS500" value="1.9938077876730236" />
+      <entry key="S2" value="3.6744875177296397" />
+      <entry key="S5" value="4.386143061062919" />
+      <entry key="S10" value="4.676705031985348" />
+      <entry key="S30" value="4.888335195776385" />
+      <entry key="S60" value="4.9436626145927445" />
+      <entry key="M2" value="4.971703705631192" />
+      <entry key="M5" value="4.988650682457805" />
+      <entry key="M10" value="4.994320193235839" />
+      <entry key="M15" value="4.996212317067542" />
+      <entry key="M30" value="4.998105585715854" />
+      <entry key="H1" value="4.999052649602222" />
+      <entry key="H2" value="4.999526288980779" />
+      <entry key="H4" value="4.999763135534506" />
+      <entry key="D1" value="4.999960521345143" />
+      <entry key="W1" value="4.999994360161699" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9983101152509818" />
+      <entry key="MS500" value="1.9837349012700487" />
+      <entry key="S2" value="3.6699057488808835" />
+      <entry key="S5" value="4.3839556180881365" />
+      <entry key="S10" value="4.675538544401941" />
+      <entry key="S30" value="4.887928661744752" />
+      <entry key="S60" value="4.943457030686973" />
+      <entry key="M2" value="4.971600326355887" />
+      <entry key="M5" value="4.988609188739805" />
+      <entry key="M10" value="4.994299422620741" />
+      <entry key="M15" value="4.996198464705129" />
+      <entry key="M30" value="4.998098656890169" />
+      <entry key="H1" value="4.999049184527951" />
+      <entry key="H2" value="4.999524556278249" />
+      <entry key="H4" value="4.999762269141888" />
+      <entry key="D1" value="4.99996037694063" />
+      <entry key="W1" value="4.999994339532342" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 2,
@@ -320,7 +306,15 @@
       <option name="project" value="LOCAL" />
       <updated>1670077580116</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary="Wiki updates with latest additions">
+      <option name="closed" value="true" />
+      <created>1794769021112</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1794769021112</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -353,7 +347,8 @@
     <MESSAGE value="Sidebar updates" />
     <MESSAGE value="Removes legacy wiki pages." />
     <MESSAGE value="Wiki updates" />
-    <option name="LAST_COMMIT_MESSAGE" value="Wiki updates" />
+    <MESSAGE value="Wiki updates with latest additions" />
+    <option name="LAST_COMMIT_MESSAGE" value="Wiki updates with latest additions" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
