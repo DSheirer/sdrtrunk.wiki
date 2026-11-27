@@ -33,7 +33,7 @@ decoded call audio.
 | **Passport** | Passport trunked radio signaling. |
 | **NBFM** | Narrowband FM demodulator with noise squelch and optional CTCSS/DCS tone squelch. |
 
-The following secondary decoders work alongside an NBFM (or LTR) channel:
+The following additional decoders work alongside an NBFM (or LTR) channel:
 
 | Protocol | Description |
 |---|---|
@@ -41,6 +41,8 @@ The following secondary decoders work alongside an NBFM (or LTR) channel:
 | **Fleetsync II** | ANI, acknowledge, status, paging and GPS bursts. |
 | **LJ1200** | LoJack data bursts on 173.075 MHz (US). |
 | **MDC-1200** | MDC-1200 ANI bursts. |
+| **Morse Code ID (CW)** | Morse code (CW) station IDs sent by repeaters and base stations. |
+| **Pager** | POCSAG (512, 1200 and 2400 baud) and FLEX (1600, 3200 and 6400) pages. |
 | **Tait 1200** | Tait CCDI GPS location bursts. |
 
 Digital voice (P25, DMR and NXDN) requires the JMBE audio library. sdrtrunk can build it for you; see

@@ -13,6 +13,9 @@ Features added recently and covered in this manual:
 * **Now Playing**: a talker alias column and column management. See [Now Playing](Primary-Application#now-playing).
 * **Decoders**: NXDN (including Type-D), redesigned DMR, AM squelch improvements, NBFM noise squelch and channel
   CTCSS/DCS squelch. See [Playlist Editor - Decoder Section](Playlist-Editor#decoder-section).
+* **Pager and Morse code ID decoders**: POCSAG/FLEX pages and CW station IDs on NBFM channels. See
+  [How To: Decode Pagers](How-To-Guides#how-to-decode-pagers-pocsag-and-flex) and
+  [How To: Decode Morse Code Station IDs](How-To-Guides#how-to-decode-morse-code-station-ids-cwid).
 * **Tuners**: HydraSDR, LimeSDR and bladeRF support; rtl_tcp network tuners; Bias-T for Airspy, Airspy HF+ and
   Funcube; SDRSharp `.iq` recordings. See [Tuners](Tuners).
 * **Streaming**: Thinline Radio, and per-alias "Stream as Talkgroup". See [Streaming](Streaming).

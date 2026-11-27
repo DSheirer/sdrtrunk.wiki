@@ -8,6 +8,9 @@ screenshot.
   * [How To: Set Up a Channel](#how-to-set-up-a-channel)
   * [How To: Set Up and Use NBFM Squelch](#how-to-set-up-and-use-nbfm-squelch)
   * [How To: Use Aliases with the NBFM Decoder](#how-to-use-aliases-with-the-nbfm-decoder)
+* **Data Decoders**
+  * [How To: Decode Pagers (POCSAG and FLEX)](#how-to-decode-pagers-pocsag-and-flex)
+  * [How To: Decode Morse Code Station IDs (CWID)](#how-to-decode-morse-code-station-ids-cwid)
 * **Aliases**
   * [How To: Set Up Aliases](#how-to-set-up-aliases)
   * [How To: Record Audio](#how-to-record-audio)
@@ -114,6 +117,84 @@ fixed talkgroup to every call.
 5. Enter an **Alias** name. Click **Add Identifier**, choose **NBFM > Talkgroup**, and enter the same talkgroup value.
 6. Set **Listen**, **Record**, **Streaming** and actions as you want, and click **Save**.
 7. Start the NBFM channel with **Play**.
+
+---
+
+## Data Decoders
+The pager and Morse code ID decoders are additional decoders. They run alongside an NBFM channel and decode the
+channel's demodulated audio. Both work with any NBFM channel, and you can turn on both on the same channel.
+
+### How To: Decode Pagers (POCSAG and FLEX)
+The pager decoder decodes POCSAG (512, 1200 and 2400 baud) and FLEX (1600, 3200 and 6400) pages. It detects the
+protocol, speed and polarity automatically, so it has no settings. It also decodes POCSAG pages sent as 1200/2200 Hz
+audio tones over a voice channel.
+
+1. In the Playlist Editor **Channels** tab, click **New** and choose **NBFM**.
+2. Enter a **Name** and the pager channel's **Frequency**. Choose the **Channel Bandwidth** that matches the
+   channel (many paging transmitters use 25 kHz).
+3. Expand the **Additional Decoders** section and turn on **Pager (POCSAG/FLEX)**.
+4. Optional: to avoid hearing the paging tones, enter a **Talkgroup To Assign** in the **Decoder: NBFM** section, and
+   choose an **Alias List** (or click **New Alias List**). See
+   [Optional: Mute the Paging Tones](#optional-mute-the-paging-tones) below.
+5. Click **Save**, then **Play**.
+6. In the main window, select the channel in **Now Playing**. Each page appears in the **Events** tab as a **Page**
+   event. The capcode (pager address) is in the **To** column, and the page type and content are in the details,
+   for example `POCSAG 1200 ALPHA: TEST PAGE`. Click the **Messages** tab to see every decoded message, including
+   idle batches and frames.
+
+**Notes:**
+* The pager decoder resets when the NBFM squelch closes. If the squelch doesn't open on pages, or closes during a
+  page, adjust it. See [How To: Set Up and Use NBFM Squelch](#how-to-set-up-and-use-nbfm-squelch).
+* Content that isn't numeric or text (for example, encrypted pages) is shown as **BINARY** hexadecimal. A page with
+  uncorrectable bit errors is marked **(ERRORS)**.
+* To give a pager a name, create an alias with a **POCSAG > Capcode** or **FLEX > Capcode** identifier (or a capcode
+  range). Its alias name is then shown with its pages.
+* To keep a log of all pages, turn on **Decoded Messages** or **Call Events** in the channel's **Logging** section.
+
+#### Optional: Mute the Paging Tones
+NBFM plays every transmission it hears, including pager data, which is a loud buzz. To keep decoding pages without
+hearing them, assign a talkgroup to the channel and mute that talkgroup with an alias set to **Do Not Monitor**:
+
+1. In the **Channels** tab, select the pager channel.
+2. Choose an **Alias List**, or click **New Alias List** to create one.
+3. In the **Decoder: NBFM** section, enter a **Talkgroup To Assign**, for example `1000`. Click **Save**.
+4. In the **Aliases** tab, choose the same **Alias List** and click **New**.
+5. Enter an **Alias** name, for example `Pager Tones`.
+6. Click **Add Identifier**, choose **NBFM > Talkgroup**, and enter the same talkgroup value (`1000`).
+7. Turn off **Listen**. This sets the alias to **Do Not Monitor**, and the **Listen** column in the alias table shows
+   **Mute**.
+8. Click **Save**. Restart the channel (**Stop**, then **Play**) if it's already running.
+
+The channel's calls are no longer played, but the pager decoder still decodes every page, and the calls still appear
+in the **Events** tab. To also skip recording them, leave **Record** off for the alias.
+
+---
+
+### How To: Decode Morse Code Station IDs (CWID)
+Many repeaters and remote base stations send their call sign in Morse code (CW) at regular intervals. The Morse code
+ID decoder finds a keyed tone in the audio between 325 and 2000 Hz, measures its speed, and decodes the call sign.
+It has no settings.
+
+1. In the Playlist Editor **Channels** tab, select your NBFM channel, or click **New** and choose **NBFM**.
+2. Enter a **Name** and the **Frequency** if this is a new channel.
+3. Expand the **Additional Decoders** section and turn on **Morse Code ID (CW)**.
+4. Optional: to avoid hearing the station ID, mute it with an alias set to **Do Not Monitor**. See below.
+5. Click **Save**, then **Play**.
+6. In the main window, select the channel in **Now Playing**. Each decoded ID appears in the **Events** tab as a
+   **Station ID** event, with the call sign in the **From** column. Decoded IDs also appear in the **Messages** tab.
+
+**Notes:**
+* The decoder decodes a tone episode after the tone stops for 1 second, or when the squelch closes. The station ID
+  appears shortly after the Morse code ends.
+* The CW station ID can't be aliased.
+* On a pager or tone-remote channel, turn on both **Pager (POCSAG/FLEX)** and **Morse Code ID (CW)** to decode the
+  pages and the station's ID.
+
+**Optional: mute the channel.** On a channel that carries only station IDs or data (for example, a paging channel),
+follow [Optional: Mute the Paging Tones](#optional-mute-the-paging-tones): assign a **Talkgroup To Assign** to the
+channel and create an alias for that **NBFM > Talkgroup** with **Listen** turned off (**Do Not Monitor**). The
+station IDs are still decoded. Don't do this on a voice channel that you want to hear: the talkgroup mutes **all**
+of the channel's audio, not only the Morse code.
 
 ---
 

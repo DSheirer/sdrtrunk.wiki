@@ -200,6 +200,10 @@ and LTR-Net channels:
 * **Fleetsync II**: ANI, status and GPS bursts.
 * **LJ1200 173.075**: LoJack bursts on 173.075 MHz (NBFM).
 * **MDC1200**: MDC-1200 ANI bursts.
+* **Morse Code ID (CW)**: Morse code (CW) station IDs (NBFM). See
+  [How To: Decode Morse Code Station IDs (CWID)](How-To-Guides#how-to-decode-morse-code-station-ids-cwid).
+* **Pager (POCSAG/FLEX)**: POCSAG and FLEX pages (NBFM). See
+  [How To: Decode Pagers (POCSAG and FLEX)](How-To-Guides#how-to-decode-pagers-pocsag-and-flex).
 * **Tait 1200**: Tait GPS bursts (NBFM).
 
 ### Logging Section

@@ -75,7 +75,8 @@ identifiers. Select an identifier to edit it, or click **Delete Identifier** to 
 * **LoJack Function and ID**: LoJack functions and identifiers from the LJ1200 decoder.
 * **Site**: a site identifier.
 * Protocol-specific identifiers: **Digital Coded Squelch (DCS)** codes, **ESN**, **Fleetsync**, **LTR-Net UID**,
-  **MDC-1200**, **MPT-1327**, **Passport MIN**, and **NXDN Type-D** radio IDs, talkgroups and ranges.
+  **MDC-1200**, **MPT-1327**, **Passport MIN**, and **NXDN Type-D** radio IDs, talkgroups and ranges, and
+  **POCSAG** and **FLEX** pager capcodes and capcode ranges.
 
 ### Streaming
 Choose the streams that receive this alias's call audio. Select a stream in the **Available** list and click **>** to
