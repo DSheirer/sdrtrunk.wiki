@@ -87,7 +87,7 @@ Select a channel in the table to edit it in the lower panel.
 
 ### Source Section
 * **Frequency (MHz)** or **Frequencies (MHz)**: the channel frequency, for example `460.5`. Trunking decoders (P25,
-  DMR, NXDN, MPT-1327) accept several frequencies. Click **Add** for another field, and **Remove** to delete one.
+  DMR, NXDN, TETRA, Motorola Type II, MPT-1327) accept several frequencies. Click **Add** for another field, and **Remove** to delete one.
   List the control channel and its alternates, and sdrtrunk moves through them until it finds an active control
   channel.
 * **Frequency Rotation Delay (ms)**: how long sdrtrunk stays on each listed frequency before moving to the next
@@ -144,6 +144,58 @@ Use this decoder for P25 systems with a TDMA (Phase 2) control channel, or to mo
   (Taiwan).
 * **Channel to Frequency Map**: optional channel number to downlink frequency map for channel-mode systems. Leave it
   empty for Direct Frequency Access (DFA) systems.
+
+#### TETRA
+Use this decoder for a TETRA base station downlink (trunked mode) control channel, or for a direct mode (DMO) channel.
+
+* **Mode**: **Trunked (Base Station Downlink)** for a TETRA network's main control carrier. sdrtrunk follows calls
+  onto other traffic carriers automatically. **Direct Mode (DMO)** for radio-to-radio direct mode channels.
+* **Speech Codec**: **TETRA ACELP (Standard)** for most networks, or **AMR 4.75 kbps**. TETRA audio needs JMBE
+  version 3.1.0 or later. See [JMBE Audio Library](User-Preferences#jmbe-audio-library).
+* **Max Traffic Channels**: the maximum number of traffic carriers followed at the same time. Each traffic channel
+  follows the calls on all four timeslots of its carrier.
+* **Ignore: Data Calls** / **Encrypted Calls**: don't follow data calls, or calls that the grant marks as encrypted.
+
+TETRA radio and talkgroup identifiers (SSI) can be aliased with the **TETRA** protocol in the [alias editor](Aliases).
+
+#### EDACS Extended Addressing
+Use this decoder for EDACS Extended Addressing (EA) wideband (9600 baud) control channels. sdrtrunk follows calls onto
+traffic channels automatically. EDACS Standard and Networked addressing, narrowband and SCAT systems are not
+supported.
+
+* **LCN Frequencies**: EDACS control channels refer to channels by logical channel number (LCN), so sdrtrunk needs
+  the frequency of each LCN. Enter one frequency per line, LCN 1 first, in Hz (`851175000`) or MHz with a decimal
+  point (`851.175`). Leave a line empty for an LCN that isn't used. Lines that aren't a frequency are shown in red.
+  When you [import an EDACS system from Radio Reference](Radio-Reference), the list is filled in from the site
+  frequencies.
+* **Voice Mode**: **Auto (Analog/Digital by grant)** (default) plays each call as analog or ProVoice according to the
+  channel grant. **Analog (NBFM)** or **ProVoice (Digital)** treats every call as that type.
+* **Traffic Channels**: the maximum number of traffic channels the decoder may create at once.
+* **ProVoice Voice Marker (hex)**: ProVoice voice frames carry a 4 digit marker value, and frames without it (the
+  signaling at the start and end of a transmission) aren't played. The default `2175` is common, but your system may
+  use a different value. The marker of each frame is shown in a traffic channel's decoded messages, so you can read
+  the value for your system there. Leave it empty to play every frame.
+* **ESK**: turn on for a system that uses EDACS Security Key (ESK).
+
+ProVoice audio needs JMBE version 3.0.0 or later. See [JMBE Audio Library](User-Preferences#jmbe-audio-library).
+
+#### Motorola Type II
+Use this decoder for Motorola Type II (SmartNet and SmartZone) 3600 baud control channels. sdrtrunk follows analog
+voice calls onto traffic channels automatically. Digital (APCO-25) voice calls on a Type II system are listed as
+events and aren't played. Encrypted (SECURENET) group calls are listed as encrypted and aren't followed.
+
+* **Bandplan**: the band plan the system uses to turn channel numbers into frequencies: **800 MHz Rebanded**,
+  **800 MHz Domestic**, **800 MHz Splinter**, **800 MHz International**, **800 MHz Intl Splinter**, **900 MHz** or
+  **Other Band Trunking**.
+* **Traffic Channels**: the maximum number of traffic channels the decoder may create at once.
+* **Analog De-emphasis**: de-emphasis for the traffic channel audio, from **None** to **Heavy (750 µs)**. The default
+  is **Medium (150 µs)**. More de-emphasis removes more hiss but makes voices duller.
+* **Base Freq (MHz)**, **Spacing (kHz)** and **Lowest Channel**: only for **Other Band Trunking** (for example VHF or
+  UHF systems). The base frequency is the frequency of the lowest channel number. Calls aren't followed on these
+  systems yet.
+
+Motorola Type II talkgroups are shown without the four status bits (emergency, patch, multi-select and encrypted), so
+an alias for a talkgroup also matches its emergency and patched calls.
 
 #### NBFM
 

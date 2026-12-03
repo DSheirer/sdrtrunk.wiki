@@ -31,8 +31,8 @@ nav.toc ol ol { list-style: none; padding-left: 14px; font-weight: 400; font-siz
 @page { size: Letter; margin: 16mm 14mm; }
 </style></head><body><div class="cover"><h1>sdrtrunk</h1><div class="sub">User Manual</div>
 <img src="../images/application_overview.png" alt="sdrtrunk application window">
-<div class="meta">Version 1.0 &middot; November 2026<br>https://github.com/DSheirer/sdrtrunk/wiki</div></div>
-<nav class="toc"><h1>Contents</h1><ol><li><a href="#Home">Introduction</a><ol><li><a href="#Home--where-to-start">Where To Start</a></li><li><a href="#Home--supported-radio-protocols">Supported Radio Protocols</a></li><li><a href="#Home--supported-software-defined-radios">Supported Software Defined Radios</a></li><li><a href="#Home--requirements">Requirements</a></li></ol></li><li><a href="#User-Manual">About This Manual</a><ol><li><a href="#User-Manual--contents">Contents</a></li><li><a href="#User-Manual--concepts">Concepts</a></li></ol></li><li><a href="#Getting-Started">Getting Started</a><ol><li><a href="#Getting-Started--1-download-the-application-bundle">1. Download the Application Bundle</a></li><li><a href="#Getting-Started--2-unzip-the-application-bundle">2. Unzip the Application Bundle</a></li><li><a href="#Getting-Started--3-install-sdr-drivers">3. Install SDR Drivers</a></li><li><a href="#Getting-Started--4-launch-sdrtrunk">4. Launch sdrtrunk</a></li><li><a href="#Getting-Started--5-first-launch-vector-calibration">5. First Launch: Vector Calibration</a></li><li><a href="#Getting-Started--6-calibrate-your-tuners">6. Calibrate Your Tuner(s)</a></li><li><a href="#Getting-Started--7-set-up-audio-playback">7. Set Up Audio Playback</a></li><li><a href="#Getting-Started--8-install-the-jmbe-audio-library-digital-voice">8. Install the JMBE Audio Library (Digital Voice)</a></li><li><a href="#Getting-Started--9-create-channels-and-start-decoding">9. Create Channels and Start Decoding</a></li><li><a href="#Getting-Started--next-steps">Next Steps</a></li></ol></li><li><a href="#Primary-Application">Primary Application Window</a><ol><li><a href="#Primary-Application--display-settings-panel">Display Settings Panel</a></li><li><a href="#Primary-Application--spectrum-and-waterfall-context-menu">Spectrum and Waterfall Context Menu</a></li><li><a href="#Primary-Application--zooming-and-panning">Zooming and Panning</a></li><li><a href="#Primary-Application--radio-reference-hover-candidates">Radio Reference Hover Candidates</a></li><li><a href="#Primary-Application--decoding-channels-table">Decoding Channels Table</a></li><li><a href="#Primary-Application--choosing-table-columns">Choosing Table Columns</a></li><li><a href="#Primary-Application--details-tab">Details Tab</a></li><li><a href="#Primary-Application--events-tab">Events Tab</a></li><li><a href="#Primary-Application--messages-tab">Messages Tab</a></li><li><a href="#Primary-Application--channel-tab">Channel Tab</a></li></ol></li><li><a href="#Tuners">Tuners and SDRs</a><ol><li><a href="#Tuners--supported-sdrs">Supported SDRs</a></li><li><a href="#Tuners--how-sdrtrunk-uses-tuners">How sdrtrunk Uses Tuners</a></li><li><a href="#Tuners--sdr-driver-setup">SDR Driver Setup</a></li><li><a href="#Tuners--tuners-tab">Tuners Tab</a></li><li><a href="#Tuners--recording-tuners">Recording Tuners</a></li><li><a href="#Tuners--network-tuners-rtl_tcp">Network Tuners (rtl_tcp)</a></li><li><a href="#Tuners--preferred-tuners">Preferred Tuners</a></li><li><a href="#Tuners--calibrating-sdr-tuners">Calibrating SDR Tuners</a></li><li><a href="#Tuners--sdrplay-rsp-tuners">SDRplay RSP Tuners</a></li><li><a href="#Tuners--troubleshooting">Troubleshooting</a></li></ol></li><li><a href="#Playlist-Editor">Playlist Editor</a><ol><li><a href="#Playlist-Editor--opening-the-playlist-editor">Opening the Playlist Editor</a></li><li><a href="#Playlist-Editor--playlists">Playlists</a></li><li><a href="#Playlist-Editor--channels">Channels</a></li></ol></li><li><a href="#Aliases">Aliases</a><ol><li><a href="#Aliases--alias-lists">Alias Lists</a></li><li><a href="#Aliases--view-by-alias">View By: Alias</a></li><li><a href="#Aliases--view-by-identifier">View By: Identifier</a></li><li><a href="#Aliases--view-by-record">View By: Record</a></li></ol></li><li><a href="#Streaming">Streaming</a><ol><li><a href="#Streaming--supported-services">Supported Services</a></li><li><a href="#Streaming--streaming-tab">Streaming Tab</a></li><li><a href="#Streaming--configuration-editor">Configuration Editor</a></li><li><a href="#Streaming--aliases-editor">Aliases Editor</a></li><li><a href="#Streaming--setup-guides">Setup Guides</a></li></ol></li><li><a href="#Radio-Reference">Radio Reference</a><ol><li><a href="#Radio-Reference--login">Login</a></li><li><a href="#Radio-Reference--overview-and-search-filters">Overview and Search Filters</a></li><li><a href="#Radio-Reference--trunked-systems">Trunked Systems</a></li><li><a href="#Radio-Reference--agencies">Agencies</a></li></ol></li><li><a href="#User-Preferences">User Preferences</a><ol><li><a href="#User-Preferences--application">Application</a></li><li><a href="#User-Preferences--audio">Audio</a></li><li><a href="#User-Preferences--cpu">CPU</a></li><li><a href="#User-Preferences--decoder">Decoder</a></li><li><a href="#User-Preferences--display">Display</a></li><li><a href="#User-Preferences--file-storage">File Storage</a></li><li><a href="#User-Preferences--source">Source</a></li></ol></li><li><a href="#Icon-Manager">Icon Manager</a><ol><li><a href="#Icon-Manager--icon-table">Icon Table</a></li><li><a href="#Icon-Manager--buttons">Buttons</a></li><li><a href="#Icon-Manager--add-or-edit-a-custom-icon">Add or Edit a Custom Icon</a></li><li><a href="#Icon-Manager--icon-image-formats">Icon Image Formats</a></li></ol></li><li><a href="#How-To-Guides">How-To Guides</a><ol><li><a href="#How-To-Guides--playlists--channels">Playlists &amp; Channels</a></li><li><a href="#How-To-Guides--aliases">Aliases</a></li><li><a href="#How-To-Guides--streaming">Streaming</a></li><li><a href="#How-To-Guides--radio-reference">Radio Reference</a></li><li><a href="#How-To-Guides--tuners--audio">Tuners &amp; Audio</a></li></ol></li><li><a href="#FAQ">Frequently Asked Questions</a><ol><li><a href="#FAQ--general">General</a></li><li><a href="#FAQ--launching-sdrtrunk">Launching sdrtrunk</a></li><li><a href="#FAQ--tuners">Tuners</a></li><li><a href="#FAQ--decoders">Decoders</a></li></ol></li><li><a href="#Support">Help and Support</a><ol><li><a href="#Support--getting-help">Getting Help</a></li><li><a href="#Support--reporting-bugs-and-requesting-features">Reporting Bugs and Requesting Features</a></li></ol></li><li><a href="#Developing">Developers</a><ol><li><a href="#Developing--source-code">Source Code</a></li><li><a href="#Developing--java-development-kit">Java Development Kit</a></li><li><a href="#Developing--build">Build</a></li><li><a href="#Developing--release-bundles">Release Bundles</a></li><li><a href="#Developing--diagnostics">Diagnostics</a></li><li><a href="#Developing--message-recordings">Message Recordings</a></li></ol></li><li><a href="#Change-Log">Change Log</a><ol><li><a href="#Change-Log--notable-recent-additions-10-series">Notable Recent Additions (1.0 series)</a></li></ol></li></ol></nav>
+<div class="meta">Version 1.0 &middot; December 2026<br>https://github.com/DSheirer/sdrtrunk/wiki</div></div>
+<nav class="toc"><h1>Contents</h1><ol><li><a href="#Home">Introduction</a><ol><li><a href="#Home--where-to-start">Where To Start</a></li><li><a href="#Home--supported-radio-protocols">Supported Radio Protocols</a></li><li><a href="#Home--supported-software-defined-radios">Supported Software Defined Radios</a></li><li><a href="#Home--requirements">Requirements</a></li></ol></li><li><a href="#User-Manual">About This Manual</a><ol><li><a href="#User-Manual--contents">Contents</a></li><li><a href="#User-Manual--concepts">Concepts</a></li></ol></li><li><a href="#Getting-Started">Getting Started</a><ol><li><a href="#Getting-Started--1-download-the-application-bundle">1. Download the Application Bundle</a></li><li><a href="#Getting-Started--2-unzip-the-application-bundle">2. Unzip the Application Bundle</a></li><li><a href="#Getting-Started--3-install-sdr-drivers">3. Install SDR Drivers</a></li><li><a href="#Getting-Started--4-launch-sdrtrunk">4. Launch sdrtrunk</a></li><li><a href="#Getting-Started--5-first-launch-vector-calibration">5. First Launch: Vector Calibration</a></li><li><a href="#Getting-Started--6-calibrate-your-tuners">6. Calibrate Your Tuner(s)</a></li><li><a href="#Getting-Started--7-set-up-audio-playback">7. Set Up Audio Playback</a></li><li><a href="#Getting-Started--8-install-the-jmbe-audio-library-digital-voice">8. Install the JMBE Audio Library (Digital Voice)</a></li><li><a href="#Getting-Started--9-create-channels-and-start-decoding">9. Create Channels and Start Decoding</a></li><li><a href="#Getting-Started--next-steps">Next Steps</a></li></ol></li><li><a href="#Primary-Application">Primary Application Window</a><ol><li><a href="#Primary-Application--display-settings-panel">Display Settings Panel</a></li><li><a href="#Primary-Application--spectrum-and-waterfall-context-menu">Spectrum and Waterfall Context Menu</a></li><li><a href="#Primary-Application--zooming-and-panning">Zooming and Panning</a></li><li><a href="#Primary-Application--radio-reference-hover-candidates">Radio Reference Hover Candidates</a></li><li><a href="#Primary-Application--decoding-channels-table">Decoding Channels Table</a></li><li><a href="#Primary-Application--choosing-table-columns">Choosing Table Columns</a></li><li><a href="#Primary-Application--details-tab">Details Tab</a></li><li><a href="#Primary-Application--events-tab">Events Tab</a></li><li><a href="#Primary-Application--messages-tab">Messages Tab</a></li><li><a href="#Primary-Application--channel-tab">Channel Tab</a></li></ol></li><li><a href="#Tuners">Tuners and SDRs</a><ol><li><a href="#Tuners--supported-sdrs">Supported SDRs</a></li><li><a href="#Tuners--how-sdrtrunk-uses-tuners">How sdrtrunk Uses Tuners</a></li><li><a href="#Tuners--sdr-driver-setup">SDR Driver Setup</a></li><li><a href="#Tuners--tuners-tab">Tuners Tab</a></li><li><a href="#Tuners--recording-tuners">Recording Tuners</a></li><li><a href="#Tuners--network-tuners-rtl_tcp">Network Tuners (rtl_tcp)</a></li><li><a href="#Tuners--preferred-tuners">Preferred Tuners</a></li><li><a href="#Tuners--calibrating-sdr-tuners">Calibrating SDR Tuners</a></li><li><a href="#Tuners--sdrplay-rsp-tuners">SDRplay RSP Tuners</a></li><li><a href="#Tuners--troubleshooting">Troubleshooting</a></li></ol></li><li><a href="#Playlist-Editor">Playlist Editor</a><ol><li><a href="#Playlist-Editor--opening-the-playlist-editor">Opening the Playlist Editor</a></li><li><a href="#Playlist-Editor--playlists">Playlists</a></li><li><a href="#Playlist-Editor--channels">Channels</a></li></ol></li><li><a href="#Aliases">Aliases</a><ol><li><a href="#Aliases--alias-lists">Alias Lists</a></li><li><a href="#Aliases--view-by-alias">View By: Alias</a></li><li><a href="#Aliases--view-by-identifier">View By: Identifier</a></li><li><a href="#Aliases--view-by-record">View By: Record</a></li></ol></li><li><a href="#Streaming">Streaming</a><ol><li><a href="#Streaming--supported-services">Supported Services</a></li><li><a href="#Streaming--streaming-tab">Streaming Tab</a></li><li><a href="#Streaming--configuration-editor">Configuration Editor</a></li><li><a href="#Streaming--aliases-editor">Aliases Editor</a></li><li><a href="#Streaming--setup-guides">Setup Guides</a></li></ol></li><li><a href="#Radio-Reference">Radio Reference</a><ol><li><a href="#Radio-Reference--login">Login</a></li><li><a href="#Radio-Reference--overview-and-search-filters">Overview and Search Filters</a></li><li><a href="#Radio-Reference--trunked-systems">Trunked Systems</a></li><li><a href="#Radio-Reference--agencies">Agencies</a></li></ol></li><li><a href="#User-Preferences">User Preferences</a><ol><li><a href="#User-Preferences--application">Application</a></li><li><a href="#User-Preferences--audio">Audio</a></li><li><a href="#User-Preferences--cpu">CPU</a></li><li><a href="#User-Preferences--decoder">Decoder</a></li><li><a href="#User-Preferences--display">Display</a></li><li><a href="#User-Preferences--file-storage">File Storage</a></li><li><a href="#User-Preferences--source">Source</a></li></ol></li><li><a href="#Icon-Manager">Icon Manager</a><ol><li><a href="#Icon-Manager--icon-table">Icon Table</a></li><li><a href="#Icon-Manager--buttons">Buttons</a></li><li><a href="#Icon-Manager--add-or-edit-a-custom-icon">Add or Edit a Custom Icon</a></li><li><a href="#Icon-Manager--icon-image-formats">Icon Image Formats</a></li></ol></li><li><a href="#How-To-Guides">How-To Guides</a><ol><li><a href="#How-To-Guides--playlists--channels">Playlists &amp; Channels</a></li><li><a href="#How-To-Guides--data-decoders">Data Decoders</a></li><li><a href="#How-To-Guides--aliases">Aliases</a></li><li><a href="#How-To-Guides--streaming">Streaming</a></li><li><a href="#How-To-Guides--radio-reference">Radio Reference</a></li><li><a href="#How-To-Guides--tuners--audio">Tuners &amp; Audio</a></li></ol></li><li><a href="#FAQ">Frequently Asked Questions</a><ol><li><a href="#FAQ--general">General</a></li><li><a href="#FAQ--launching-sdrtrunk">Launching sdrtrunk</a></li><li><a href="#FAQ--tuners">Tuners</a></li><li><a href="#FAQ--decoders">Decoders</a></li></ol></li><li><a href="#Support">Help and Support</a><ol><li><a href="#Support--getting-help">Getting Help</a></li><li><a href="#Support--reporting-bugs-and-requesting-features">Reporting Bugs and Requesting Features</a></li></ol></li><li><a href="#Developing">Developers</a><ol><li><a href="#Developing--source-code">Source Code</a></li><li><a href="#Developing--java-development-kit">Java Development Kit</a></li><li><a href="#Developing--build">Build</a></li><li><a href="#Developing--release-bundles">Release Bundles</a></li><li><a href="#Developing--diagnostics">Diagnostics</a></li><li><a href="#Developing--message-recordings">Message Recordings</a></li></ol></li><li><a href="#Change-Log">Change Log</a><ol><li><a href="#Change-Log--notable-recent-additions-10-series">Notable Recent Additions (1.0 series)</a></li></ol></li></ol></nav>
 <section id="Home"><h1 class="chapter">Introduction</h1>
 <p>sdrtrunk is a cross-platform Java application for decoding, monitoring, recording and streaming analog and digital
 radio communications using Software Defined Radios (SDR). It can trunk-track multiple radio systems at once across
@@ -104,6 +104,18 @@ decoded call audio.</p>
 <td>NXDN 4800 and 9600 conventional and trunked systems (including Type-D).</td>
 </tr>
 <tr>
+<td><strong>TETRA</strong></td>
+<td>TETRA trunked mode (TMO) downlink control and traffic channels with automatic call following, and direct mode (DMO).</td>
+</tr>
+<tr>
+<td><strong>EDACS Extended Addressing</strong></td>
+<td>EDACS Extended Addressing (EA) trunked systems with automatic traffic channel following and ProVoice digital voice.</td>
+</tr>
+<tr>
+<td><strong>Motorola Type II</strong></td>
+<td>Motorola Type II (SmartNet/SmartZone) trunked systems with automatic following of analog voice calls.</td>
+</tr>
+<tr>
 <td><strong>MPT-1327</strong></td>
 <td>MPT-1327 trunked radio signaling with automatic traffic channel following.</td>
 </tr>
@@ -125,7 +137,7 @@ decoded call audio.</p>
 </tr>
 </tbody>
 </table>
-<p>The following secondary decoders work alongside an NBFM (or LTR) channel:</p>
+<p>The following additional decoders work alongside an NBFM (or LTR) channel:</p>
 <table>
 <thead>
 <tr>
@@ -151,12 +163,21 @@ decoded call audio.</p>
 <td>MDC-1200 ANI bursts.</td>
 </tr>
 <tr>
+<td><strong>Morse Code ID (CW)</strong></td>
+<td>Morse code (CW) station IDs sent by repeaters and base stations.</td>
+</tr>
+<tr>
+<td><strong>Pager</strong></td>
+<td>POCSAG (512, 1200 and 2400 baud) and FLEX (1600, 3200 and 6400) pages.</td>
+</tr>
+<tr>
 <td><strong>Tait 1200</strong></td>
 <td>Tait CCDI GPS location bursts.</td>
 </tr>
 </tbody>
 </table>
-<p>Digital voice (P25, DMR and NXDN) requires the JMBE audio library. sdrtrunk can build it for you; see
+<p>Digital voice (P25, DMR, NXDN, TETRA and EDACS ProVoice) requires the JMBE audio library. TETRA voice needs JMBE
+version 3.1.0 or later, and EDACS ProVoice needs JMBE version 3.0.0 or later. sdrtrunk can build it for you; see
 <a href="#User-Preferences--jmbe-audio-library">User Preferences - JMBE Audio Library</a>.</p>
 <h3 id="Home--supported-software-defined-radios">Supported Software Defined Radios</h3>
 <ul>
@@ -382,7 +403,7 @@ adjustment. Uncalibrated tuners are the number one cause of "it doesn't decode" 
 the audio device under <strong>View &gt; User Preferences &gt; Audio &gt; Playback/Tones</strong> and click <strong>Test</strong>. See
 <a href="#User-Preferences--playback--tones">User Preferences - Playback/Tones</a>.</p>
 <h3 id="Getting-Started--8-install-the-jmbe-audio-library-digital-voice">8. Install the JMBE Audio Library (Digital Voice)</h3>
-<p>Digital voice protocols (P25, DMR, NXDN) need the JMBE audio library, which is not included in the bundle. sdrtrunk
+<p>Digital voice protocols (P25, DMR, NXDN, TETRA and EDACS ProVoice) need the JMBE audio library, which is not included in the bundle. sdrtrunk
 can download and build it for you: open <strong>View &gt; User Preferences &gt; Decoder &gt; JMBE Audio Library</strong> and click
 <strong>Create Library</strong>. See <a href="#User-Preferences--jmbe-audio-library">User Preferences - JMBE Audio Library</a>.</p>
 <h3 id="Getting-Started--9-create-channels-and-start-decoding">9. Create Channels and Start Decoding</h3>
@@ -976,7 +997,7 @@ settings, the alias list, and logging and recording options.</p>
 <h4 id="Playlist-Editor--source-section">Source Section</h4>
 <ul>
 <li><strong>Frequency (MHz)</strong> or <strong>Frequencies (MHz)</strong>: the channel frequency, for example <code>460.5</code>. Trunking decoders (P25,
-  DMR, NXDN, MPT-1327) accept several frequencies. Click <strong>Add</strong> for another field, and <strong>Remove</strong> to delete one.
+  DMR, NXDN, TETRA, Motorola Type II, MPT-1327) accept several frequencies. Click <strong>Add</strong> for another field, and <strong>Remove</strong> to delete one.
   List the control channel and its alternates, and sdrtrunk moves through them until it finds an active control
   channel.</li>
 <li><strong>Frequency Rotation Delay (ms)</strong>: how long sdrtrunk stays on each listed frequency before moving to the next
@@ -1030,6 +1051,55 @@ that use an FDMA (Phase 1) control channel</strong>. sdrtrunk follows Phase 2 tr
 <li><strong>Channel to Frequency Map</strong>: optional channel number to downlink frequency map for channel-mode systems. Leave it
   empty for Direct Frequency Access (DFA) systems.</li>
 </ul>
+<h5 id="Playlist-Editor--tetra">TETRA</h5>
+<p>Use this decoder for a TETRA base station downlink (trunked mode) control channel, or for a direct mode (DMO) channel.</p>
+<ul>
+<li><strong>Mode</strong>: <strong>Trunked (Base Station Downlink)</strong> for a TETRA network's main control carrier. sdrtrunk follows calls
+  onto other traffic carriers automatically. <strong>Direct Mode (DMO)</strong> for radio-to-radio direct mode channels.</li>
+<li><strong>Speech Codec</strong>: <strong>TETRA ACELP (Standard)</strong> for most networks, or <strong>AMR 4.75 kbps</strong>. TETRA audio needs JMBE
+  version 3.1.0 or later. See <a href="#User-Preferences--jmbe-audio-library">JMBE Audio Library</a>.</li>
+<li><strong>Max Traffic Channels</strong>: the maximum number of traffic carriers followed at the same time. Each traffic channel
+  follows the calls on all four timeslots of its carrier.</li>
+<li><strong>Ignore: Data Calls</strong> / <strong>Encrypted Calls</strong>: don't follow data calls, or calls that the grant marks as encrypted.</li>
+</ul>
+<p>TETRA radio and talkgroup identifiers (SSI) can be aliased with the <strong>TETRA</strong> protocol in the <a href="#Aliases">alias editor</a>.</p>
+<h5 id="Playlist-Editor--edacs-extended-addressing">EDACS Extended Addressing</h5>
+<p>Use this decoder for EDACS Extended Addressing (EA) wideband (9600 baud) control channels. sdrtrunk follows calls onto
+traffic channels automatically. EDACS Standard and Networked addressing, narrowband and SCAT systems are not
+supported.</p>
+<ul>
+<li><strong>LCN Frequencies</strong>: EDACS control channels refer to channels by logical channel number (LCN), so sdrtrunk needs
+  the frequency of each LCN. Enter one frequency per line, LCN 1 first, in Hz (<code>851175000</code>) or MHz with a decimal
+  point (<code>851.175</code>). Leave a line empty for an LCN that isn't used. Lines that aren't a frequency are shown in red.
+  When you <a href="#Radio-Reference">import an EDACS system from Radio Reference</a>, the list is filled in from the site
+  frequencies.</li>
+<li><strong>Voice Mode</strong>: <strong>Auto (Analog/Digital by grant)</strong> (default) plays each call as analog or ProVoice according to the
+  channel grant. <strong>Analog (NBFM)</strong> or <strong>ProVoice (Digital)</strong> treats every call as that type.</li>
+<li><strong>Traffic Channels</strong>: the maximum number of traffic channels the decoder may create at once.</li>
+<li><strong>ProVoice Voice Marker (hex)</strong>: ProVoice voice frames carry a 4 digit marker value, and frames without it (the
+  signaling at the start and end of a transmission) aren't played. The default <code>2175</code> is common, but your system may
+  use a different value. The marker of each frame is shown in a traffic channel's decoded messages, so you can read
+  the value for your system there. Leave it empty to play every frame.</li>
+<li><strong>ESK</strong>: turn on for a system that uses EDACS Security Key (ESK).</li>
+</ul>
+<p>ProVoice audio needs JMBE version 3.0.0 or later. See <a href="#User-Preferences--jmbe-audio-library">JMBE Audio Library</a>.</p>
+<h5 id="Playlist-Editor--motorola-type-ii">Motorola Type II</h5>
+<p>Use this decoder for Motorola Type II (SmartNet and SmartZone) 3600 baud control channels. sdrtrunk follows analog
+voice calls onto traffic channels automatically. Digital (APCO-25) voice calls on a Type II system are listed as
+events and aren't played. Encrypted (SECURENET) group calls are listed as encrypted and aren't followed.</p>
+<ul>
+<li><strong>Bandplan</strong>: the band plan the system uses to turn channel numbers into frequencies: <strong>800 MHz Rebanded</strong>,
+  <strong>800 MHz Domestic</strong>, <strong>800 MHz Splinter</strong>, <strong>800 MHz International</strong>, <strong>800 MHz Intl Splinter</strong>, <strong>900 MHz</strong> or
+  <strong>Other Band Trunking</strong>.</li>
+<li><strong>Traffic Channels</strong>: the maximum number of traffic channels the decoder may create at once.</li>
+<li><strong>Analog De-emphasis</strong>: de-emphasis for the traffic channel audio, from <strong>None</strong> to <strong>Heavy (750 µs)</strong>. The default
+  is <strong>Medium (150 µs)</strong>. More de-emphasis removes more hiss but makes voices duller.</li>
+<li><strong>Base Freq (MHz)</strong>, <strong>Spacing (kHz)</strong> and <strong>Lowest Channel</strong>: only for <strong>Other Band Trunking</strong> (for example VHF or
+  UHF systems). The base frequency is the frequency of the lowest channel number. Calls aren't followed on these
+  systems yet.</li>
+</ul>
+<p>Motorola Type II talkgroups are shown without the four status bits (emergency, patch, multi-select and encrypted), so
+an alias for a talkgroup also matches its emergency and patched calls.</p>
 <h5 id="Playlist-Editor--nbfm">NBFM</h5>
 <p><img alt="NBFM decoder" src="../images/channel_editor_nbfm.png" title="NBFM Decoder" /></p>
 <ul>
@@ -1079,6 +1149,10 @@ and LTR-Net channels:</p>
 <li><strong>Fleetsync II</strong>: ANI, status and GPS bursts.</li>
 <li><strong>LJ1200 173.075</strong>: LoJack bursts on 173.075 MHz (NBFM).</li>
 <li><strong>MDC1200</strong>: MDC-1200 ANI bursts.</li>
+<li><strong>Morse Code ID (CW)</strong>: Morse code (CW) station IDs (NBFM). See
+  <a href="#How-To-Guides--how-to-decode-morse-code-station-ids-cwid">How To: Decode Morse Code Station IDs (CWID)</a>.</li>
+<li><strong>Pager (POCSAG/FLEX)</strong>: POCSAG and FLEX pages (NBFM). See
+  <a href="#How-To-Guides--how-to-decode-pagers-pocsag-and-flex">How To: Decode Pagers (POCSAG and FLEX)</a>.</li>
 <li><strong>Tait 1200</strong>: Tait GPS bursts (NBFM).</li>
 </ul>
 <h4 id="Playlist-Editor--logging-section">Logging Section</h4>
@@ -1164,7 +1238,12 @@ identifiers. Select an identifier to edit it, or click <strong>Delete Identifier
 <li><strong>LoJack Function and ID</strong>: LoJack functions and identifiers from the LJ1200 decoder.</li>
 <li><strong>Site</strong>: a site identifier.</li>
 <li>Protocol-specific identifiers: <strong>Digital Coded Squelch (DCS)</strong> codes, <strong>ESN</strong>, <strong>Fleetsync</strong>, <strong>LTR-Net UID</strong>,
-  <strong>MDC-1200</strong>, <strong>MPT-1327</strong>, <strong>Passport MIN</strong>, and <strong>NXDN Type-D</strong> radio IDs, talkgroups and ranges.</li>
+  <strong>MDC-1200</strong>, <strong>MPT-1327</strong>, <strong>Passport MIN</strong>, and <strong>NXDN Type-D</strong> radio IDs, talkgroups and ranges, and
+  <strong>POCSAG</strong> and <strong>FLEX</strong> pager capcodes and capcode ranges.</li>
+<li><strong>EDACS</strong> and <strong>Motorola Type II</strong>: choose the protocol in the <strong>Talkgroup</strong>, <strong>Talkgroup Range</strong> and <strong>Radio ID</strong>
+  identifiers. Enter Motorola Type II talkgroups without the status bits, as Radio Reference lists them.</li>
+<li><strong>TETRA Radio ID</strong> and <strong>TETRA Talkgroup</strong>: a TETRA identity written as <strong>MCC</strong> (country code), <strong>MNC</strong> (network code)
+  and <strong>SSI</strong>. An MCC and MNC of zero match the SSI on any network.</li>
 </ul>
 <h4 id="Aliases--streaming">Streaming</h4>
 <p>Choose the streams that receive this alias's call audio. Select a stream in the <strong>Available</strong> list and click <strong>&gt;</strong> to
@@ -1354,6 +1433,10 @@ and tower sites on the <a href="#Primary-Application--map">map</a>.</p>
 <h3 id="Radio-Reference--trunked-systems">Trunked Systems</h3>
 <p>In a trunked systems tab, choose a <strong>System</strong>. Supported protocols have a green check mark. Unsupported protocols
 have a red circle-slash.</p>
+<p>Supported trunked system types are APCO-25, DMR, NXDN, TETRA, MPT-1327, LTR, LTR-Net, Passport, EDACS Extended
+Addressing, and Motorola Type II systems with analog voice (or analog mixed with APCO-25 voice). EDACS Standard,
+Networked, narrowband and SCAT systems aren't supported. For an EDACS site, sdrtrunk fills in the channel's
+<a href="#Playlist-Editor--edacs-extended-addressing">LCN Frequencies</a> from the site's frequencies.</p>
 <p><img alt="System list with supported protocols marked" src="../images/radio_reference_supported_systems.png" title="Supported Systems" /></p>
 <p>The <strong>Protocol</strong> and <strong>Voice</strong> fields describe the selected system. Below them are the <strong>System View</strong> and
 <strong>Talkgroup View</strong> tabs.</p>
@@ -1516,8 +1599,9 @@ computer and uses the fastest one.</p>
 </ul>
 <h3 id="User-Preferences--decoder">Decoder</h3>
 <h4 id="User-Preferences--jmbe-audio-library">JMBE Audio Library</h4>
-<p>P25, DMR and NXDN digital voice needs the JMBE audio library to turn IMBE/AMBE voice frames into audio. The library
-isn't included in the sdrtrunk bundle, but sdrtrunk can download its source code and build it for you.</p>
+<p>P25, DMR, NXDN, TETRA and EDACS ProVoice digital voice needs the JMBE audio library to turn IMBE/AMBE/ACELP voice
+frames into audio. The library isn't included in the sdrtrunk bundle, but sdrtrunk can download its source code and
+build it for you.</p>
 <p><img alt="Decoder - JMBE Audio Library" src="../images/user_preferences_jmbe.png" title="Decoder - JMBE Audio Library" /></p>
 <ul>
 <li><strong>Current Version</strong>: the version of the library in use.</li>
@@ -1687,6 +1771,81 @@ fixed talkgroup to every call.</p>
 <li>Set <strong>Listen</strong>, <strong>Record</strong>, <strong>Streaming</strong> and actions as you want, and click <strong>Save</strong>.</li>
 <li>Start the NBFM channel with <strong>Play</strong>.</li>
 </ol>
+<hr />
+<h3 id="How-To-Guides--data-decoders">Data Decoders</h3>
+<p>The pager and Morse code ID decoders are additional decoders. They run alongside an NBFM channel and decode the
+channel's demodulated audio. Both work with any NBFM channel, and you can turn on both on the same channel.</p>
+<h4 id="How-To-Guides--how-to-decode-pagers-pocsag-and-flex">How To: Decode Pagers (POCSAG and FLEX)</h4>
+<p>The pager decoder decodes POCSAG (512, 1200 and 2400 baud) and FLEX (1600, 3200 and 6400) pages. It detects the
+protocol, speed and polarity automatically, so it has no settings. It also decodes POCSAG pages sent as 1200/2200 Hz
+audio tones over a voice channel.</p>
+<ol>
+<li>In the Playlist Editor <strong>Channels</strong> tab, click <strong>New</strong> and choose <strong>NBFM</strong>.</li>
+<li>Enter a <strong>Name</strong> and the pager channel's <strong>Frequency</strong>. Choose the <strong>Channel Bandwidth</strong> that matches the
+   channel (many paging transmitters use 25 kHz).</li>
+<li>Expand the <strong>Additional Decoders</strong> section and turn on <strong>Pager (POCSAG/FLEX)</strong>.</li>
+<li>Optional: to avoid hearing the paging tones, enter a <strong>Talkgroup To Assign</strong> in the <strong>Decoder: NBFM</strong> section, and
+   choose an <strong>Alias List</strong> (or click <strong>New Alias List</strong>). See
+   <a href="#How-To-Guides--optional-mute-the-paging-tones">Optional: Mute the Paging Tones</a> below.</li>
+<li>Click <strong>Save</strong>, then <strong>Play</strong>.</li>
+<li>In the main window, select the channel in <strong>Now Playing</strong>. Each page appears in the <strong>Events</strong> tab as a <strong>Page</strong>
+   event. The capcode (pager address) is in the <strong>To</strong> column, and the page type and content are in the details,
+   for example <code>POCSAG 1200 ALPHA: TEST PAGE</code>. Click the <strong>Messages</strong> tab to see every decoded message, including
+   idle batches and frames.</li>
+</ol>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>The pager decoder resets when the NBFM squelch closes. If the squelch doesn't open on pages, or closes during a
+  page, adjust it. See <a href="#How-To-Guides--how-to-set-up-and-use-nbfm-squelch">How To: Set Up and Use NBFM Squelch</a>.</li>
+<li>Content that isn't numeric or text (for example, encrypted pages) is shown as <strong>BINARY</strong> hexadecimal. A page with
+  uncorrectable bit errors is marked <strong>(ERRORS)</strong>.</li>
+<li>To give a pager a name, create an alias with a <strong>POCSAG &gt; Capcode</strong> or <strong>FLEX &gt; Capcode</strong> identifier (or a capcode
+  range). Its alias name is then shown with its pages.</li>
+<li>To keep a log of all pages, turn on <strong>Decoded Messages</strong> or <strong>Call Events</strong> in the channel's <strong>Logging</strong> section.</li>
+</ul>
+<h5 id="How-To-Guides--optional-mute-the-paging-tones">Optional: Mute the Paging Tones</h5>
+<p>NBFM plays every transmission it hears, including pager data, which is a loud buzz. To keep decoding pages without
+hearing them, assign a talkgroup to the channel and mute that talkgroup with an alias set to <strong>Do Not Monitor</strong>:</p>
+<ol>
+<li>In the <strong>Channels</strong> tab, select the pager channel.</li>
+<li>Choose an <strong>Alias List</strong>, or click <strong>New Alias List</strong> to create one.</li>
+<li>In the <strong>Decoder: NBFM</strong> section, enter a <strong>Talkgroup To Assign</strong>, for example <code>1000</code>. Click <strong>Save</strong>.</li>
+<li>In the <strong>Aliases</strong> tab, choose the same <strong>Alias List</strong> and click <strong>New</strong>.</li>
+<li>Enter an <strong>Alias</strong> name, for example <code>Pager Tones</code>.</li>
+<li>Click <strong>Add Identifier</strong>, choose <strong>NBFM &gt; Talkgroup</strong>, and enter the same talkgroup value (<code>1000</code>).</li>
+<li>Turn off <strong>Listen</strong>. This sets the alias to <strong>Do Not Monitor</strong>, and the <strong>Listen</strong> column in the alias table shows
+   <strong>Mute</strong>.</li>
+<li>Click <strong>Save</strong>. Restart the channel (<strong>Stop</strong>, then <strong>Play</strong>) if it's already running.</li>
+</ol>
+<p>The channel's calls are no longer played, but the pager decoder still decodes every page, and the calls still appear
+in the <strong>Events</strong> tab. To also skip recording them, leave <strong>Record</strong> off for the alias.</p>
+<hr />
+<h4 id="How-To-Guides--how-to-decode-morse-code-station-ids-cwid">How To: Decode Morse Code Station IDs (CWID)</h4>
+<p>Many repeaters and remote base stations send their call sign in Morse code (CW) at regular intervals. The Morse code
+ID decoder finds a keyed tone in the audio between 325 and 2000 Hz, measures its speed, and decodes the call sign.
+It has no settings.</p>
+<ol>
+<li>In the Playlist Editor <strong>Channels</strong> tab, select your NBFM channel, or click <strong>New</strong> and choose <strong>NBFM</strong>.</li>
+<li>Enter a <strong>Name</strong> and the <strong>Frequency</strong> if this is a new channel.</li>
+<li>Expand the <strong>Additional Decoders</strong> section and turn on <strong>Morse Code ID (CW)</strong>.</li>
+<li>Optional: to avoid hearing the station ID, mute it with an alias set to <strong>Do Not Monitor</strong>. See below.</li>
+<li>Click <strong>Save</strong>, then <strong>Play</strong>.</li>
+<li>In the main window, select the channel in <strong>Now Playing</strong>. Each decoded ID appears in the <strong>Events</strong> tab as a
+   <strong>Station ID</strong> event, with the call sign in the <strong>From</strong> column. Decoded IDs also appear in the <strong>Messages</strong> tab.</li>
+</ol>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>The decoder decodes a tone episode after the tone stops for 1 second, or when the squelch closes. The station ID
+  appears shortly after the Morse code ends.</li>
+<li>The CW station ID can't be aliased.</li>
+<li>On a pager or tone-remote channel, turn on both <strong>Pager (POCSAG/FLEX)</strong> and <strong>Morse Code ID (CW)</strong> to decode the
+  pages and the station's ID.</li>
+</ul>
+<p><strong>Optional: mute the channel.</strong> On a channel that carries only station IDs or data (for example, a paging channel),
+follow <a href="#How-To-Guides--optional-mute-the-paging-tones">Optional: Mute the Paging Tones</a>: assign a <strong>Talkgroup To Assign</strong> to the
+channel and create an alias for that <strong>NBFM &gt; Talkgroup</strong> with <strong>Listen</strong> turned off (<strong>Do Not Monitor</strong>). The
+station IDs are still decoded. Don't do this on a voice channel that you want to hear: the talkgroup mutes <strong>all</strong>
+of the channel's audio, not only the Morse code.</p>
 <hr />
 <h3 id="How-To-Guides--aliases">Aliases</h3>
 <h4 id="How-To-Guides--how-to-set-up-aliases">How To: Set Up Aliases</h4>
@@ -1982,7 +2141,8 @@ the call is streamed, the talkgroup value is replaced with the <strong>Stream th
 <p>See <a href="#Tuners--recording-tuners">Tuners - Recording Tuners</a>.</p>
 <hr />
 <h4 id="How-To-Guides--how-to-install-the-jmbe-audio-library">How To: Install the JMBE Audio Library</h4>
-<p>P25, DMR and NXDN voice need the JMBE library.</p>
+<p>P25, DMR, NXDN, TETRA and EDACS ProVoice voice need the JMBE library. TETRA needs JMBE 3.1.0 or later, and EDACS
+ProVoice needs JMBE 3.0.0 or later.</p>
 <ol>
 <li>Open <strong>View &gt; User Preferences</strong>.</li>
 <li>Select <strong>Decoder &gt; JMBE Audio Library</strong>.</li>
@@ -2002,11 +2162,15 @@ the call is streamed, the talkgroup value is replaced with the <strong>Stream th
 <li><strong>Dropped samples</strong>: horizontal lines spreading out from signals in the waterfall mean the SDR is dropping samples.
    See <a href="#Tuners--troubleshooting">Troubleshooting</a>.</li>
 </ol>
-<h4 id="FAQ--why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-or-nxdn">Why do I see calls but hear no audio on P25, DMR or NXDN?</h4>
+<h4 id="FAQ--why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-nxdn-tetra-or-edacs">Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA or EDACS?</h4>
 <p>Digital voice needs the JMBE audio library. See
-<a href="#How-To-Guides--how-to-install-the-jmbe-audio-library">How To: Install the JMBE Audio Library</a>. Also check:</p>
+<a href="#How-To-Guides--how-to-install-the-jmbe-audio-library">How To: Install the JMBE Audio Library</a>. TETRA voice needs
+JMBE 3.1.0 or later and EDACS ProVoice needs JMBE 3.0.0 or later. Also check:</p>
 <ul>
 <li>The call isn't <strong>ENCRYPTED</strong>.</li>
+<li>EDACS: the channel's <strong>ProVoice Voice Marker</strong> matches the system. See
+  <a href="#Playlist-Editor--edacs-extended-addressing">Playlist Editor - EDACS</a>.</li>
+<li>Motorola Type II: only analog voice calls are played. Digital (APCO-25) voice calls are listed as events.</li>
 <li>The alias has <strong>Listen</strong> turned on.</li>
 <li>Audio isn't muted (the speaker button in the <a href="#Primary-Application--audio-playback-panel">audio panel</a>).</li>
 <li>The correct playback device is selected (<a href="#User-Preferences--playback--tones">Playback/Tones</a>).</li>
@@ -2281,6 +2445,12 @@ Each release includes a <strong>What's Changed</strong> list of the pull request
 <li><strong>Now Playing</strong>: a talker alias column and column management. See <a href="#Primary-Application--now-playing">Now Playing</a>.</li>
 <li><strong>Decoders</strong>: NXDN (including Type-D), redesigned DMR, AM squelch improvements, NBFM noise squelch and channel
   CTCSS/DCS squelch. See <a href="#Playlist-Editor--decoder-section">Playlist Editor - Decoder Section</a>.</li>
+<li><strong>New trunking decoders</strong>: TETRA (trunked and direct mode, ACELP voice), EDACS Extended Addressing (ProVoice digital
+  voice) and Motorola Type II SmartNet/SmartZone (analog voice). See
+  <a href="#Playlist-Editor--decoder-section">Playlist Editor - Decoder Section</a>.</li>
+<li><strong>Pager and Morse code ID decoders</strong>: POCSAG/FLEX pages and CW station IDs on NBFM channels. See
+  <a href="#How-To-Guides--how-to-decode-pagers-pocsag-and-flex">How To: Decode Pagers</a> and
+  <a href="#How-To-Guides--how-to-decode-morse-code-station-ids-cwid">How To: Decode Morse Code Station IDs</a>.</li>
 <li><strong>Tuners</strong>: HydraSDR, LimeSDR and bladeRF support; rtl_tcp network tuners; Bias-T for Airspy, Airspy HF+ and
   Funcube; SDRSharp <code>.iq</code> recordings. See <a href="#Tuners">Tuners</a>.</li>
 <li><strong>Streaming</strong>: Thinline Radio, and per-alias "Stream as Talkgroup". See <a href="#Streaming">Streaming</a>.</li>

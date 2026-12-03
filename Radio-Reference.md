@@ -47,6 +47,11 @@ Once you're logged in, your **User Name** and subscription **Expires** date appe
 In a trunked systems tab, choose a **System**. Supported protocols have a green check mark. Unsupported protocols
 have a red circle-slash.
 
+Supported trunked system types are APCO-25, DMR, NXDN, TETRA, MPT-1327, LTR, LTR-Net, Passport, EDACS Extended
+Addressing, and Motorola Type II systems with analog voice (or analog mixed with APCO-25 voice). EDACS Standard,
+Networked, narrowband and SCAT systems aren't supported. For an EDACS site, sdrtrunk fills in the channel's
+[LCN Frequencies](Playlist-Editor#edacs-extended-addressing) from the site's frequencies.
+
 ![System list with supported protocols marked](images/radio_reference_supported_systems.png "Supported Systems")
 
 The **Protocol** and **Voice** fields describe the selected system. Below them are the **System View** and

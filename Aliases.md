@@ -77,6 +77,10 @@ identifiers. Select an identifier to edit it, or click **Delete Identifier** to 
 * Protocol-specific identifiers: **Digital Coded Squelch (DCS)** codes, **ESN**, **Fleetsync**, **LTR-Net UID**,
   **MDC-1200**, **MPT-1327**, **Passport MIN**, and **NXDN Type-D** radio IDs, talkgroups and ranges, and
   **POCSAG** and **FLEX** pager capcodes and capcode ranges.
+* **EDACS** and **Motorola Type II**: choose the protocol in the **Talkgroup**, **Talkgroup Range** and **Radio ID**
+  identifiers. Enter Motorola Type II talkgroups without the status bits, as Radio Reference lists them.
+* **TETRA Radio ID** and **TETRA Talkgroup**: a TETRA identity written as **MCC** (country code), **MNC** (network code)
+  and **SSI**. An MCC and MNC of zero match the SSI on any network.
 
 ### Streaming
 Choose the streams that receive this alias's call audio. Select a stream in the **Available** list and click **>** to
