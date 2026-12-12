@@ -29,6 +29,7 @@ decoded call audio.
 | **NXDN** | NXDN 4800 and 9600 conventional and trunked systems (including Type-D). |
 | **TETRA** | TETRA trunked mode (TMO) downlink control and traffic channels with automatic call following, and direct mode (DMO). |
 | **EDACS Extended Addressing** | EDACS Extended Addressing (EA) trunked systems with automatic traffic channel following and ProVoice digital voice. |
+| **Yaesu System Fusion (YSF)** | YSF repeater and simplex channels: DN and VW voice, callsigns, Digital Group ID (DG-ID) and GPS positions. |
 | **Motorola Type II** | Motorola Type II (SmartNet/SmartZone) trunked systems with automatic following of analog voice calls. |
 | **MPT-1327** | MPT-1327 trunked radio signaling with automatic traffic channel following. |
 | **LTR-Standard** | Logic Trunked Radio (LTR) signaling. |
@@ -48,7 +49,7 @@ The following additional decoders work alongside an NBFM (or LTR) channel:
 | **Pager** | POCSAG (512, 1200 and 2400 baud) and FLEX (1600, 3200 and 6400) pages. |
 | **Tait 1200** | Tait CCDI GPS location bursts. |
 
-Digital voice (P25, DMR, NXDN, TETRA and EDACS ProVoice) requires the JMBE audio library. TETRA voice needs JMBE
+Digital voice (P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF) requires the JMBE audio library. TETRA voice needs JMBE
 version 3.1.0 or later, and EDACS ProVoice needs JMBE version 3.0.0 or later. sdrtrunk can build it for you; see
 [User Preferences - JMBE Audio Library](User-Preferences#jmbe-audio-library).
 

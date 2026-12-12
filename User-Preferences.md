@@ -129,7 +129,7 @@ Calibration runs automatically the first time you start sdrtrunk, and again when
 ## Decoder
 
 ### JMBE Audio Library
-P25, DMR, NXDN, TETRA and EDACS ProVoice digital voice needs the JMBE audio library to turn IMBE/AMBE/ACELP voice
+P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF digital voice needs the JMBE audio library to turn IMBE/AMBE/ACELP voice
 frames into audio. The library isn't included in the sdrtrunk bundle, but sdrtrunk can download its source code and
 build it for you.
 

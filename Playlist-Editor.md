@@ -179,6 +179,20 @@ supported.
 
 ProVoice audio needs JMBE version 3.0.0 or later. See [JMBE Audio Library](User-Preferences#jmbe-audio-library).
 
+#### Yaesu System Fusion (YSF)
+Use this decoder for a Yaesu System Fusion (C4FM) amateur radio repeater output or simplex channel. It decodes voice in
+both DN (half rate, V/D mode) and VW (full rate, Voice FR mode) modes, the source and destination callsigns, the
+Digital Group ID (DG-ID) and GPS positions. YSF channels are conventional, so there are no traffic channels to follow.
+
+* **AMBE/IMBE Audio**: the same **Comfort Noise Volume**, **Tone Volume**, **AGC** and **Use Legacy Tone Levels**
+  controls as the [other digital voice decoders](#common-settings-for-digital-voice-decoders-p25-dmr-nxdn). Tone
+  Volume applies only to DN mode audio.
+
+YSF audio needs the [JMBE audio library](User-Preferences#jmbe-audio-library). Calls are shown with the talking
+station's callsign as the *From* identifier and the DG-ID (0 to 127) as the *To* talkgroup. Most repeaters use
+DG-ID 0. GPS positions sent by the radio are plotted on the [map](Primary-Application#map). Alias YSF calls with a
+**Callsign** or a **Digital Group ID (DG-ID)** identifier in the [alias editor](Aliases).
+
 #### Motorola Type II
 Use this decoder for Motorola Type II (SmartNet and SmartZone) 3600 baud control channels. sdrtrunk follows analog
 voice calls onto traffic channels automatically. Digital (APCO-25) voice calls on a Type II system are listed as

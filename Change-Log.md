@@ -16,6 +16,8 @@ Features added recently and covered in this manual:
 * **New trunking decoders**: TETRA (trunked and direct mode, ACELP voice), EDACS Extended Addressing (ProVoice digital
   voice) and Motorola Type II SmartNet/SmartZone (analog voice). See
   [Playlist Editor - Decoder Section](Playlist-Editor#decoder-section).
+* **Yaesu System Fusion (YSF) decoder**: DN and VW voice, callsigns, DG-ID and GPS positions from amateur radio
+  repeaters, with callsign aliases. See [Playlist Editor - YSF](Playlist-Editor#yaesu-system-fusion-ysf).
 * **Pager and Morse code ID decoders**: POCSAG/FLEX pages and CW station IDs on NBFM channels. See
   [How To: Decode Pagers](How-To-Guides#how-to-decode-pagers-pocsag-and-flex) and
   [How To: Decode Morse Code Station IDs](How-To-Guides#how-to-decode-morse-code-station-ids-cwid).

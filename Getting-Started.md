@@ -89,7 +89,7 @@ the audio device under **View > User Preferences > Audio > Playback/Tones** and 
 [User Preferences - Playback/Tones](User-Preferences#playback--tones).
 
 ## 8. Install the JMBE Audio Library (Digital Voice)
-Digital voice protocols (P25, DMR, NXDN, TETRA and EDACS ProVoice) need the JMBE audio library, which is not included in the bundle. sdrtrunk
+Digital voice protocols (P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF) need the JMBE audio library, which is not included in the bundle. sdrtrunk
 can download and build it for you: open **View > User Preferences > Decoder > JMBE Audio Library** and click
 **Create Library**. See [User Preferences - JMBE Audio Library](User-Preferences#jmbe-audio-library).
 

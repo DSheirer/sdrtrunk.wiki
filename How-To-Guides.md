@@ -504,7 +504,7 @@ See [Tuners - Recording Tuners](Tuners#recording-tuners).
 ---
 
 ### How To: Install the JMBE Audio Library
-P25, DMR, NXDN, TETRA and EDACS ProVoice voice need the JMBE library. TETRA needs JMBE 3.1.0 or later, and EDACS
+P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF voice need the JMBE library. TETRA needs JMBE 3.1.0 or later, and EDACS
 ProVoice needs JMBE 3.0.0 or later.
 
 1. Open **View > User Preferences**.

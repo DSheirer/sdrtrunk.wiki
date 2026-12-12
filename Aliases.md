@@ -81,6 +81,8 @@ identifiers. Select an identifier to edit it, or click **Delete Identifier** to 
   identifiers. Enter Motorola Type II talkgroups without the status bits, as Radio Reference lists them.
 * **TETRA Radio ID** and **TETRA Talkgroup**: a TETRA identity written as **MCC** (country code), **MNC** (network code)
   and **SSI**. An MCC and MNC of zero match the SSI on any network.
+* **YSF**: **Digital Group ID (DG-ID)** and **Digital Group ID (DG-ID) Range** (0 to 127), and **Callsign**. A
+  callsign alias matches the station's callsign without regard to case, for example `W1AW` or `KD0WY/R`.
 
 ### Streaming
 Choose the streams that receive this alias's call audio. Select a stream in the **Available** list and click **>** to

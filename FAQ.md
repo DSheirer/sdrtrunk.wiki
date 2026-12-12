@@ -3,7 +3,7 @@
 <!-- TOC -->
 * [General](#general)
   * [Nothing decodes, or decoding is poor. What should I check first?](#nothing-decodes-or-decoding-is-poor-what-should-i-check-first)
-  * [Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA or EDACS?](#why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-nxdn-tetra-or-edacs)
+  * [Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA, EDACS or YSF?](#why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-nxdn-tetra-edacs-or-ysf)
   * [My aliases don't show up for calls. Why?](#my-aliases-dont-show-up-for-calls-why)
   * [What does "Audio segment detected with NO to identifiers" mean?](#what-does-audio-segment-detected-with-no-to-identifiers-mean)
 * [Launching sdrtrunk](#launching-sdrtrunk)
@@ -28,7 +28,7 @@
 4. **Dropped samples**: horizontal lines spreading out from signals in the waterfall mean the SDR is dropping samples.
    See [Troubleshooting](Tuners#troubleshooting).
 
-### Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA or EDACS?
+### Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA, EDACS or YSF?
 Digital voice needs the JMBE audio library. See
 [How To: Install the JMBE Audio Library](How-To-Guides#how-to-install-the-jmbe-audio-library). TETRA voice needs
 JMBE 3.1.0 or later and EDACS ProVoice needs JMBE 3.0.0 or later. Also check:

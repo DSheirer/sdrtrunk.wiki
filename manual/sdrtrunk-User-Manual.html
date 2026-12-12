@@ -112,6 +112,10 @@ decoded call audio.</p>
 <td>EDACS Extended Addressing (EA) trunked systems with automatic traffic channel following and ProVoice digital voice.</td>
 </tr>
 <tr>
+<td><strong>Yaesu System Fusion (YSF)</strong></td>
+<td>YSF repeater and simplex channels: DN and VW voice, callsigns, Digital Group ID (DG-ID) and GPS positions.</td>
+</tr>
+<tr>
 <td><strong>Motorola Type II</strong></td>
 <td>Motorola Type II (SmartNet/SmartZone) trunked systems with automatic following of analog voice calls.</td>
 </tr>
@@ -176,7 +180,7 @@ decoded call audio.</p>
 </tr>
 </tbody>
 </table>
-<p>Digital voice (P25, DMR, NXDN, TETRA and EDACS ProVoice) requires the JMBE audio library. TETRA voice needs JMBE
+<p>Digital voice (P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF) requires the JMBE audio library. TETRA voice needs JMBE
 version 3.1.0 or later, and EDACS ProVoice needs JMBE version 3.0.0 or later. sdrtrunk can build it for you; see
 <a href="#User-Preferences--jmbe-audio-library">User Preferences - JMBE Audio Library</a>.</p>
 <h3 id="Home--supported-software-defined-radios">Supported Software Defined Radios</h3>
@@ -403,7 +407,7 @@ adjustment. Uncalibrated tuners are the number one cause of "it doesn't decode" 
 the audio device under <strong>View &gt; User Preferences &gt; Audio &gt; Playback/Tones</strong> and click <strong>Test</strong>. See
 <a href="#User-Preferences--playback--tones">User Preferences - Playback/Tones</a>.</p>
 <h3 id="Getting-Started--8-install-the-jmbe-audio-library-digital-voice">8. Install the JMBE Audio Library (Digital Voice)</h3>
-<p>Digital voice protocols (P25, DMR, NXDN, TETRA and EDACS ProVoice) need the JMBE audio library, which is not included in the bundle. sdrtrunk
+<p>Digital voice protocols (P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF) need the JMBE audio library, which is not included in the bundle. sdrtrunk
 can download and build it for you: open <strong>View &gt; User Preferences &gt; Decoder &gt; JMBE Audio Library</strong> and click
 <strong>Create Library</strong>. See <a href="#User-Preferences--jmbe-audio-library">User Preferences - JMBE Audio Library</a>.</p>
 <h3 id="Getting-Started--9-create-channels-and-start-decoding">9. Create Channels and Start Decoding</h3>
@@ -661,7 +665,7 @@ recording size thresholds are set in <a href="#User-Preferences--directories">Us
 <h2 id="Primary-Application--message-recording-viewer">Message Recording Viewer</h2>
 <p><strong>View &gt; Message Recording Viewer (.bits)</strong> opens a viewer for demodulated bitstream recordings (<code>.bits</code> files)
 created with the channel <strong>Demodulated Bitstream</strong> recording option. Each protocol (DMR, NXDN, P25 Phase 1,
-P25 Phase 2) has its own tab. Use <strong>Select...</strong> to open a recording, then <strong>Find</strong> and <strong>Message Filter</strong> to search
+P25 Phase 2, TETRA and YSF) has its own tab. Use <strong>Select...</strong> to open a recording, then <strong>Find</strong> and <strong>Message Filter</strong> to search
 the decoded messages, and the event tables to inspect decoder state and decode events. This tool is mostly useful
 for troubleshooting and for developers.</p>
 <p><img alt="The message recording viewer" src="../images/message_recording_viewer.png" title="Message Recording Viewer" /></p></section><section id="Tuners"><h1 class="chapter">Tuners and SDRs</h1>
@@ -1083,6 +1087,19 @@ supported.</p>
 <li><strong>ESK</strong>: turn on for a system that uses EDACS Security Key (ESK).</li>
 </ul>
 <p>ProVoice audio needs JMBE version 3.0.0 or later. See <a href="#User-Preferences--jmbe-audio-library">JMBE Audio Library</a>.</p>
+<h5 id="Playlist-Editor--yaesu-system-fusion-ysf">Yaesu System Fusion (YSF)</h5>
+<p>Use this decoder for a Yaesu System Fusion (C4FM) amateur radio repeater output or simplex channel. It decodes voice in
+both DN (half rate, V/D mode) and VW (full rate, Voice FR mode) modes, the source and destination callsigns, the
+Digital Group ID (DG-ID) and GPS positions. YSF channels are conventional, so there are no traffic channels to follow.</p>
+<ul>
+<li><strong>AMBE/IMBE Audio</strong>: the same <strong>Comfort Noise Volume</strong>, <strong>Tone Volume</strong>, <strong>AGC</strong> and <strong>Use Legacy Tone Levels</strong>
+  controls as the <a href="#Playlist-Editor--common-settings-for-digital-voice-decoders-p25-dmr-nxdn">other digital voice decoders</a>. Tone
+  Volume applies only to DN mode audio.</li>
+</ul>
+<p>YSF audio needs the <a href="#User-Preferences--jmbe-audio-library">JMBE audio library</a>. Calls are shown with the talking
+station's callsign as the <em>From</em> identifier and the DG-ID (0 to 127) as the <em>To</em> talkgroup. Most repeaters use
+DG-ID 0. GPS positions sent by the radio are plotted on the <a href="#Primary-Application--map">map</a>. Alias YSF calls with a
+<strong>Callsign</strong> or a <strong>Digital Group ID (DG-ID)</strong> identifier in the <a href="#Aliases">alias editor</a>.</p>
 <h5 id="Playlist-Editor--motorola-type-ii">Motorola Type II</h5>
 <p>Use this decoder for Motorola Type II (SmartNet and SmartZone) 3600 baud control channels. sdrtrunk follows analog
 voice calls onto traffic channels automatically. Digital (APCO-25) voice calls on a Type II system are listed as
@@ -1244,6 +1261,8 @@ identifiers. Select an identifier to edit it, or click <strong>Delete Identifier
   identifiers. Enter Motorola Type II talkgroups without the status bits, as Radio Reference lists them.</li>
 <li><strong>TETRA Radio ID</strong> and <strong>TETRA Talkgroup</strong>: a TETRA identity written as <strong>MCC</strong> (country code), <strong>MNC</strong> (network code)
   and <strong>SSI</strong>. An MCC and MNC of zero match the SSI on any network.</li>
+<li><strong>YSF</strong>: <strong>Digital Group ID (DG-ID)</strong> and <strong>Digital Group ID (DG-ID) Range</strong> (0 to 127), and <strong>Callsign</strong>. A
+  callsign alias matches the station's callsign without regard to case, for example <code>W1AW</code> or <code>KD0WY/R</code>.</li>
 </ul>
 <h4 id="Aliases--streaming">Streaming</h4>
 <p>Choose the streams that receive this alias's call audio. Select a stream in the <strong>Available</strong> list and click <strong>&gt;</strong> to
@@ -1493,7 +1512,8 @@ Networked, narrowband and SCAT systems aren't supported. For an EDACS site, sdrt
 <li>Select a channel. <strong>Radio Reference Details</strong> shows its <strong>Alpha Tag</strong>, <strong>Tone</strong> (CTCSS/DCS), <strong>Mode</strong> and
    <strong>Frequency</strong>.</li>
 <li>Under <strong>Create Channel Configuration</strong>, review the <strong>System</strong> (defaults to the category), <strong>Site</strong> (defaults to the
-   sub-category), <strong>Name</strong> (defaults to the alpha tag) and <strong>Decoder</strong> (chosen from the channel's mode).</li>
+   sub-category), <strong>Name</strong> (defaults to the alpha tag) and <strong>Decoder</strong> (chosen from the channel's mode). A channel
+   with the Yaesu System Fusion (<strong>YSF</strong>) mode gets the YSF decoder, and its alias uses the default DG-ID 0.</li>
 <li>Check <strong>View Channel Editor After Create</strong> to open the new channel, then click <strong>Create</strong>.</li>
 </ol>
 <p>Step-by-step guides:</p>
@@ -1599,7 +1619,7 @@ computer and uses the fastest one.</p>
 </ul>
 <h3 id="User-Preferences--decoder">Decoder</h3>
 <h4 id="User-Preferences--jmbe-audio-library">JMBE Audio Library</h4>
-<p>P25, DMR, NXDN, TETRA and EDACS ProVoice digital voice needs the JMBE audio library to turn IMBE/AMBE/ACELP voice
+<p>P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF digital voice needs the JMBE audio library to turn IMBE/AMBE/ACELP voice
 frames into audio. The library isn't included in the sdrtrunk bundle, but sdrtrunk can download its source code and
 build it for you.</p>
 <p><img alt="Decoder - JMBE Audio Library" src="../images/user_preferences_jmbe.png" title="Decoder - JMBE Audio Library" /></p>
@@ -2141,7 +2161,7 @@ the call is streamed, the talkgroup value is replaced with the <strong>Stream th
 <p>See <a href="#Tuners--recording-tuners">Tuners - Recording Tuners</a>.</p>
 <hr />
 <h4 id="How-To-Guides--how-to-install-the-jmbe-audio-library">How To: Install the JMBE Audio Library</h4>
-<p>P25, DMR, NXDN, TETRA and EDACS ProVoice voice need the JMBE library. TETRA needs JMBE 3.1.0 or later, and EDACS
+<p>P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF voice need the JMBE library. TETRA needs JMBE 3.1.0 or later, and EDACS
 ProVoice needs JMBE 3.0.0 or later.</p>
 <ol>
 <li>Open <strong>View &gt; User Preferences</strong>.</li>
@@ -2162,7 +2182,7 @@ ProVoice needs JMBE 3.0.0 or later.</p>
 <li><strong>Dropped samples</strong>: horizontal lines spreading out from signals in the waterfall mean the SDR is dropping samples.
    See <a href="#Tuners--troubleshooting">Troubleshooting</a>.</li>
 </ol>
-<h4 id="FAQ--why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-nxdn-tetra-or-edacs">Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA or EDACS?</h4>
+<h4 id="FAQ--why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-nxdn-tetra-edacs-or-ysf">Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA, EDACS or YSF?</h4>
 <p>Digital voice needs the JMBE audio library. See
 <a href="#How-To-Guides--how-to-install-the-jmbe-audio-library">How To: Install the JMBE Audio Library</a>. TETRA voice needs
 JMBE 3.1.0 or later and EDACS ProVoice needs JMBE 3.0.0 or later. Also check:</p>
@@ -2448,6 +2468,8 @@ Each release includes a <strong>What's Changed</strong> list of the pull request
 <li><strong>New trunking decoders</strong>: TETRA (trunked and direct mode, ACELP voice), EDACS Extended Addressing (ProVoice digital
   voice) and Motorola Type II SmartNet/SmartZone (analog voice). See
   <a href="#Playlist-Editor--decoder-section">Playlist Editor - Decoder Section</a>.</li>
+<li><strong>Yaesu System Fusion (YSF) decoder</strong>: DN and VW voice, callsigns, DG-ID and GPS positions from amateur radio
+  repeaters, with callsign aliases. See <a href="#Playlist-Editor--yaesu-system-fusion-ysf">Playlist Editor - YSF</a>.</li>
 <li><strong>Pager and Morse code ID decoders</strong>: POCSAG/FLEX pages and CW station IDs on NBFM channels. See
   <a href="#How-To-Guides--how-to-decode-pagers-pocsag-and-flex">How To: Decode Pagers</a> and
   <a href="#How-To-Guides--how-to-decode-morse-code-station-ids-cwid">How To: Decode Morse Code Station IDs</a>.</li>

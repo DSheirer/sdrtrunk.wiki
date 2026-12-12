@@ -287,7 +287,7 @@ recording size thresholds are set in [User Preferences - Directories](User-Prefe
 # Message Recording Viewer
 **View > Message Recording Viewer (.bits)** opens a viewer for demodulated bitstream recordings (`.bits` files)
 created with the channel **Demodulated Bitstream** recording option. Each protocol (DMR, NXDN, P25 Phase 1,
-P25 Phase 2) has its own tab. Use **Select...** to open a recording, then **Find** and **Message Filter** to search
+P25 Phase 2, TETRA and YSF) has its own tab. Use **Select...** to open a recording, then **Find** and **Message Filter** to search
 the decoded messages, and the event tables to inspect decoder state and decode events. This tool is mostly useful
 for troubleshooting and for developers.
 

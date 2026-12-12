@@ -113,7 +113,8 @@ The **County**, **State** and **National Agencies** tabs list conventional (non-
 3. Select a channel. **Radio Reference Details** shows its **Alpha Tag**, **Tone** (CTCSS/DCS), **Mode** and
    **Frequency**.
 4. Under **Create Channel Configuration**, review the **System** (defaults to the category), **Site** (defaults to the
-   sub-category), **Name** (defaults to the alpha tag) and **Decoder** (chosen from the channel's mode).
+   sub-category), **Name** (defaults to the alpha tag) and **Decoder** (chosen from the channel's mode). A channel
+   with the Yaesu System Fusion (**YSF**) mode gets the YSF decoder, and its alias uses the default DG-ID 0.
 5. Check **View Channel Editor After Create** to open the new channel, then click **Create**.
 
 Step-by-step guides:
