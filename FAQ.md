@@ -3,7 +3,7 @@
 <!-- TOC -->
 * [General](#general)
   * [Nothing decodes, or decoding is poor. What should I check first?](#nothing-decodes-or-decoding-is-poor-what-should-i-check-first)
-  * [Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA, EDACS or YSF?](#why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-nxdn-tetra-edacs-or-ysf)
+  * [Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA, EDACS, YSF or dPMR?](#why-do-i-see-calls-but-hear-no-audio-on-p25-dmr-nxdn-tetra-edacs-ysf-or-dpmr)
   * [My aliases don't show up for calls. Why?](#my-aliases-dont-show-up-for-calls-why)
   * [What does "Audio segment detected with NO to identifiers" mean?](#what-does-audio-segment-detected-with-no-to-identifiers-mean)
 * [Launching sdrtrunk](#launching-sdrtrunk)
@@ -28,7 +28,7 @@
 4. **Dropped samples**: horizontal lines spreading out from signals in the waterfall mean the SDR is dropping samples.
    See [Troubleshooting](Tuners#troubleshooting).
 
-### Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA, EDACS or YSF?
+### Why do I see calls but hear no audio on P25, DMR, NXDN, TETRA, EDACS, YSF or dPMR?
 Digital voice needs the JMBE audio library. See
 [How To: Install the JMBE Audio Library](How-To-Guides#how-to-install-the-jmbe-audio-library). TETRA voice needs
 JMBE 3.1.0 or later and EDACS ProVoice needs JMBE 3.0.0 or later. Also check:
@@ -38,7 +38,7 @@ JMBE 3.1.0 or later and EDACS ProVoice needs JMBE 3.0.0 or later. Also check:
 * Motorola Type II: only analog voice calls are played. Digital (APCO-25) voice calls are listed as events.
 * The alias has **Listen** turned on.
 * Audio isn't muted (the speaker button in the [audio panel](Primary-Application#audio-playback-panel)).
-* The correct playback device is selected ([Playback/Tones](User-Preferences#playback--tones)).
+* The correct playback device is selected ([Playback/Tones](Settings#playback--tones)).
 
 ### My aliases don't show up for calls. Why?
 The channel's **Alias List** must be the alias list that holds your aliases. Check the identifier type and protocol

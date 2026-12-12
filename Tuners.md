@@ -16,6 +16,7 @@
   * [Calibrating Tuner PPM](#calibrating-tuner-ppm)
   * [Auto-Adjust PPM](#auto-adjust-ppm)
   * [Calibrating Tuner Gain](#calibrating-tuner-gain)
+  * [Optimize Gain](#optimize-gain)
 * [SDRplay RSP Tuners](#sdrplay-rsp-tuners)
 * [Troubleshooting](#troubleshooting)
 <!-- TOC -->
@@ -138,7 +139,7 @@ Buttons below the table:
 ### Tuner-Specific Controls
 Below the common controls, each tuner type has its own controls, such as gain mode and gain stages (LNA, mixer, IF,
 master/linearity/sensitivity), AGC, **Bias-T** power for an external amplifier, and clock settings. See
-[Calibrating Tuner Gain](#calibrating-tuner-gain).
+[Calibrating Tuner Gain](#calibrating-tuner-gain) and [Optimize Gain](#optimize-gain).
 
 ## Recording Tuners
 A recording tuner plays back a wideband baseband recording as if it were a live tuner. You can decode channels from
@@ -146,7 +147,7 @@ it, view its spectrum, and set up new channels offline. This is useful to captur
 or to troubleshoot a decoding problem.
 
 * **Create a recording**: click **Record** in a tuner's editor. The file format (sdrtrunk `.wav` or SDRSharp `.iq`) is
-  set in [User Preferences - Record](User-Preferences#record).
+  set in [Settings - Recording](Settings#recording).
 * **Add a recording tuner**: click **Add Recording Tuner** and select the file. sdrtrunk reads the center frequency
   from the file name; enter it yourself if it can't. The recording tuner stays available across restarts until you
   remove it.
@@ -204,6 +205,19 @@ To set gain:
 4. Stop when the noise floor starts rising along with the signals. Back off a step if strong signals start
    producing spurious signals elsewhere in the spectrum.
 
+### Optimize Gain
+**Optimize Gain**, in the gain section of the tuner editor, can do this for you. It steps through the tuner's manual
+gain settings and chooses the lowest gain that gives the channels that are active on the tuner their best
+signal-to-noise ratio, without overloading the tuner, then saves that gain.
+
+1. Start a channel on the tuner that has a steady signal, such as a trunked system's control channel.
+2. Click **Optimize Gain**. The status beside the button shows the progress. It takes up to about a minute, and
+   decoding can be disrupted while it runs. Click **Cancel** to stop it.
+3. When it finishes, the editor shows the chosen gain and the result.
+
+Optimize Gain is available for Airspy, bladeRF, Funcube Dongle Pro+, HackRF, HydraSDR, LimeSDR, RTL-SDR and SDRplay
+RSP tuners.
+
 ## SDRplay RSP Tuners
 
 ### Setting Gain on RSP Tuners
@@ -212,7 +226,7 @@ gain one step at a time until it stops.
 
 ### SDRplay RSPduo
 The RSPduo can run as a single tuner (up to 10 MHz sample rate) or as two tuners (each up to 2 MHz). Choose the mode in
-[User Preferences - Tuners](User-Preferences#tuners) (**SDRPlay RSPduo Selection Mode**), or from the RSPduo tuner
+[Settings - Tuners](Settings#tuners) (**RSPduo selection mode**), or from the RSPduo tuner
 editor. Restart sdrtrunk after changing it.
 
 * **Single Tuner 1** or **Single Tuner 2**: one tuner, using either antenna port.

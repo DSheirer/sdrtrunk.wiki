@@ -1,10 +1,12 @@
 # Primary Application Window
-The primary application window is where you watch spectrum activity, listen to calls and monitor the channels that
-are decoding.
+The primary application window is where you watch spectrum activity, listen to calls, browse call history and monitor
+the channels that are decoding.
 
 <!-- TOC -->
 * [Overview](#overview)
 * [Menus](#menus)
+* [Toolbar](#toolbar)
+* [Compact View](#compact-view)
 * [Spectral and Waterfall Display](#spectral-and-waterfall-display)
   * [Display Settings Panel](#display-settings-panel)
   * [Spectrum and Waterfall Context Menu](#spectrum-and-waterfall-context-menu)
@@ -18,63 +20,78 @@ are decoding.
   * [Events Tab](#events-tab)
   * [Messages Tab](#messages-tab)
   * [Channel Tab](#channel-tab)
+* [Calls](#calls)
+* [Streaming](#streaming)
+* [Events](#events)
 * [Map](#map)
 * [Tuners](#tuners)
-* [Playlist Editor](#playlist-editor)
-* [Streaming Status Panel](#streaming-status-panel)
-* [Resource Status Panel](#resource-status-panel)
+* [Status Bar](#status-bar)
 * [Message Recording Viewer](#message-recording-viewer)
 <!-- TOC -->
 
 # Overview
 From top to bottom, the window contains:
 
-* **Menu bar**: File, View and Screen Capture.
+* **Menu bar**: File, View, Tools and Help.
+* **Toolbar** (optional): buttons for the most used actions.
 * **Spectral display and waterfall**: the frequency content of the selected tuner, with overlays for decoding
   channels.
-* **Audio playback panel**: the call audio that is currently playing.
+* **Audio playback panel**: the call audio that is playing.
 * **Tabbed views**:
   * **Now Playing**: the decoding channels and details about the selected channel.
+  * **Calls**: the call history, with replay of recorded calls.
+  * **Streaming**: the calls sent to each audio stream.
+  * **Events**: the decode events from all channels.
   * **Map**: GPS positions reported by radios, and Radio Reference tower sites.
   * **Tuners**: your SDRs and their settings.
-  * **Playlist Editor**: a shortcut that opens the [Playlist Editor](Playlist-Editor).
-* **Streaming status panel** (optional): audio streaming activity.
-* **Resource status panel**: CPU, memory and disk use.
+* **Status bar** (optional): streaming, tuner, channel, database and web server status, and CPU, memory and disk use.
 
 ![The primary application window](images/application_overview.png "Primary Application Window")
 
 # Menus
-
-![The File menu](images/menu_file.png "File Menu")
-
 **File** menu
+* **Screen Capture** (**Alt+C**): saves a screenshot of the main window to the screen capture folder.
+* **Open Folder**: opens a file browser at the **Application Logs**, **Audio Recordings**, **Channel Event Logs** or
+  **Screen Captures** folder.
+* **Settings...** (**Ctrl+,**, or **Cmd+,** on macOS): opens the [Settings](Settings) dialog.
+* **Exit** (**Ctrl+Q**): shuts down sdrtrunk.
+
+**View** menu
+* **Compact View** (**Ctrl+Shift+C**): see [Compact View](#compact-view).
+* **Toolbar**: shows or hides the [toolbar](#toolbar).
+* **Auto-hide Menu Bar** (not on macOS): hides the menu bar until you press **Alt** or move the mouse to the top of
+  the window.
+* **Spectrum & Waterfall** (**Ctrl+Shift+S**): shows or hides the spectral display and waterfall. While hidden, they
+  use no processing.
+* **Now Playing Channel Details**: shows or hides the Details/Events/Messages/Channel tabs below the Now Playing
+  table.
+* **Status Bar**: shows or hides the [status bar](#status-bar).
+* **Spectrum Tuner**: selects which tuner is shown in the spectral display, or **(none)**.
+
+**Tools** menu
+* **Playlist Editor**: opens the [Playlist Editor](Playlist-Editor).
+* **Icon Manager**: opens the [Icon Manager](Icon-Manager).
+* **Message Recording Viewer (.bits)**: opens the [Message Recording Viewer](#message-recording-viewer).
 * **Reports**
   * **Processing Diagnostic Report**: creates a report of the state of the decoding channels and processing
     threads. Attach it when you report a performance or decoding problem.
   * **Thread Dump Report**: creates a Java thread dump for troubleshooting a frozen or unresponsive application.
-* **Exit**: shuts down sdrtrunk.
 
-![The View menu](images/menu_view.png "View Menu")
+**Help** menu
+* **User Guide**: opens this wiki.
+* **Report an Issue**: opens the sdrtrunk GitHub issues page.
+* **About sdrtrunk**: the version, and system information.
 
-**View** menu
-* **Playlist Editor**: opens the [Playlist Editor](Playlist-Editor).
-* **Application Log Files**: opens a file browser at the application log folder.
-* **Audio Recordings**: opens a file browser at the recordings folder.
-* **Channel Event Log Files**: opens a file browser at the event log folder.
-* **Icon Manager**: opens the [Icon Manager](Icon-Manager).
-* **Message Recording Viewer (.bits)**: opens the [Message Recording Viewer](#message-recording-viewer).
-* **Screen Captures**: opens a file browser at the screen capture folder.
-* **User Preferences**: opens the [User Preferences](User-Preferences) editor.
-* **Tuners**: selects which tuner is shown in the spectral display.
-* **Disable Spectrum & Waterfall**: turns off the spectral display and waterfall and stops their FFT processing. Use
-  **View > Tuners** to turn them back on.
-* **Show Now Playing Channel Details**: shows or hides the Details/Events/Messages/Channel tabs below the Now
-  Playing table.
-* **Show Streaming Status**: shows or hides the [Streaming Status Panel](#streaming-status-panel).
-* **Show Resource Status**: shows or hides the [Resource Status Panel](#resource-status-panel).
+# Toolbar
+The toolbar has buttons for **Playlist** (opens the [Playlist Editor](Playlist-Editor)), **Settings**,
+**Spectrum** (shows or hides the spectral display), **Capture** (screen capture), **Recordings** (opens the
+recordings folder) and **Compact** (see [Compact View](#compact-view)). Right-click the toolbar to turn the button
+labels on or off (**Show Labels**), or to hide it (**Hide Toolbar**). Turn it back on with **View > Toolbar**.
 
-**Screen Capture** (keyboard shortcut **Alt+C**) saves a screenshot of the main window to the screen capture folder.
-Use **View > Screen Captures** to find it.
+# Compact View
+**View > Compact View** (**Ctrl+Shift+C**), or the **Compact** toolbar button, shrinks the window to the menu bar,
+toolbar and audio playback panel, for when you only want to listen. The compact window remembers its own size and
+position. Choose it again to return to the normal view.
 
 # Spectral and Waterfall Display
 The upper panel shows the selected tuner's spectrum: the current frequency content on top, and the waterfall
@@ -112,6 +129,9 @@ remembered across restarts.
 * **Radio Reference**
   * **Hover Candidates**: shows nearby Radio Reference systems and frequencies when you hover over a signal (see
     [below](#radio-reference-hover-candidates)).
+  * **Frequency Markers**: marks each nearby Radio Reference frequency that no playlist channel decodes with a small
+    triangle on the spectrum's frequency axis, faded with distance from your location. This includes every
+    frequency of a trunked site, traffic channels too, unless the site is already in your playlist.
   * **Nearby**: how many cached Radio Reference frequencies are within range of your location.
 
 ## Spectrum and Waterfall Context Menu
@@ -144,19 +164,28 @@ The audio panel shows the call that is playing: a single **MONO** channel, or **
 your audio device is set up for stereo playback. The panel shows the alias of the call that is playing.
 
 * **Speaker button**: click to mute or unmute all audio playback. A red, crossed-out speaker means muted.
-* **M**: shown in a channel when it is muted.
+* **Settings (cog) button**: opens [Settings - Playback & Tones](Settings#playback--tones).
+* **Volume**: a volume slider, shown when the audio device supports gain control. Double-click it to reset.
+* Each channel shows its status (for example **MUTED**, or **REPLAY** when a call from the [Calls](#calls) tab is
+  replaying), the elapsed time, the To and From identifiers and aliases, and a level meter. Each channel has its own
+  mute button.
+
+**Talkgroup Hold.** Click a channel's pin (hold) button to hold the talkgroup of the call that is playing: that channel then
+plays only calls to that talkgroup, and **HOLD** shows the held talkgroup. Click it again to release the hold. You can
+also hold a talkgroup from the context menu of the [Calls](#calls) and [Events](#events) tabs. A hold is released
+automatically after a number of minutes without a call to the talkgroup, set in
+[Settings - Playback & Tones](Settings#playback--tones).
 
 Right-click the audio panel for the context menu:
 
 ![The audio playback panel context menu](images/audio_playback_context_menu.png "Audio Playback Context Menu")
 
-* **Audio Playback Device ...**: opens [User Preferences - Playback/Tones](User-Preferences#playback--tones) to choose
+* **Audio Playback Device ...**: opens [Settings - Playback & Tones](Settings#playback--tones) to choose
   the output device.
-* **Audio Volume**: a volume slider, shown when the audio device supports gain control.
 
 # Now Playing
 The Now Playing tab lists the channels that are decoding. Select a channel to see its details in the tabs below the
-table. Use **View > Show Now Playing Channel Details** to hide or show those tabs.
+table. Use **View > Now Playing Channel Details** to hide or show those tabs.
 
 ![Now Playing tab](images/now_playing_decoding_channels.png "Now Playing - Decoding Channels")
 
@@ -179,8 +208,13 @@ table. Use **View > Show Now Playing Channel Details** to hide or show those tab
 * **Alias** (To): your alias for the called identifier.
 * **Channel**: the logical channel number.
 * **Frequency**: the channel frequency.
+* **Tuner**: the tuner that provides the channel.
+* **Signal**: the channel's signal level in dBFS. Hidden by default, and empty unless **Measure channel signal level**
+  is on in [Settings - Tuners](Settings#tuners).
+* **System** and **Site**: from the channel configuration.
 * **Channel Name**: the name from the channel configuration. Traffic channels created by trunking decoders show the
   name of their control channel's configuration, for example `T-Control`.
+* **Alias List**: the channel's alias list.
 
 ## Choosing Table Columns
 Click **Columns** (upper-right of the table) to choose which columns are shown. Check or uncheck columns, use
@@ -210,7 +244,7 @@ section.
 
 Columns: **Time**, **Duration**, **Event**, **From**, **Talker**, **Alias**, **To**, **Alias**, **Channel**,
 **Frequency** and **Details**. The timestamp format is set in
-[User Preferences - Channel Events](User-Preferences#channel-events).
+[Settings - Formats](Settings#formats).
 
 ## Messages Tab
 Lists every message decoded on the selected channel, with **Time**, **Protocol**, **Timeslot** (0 for non-TDMA
@@ -234,61 +268,108 @@ Shows the selected channel's own spectrum and signal quality:
 
 ![Channel tab showing a P25 channel spectrum and demodulated symbols](images/selected_channel_channel_view.png "Selected Channel - Channel")
 
+# Calls
+The Calls tab lists the calls stored in the [call database](Database-and-Web-Server#database), newest first. On the
+first page, new calls appear at the top as they start, and the duration of calls in progress counts up. Every call is
+listed, including duplicate calls and calls to aliases that aren't monitored.
+
+* **Filters**: search by date range (**From date** / **To date**), **Protocol**, **System**, call **Type** (group,
+  patch, private (radio to radio), telephone interconnect and so on), talkgroup or radio, alias, and **Talker alias**.
+  Click **Search** to apply them, **Clear** to reset them, and **Refresh** to search again.
+* **Paging**: **Newer** and **Older** move between pages. **Page size** sets the number of calls per page.
+* **S** (status) column: in progress (green), playing (blue), or recorded.
+* **M** (monitor) column: a duplicate call (orange) and/or a call to a Do Not Monitor alias (red).
+* Other columns include the start time, duration, To and From identifiers and aliases, talker alias, protocol,
+  system, site, channel, frequency and timeslot.
+
+**Replaying calls.** Double-click a recorded call to replay it. Replay uses the same audio channels as live calls: an
+idle channel, otherwise the left (or mono) channel, which stops the live call that it was playing. The player bar
+shows the position, with **Pause / resume** and **Stop**. Check **Auto-play next** to replay the next newer recorded
+call when a replay finishes. Which calls are recorded is set in [Settings - Recording](Settings#recording).
+
+**Context menu.** Right-click a call for **Play Recording**, **Hold Talkgroup** or **Release Hold** (see
+[Talkgroup Hold](#audio-playback-panel)), **Copy Recording File Path** and **Select All Rows on This Page**. Select
+rows and press **Ctrl+C** to copy them as tab separated text, which pastes into a spreadsheet.
+
+# Streaming
+The Streaming tab lists each call that an alias selected for a stream: one row per call and stream, with its
+**Status**, **Stream**, **Stream Type**, **Selected By Alias** (the aliases of the call that stream to that stream),
+From, duration, detail and alias list, protocol, system, site and channel.
+
+* **All Streams**: show the calls of one stream. **Statuses**: show **Not Sent & Errors**, **Pending & In Progress**,
+  **Sent** or **Duplicate & Suppressed** calls.
+* **Search**: matches the To, From, alias or detail.
+* Right-click a row for **Copy**, **Show Only This Stream** and **Show All Streams**.
+* The summary at the top counts the calls, pending calls, calls not sent and errors since startup.
+
+A *Not Sent* status usually means that the stream named by the alias doesn't exist, is disabled or isn't running. The
+streaming activity is stored in the database and removed by the
+[streaming activity age-off rule](Settings#database). Streaming is set up in the [Streaming](Streaming) tab of the
+Playlist Editor.
+
+# Events
+The Events tab lists the decode events from all channels (calls, data, commands, registrations, GPS and so on), stored
+in the [database](Database-and-Web-Server#database), newest first, with live updates on the first page.
+
+* **Filters**: search by date range, **Protocol**, **System**, event **Category** (the same groupings as the Now
+  Playing event filters), **Event** type, talkgroup or radio, alias, and **Details** (matches part of the event
+  details, for example a text message or a GPS position).
+* **Paging**, **Page size** and **Ctrl+C** copying work the same as on the [Calls](#calls) tab.
+* Right-click an event for **Copy Details**, **Hold Talkgroup** / **Release Hold** and **Select All Rows on This
+  Page**.
+
+Events are removed by the [decode event age-off rule](Settings#database).
+
 # Map
-The Map tab shows positions reported by radios over GPS-capable protocols (P25, DMR, Fleetsync, Tait, LoJack), plus
-the locations of Radio Reference tower sites.
+The Map tab shows positions reported by radios over GPS-capable protocols (P25, DMR, dPMR, YSF, Fleetsync, Tait,
+LoJack), plus the locations of Radio Reference tower sites. Scroll over the map to zoom, and drag to pan.
 
 ![Map tab](images/map_view_tab.png "Map")
 
+**Settings** tab
+* **Tile Server**: the map tiles and style. **Auto** follows the application theme. More options, such as API keys,
+  are under **More map settings...** ([Settings - Map](Settings#map)).
 * **My Location**: your saved location. Radio Reference features use it to sort nearby systems by distance.
   * **Set Current**: saves the center of the map as your location. You can also right-click the map and choose
     **Set My Location Here**.
   * **Center On**: centers the map on your location.
-* **Zoom**: the map zoom level. You can also zoom with the mouse wheel and pan by dragging.
-* **Radio Reference Sites**: shows Radio Reference tower sites on the map (premium subscription required). Hover over
-  a site to see its frequencies.
-* **Tracked entities table**: radios that have reported a position. Select one to see its track.
-  * **Delete / Delete All**: removes the selected or all tracked entities.
-  * **Clear Map**: clears plotted tracks.
+* **Zoom**: the map zoom level. Higher is closer.
+* **Layers** - **Radio Reference Sites**: shows Radio Reference tower sites near your location (premium subscription
+  required). Hover over a site to see its frequencies.
+
+**Tracks** tab
+* **Tracks table**: the radios that have reported a position, with **ID**, **Alias** and alias **List**. Select one
+  to see its positions (**Time**, **Latitude** and **Longitude**) and the **Selected System**.
+  * **Delete / Delete All**: removes the selected or all tracks.
+  * **Clear Map**: removes the tracks from the map. A track returns when it reports again.
   * **Replot All**: redraws all tracks.
-  * **Follow**: keeps the map centered on the selected entity.
+  * **Follow**: keeps the map centered on the selected track as it moves.
+* **Center on Selection**: centers the map when you select a track.
 * **Track History Length**: how many positions are kept for each track.
-* **Center on Selection**: centers the map when you select an entity.
-* **Selected System** and position table: the time, latitude and longitude of each position in the selected track.
 
 # Tuners
 The Tuners tab lists your SDRs, and shows the editor for the selected tuner. See [Tuners & SDRs](Tuners).
 
-# Playlist Editor
-The **Playlist Editor** tab button opens the [Playlist Editor](Playlist-Editor) window.
+# Status Bar
+The status bar at the bottom of the window shows the state of sdrtrunk's services on the left, and resource use on the
+right. Turn it on or off with **View > Status Bar**. Right-click it to choose which items are shown, or to hide it.
 
-# Streaming Status Panel
-Turn this panel on with **View > Show Streaming Status**. It shows each enabled streaming configuration and the
-progress of its uploads. Streaming is configured in the [Streaming](Streaming) tab of the Playlist Editor.
-
-![The streaming status panel](images/streaming_status_panel.png "Streaming Status Panel")
-
-* **Stream Type** and **Name**: the configuration.
-* **Status**: connection status, for example *Connected*, *Disabled* or an error.
-* **Queued**: completed calls waiting to be streamed.
-* **Streamed/Uploaded**: calls that have been streamed or uploaded.
-* **Duplicate Rejected**: calls the service rejected as duplicates, for example when another listener already
-  uploaded the same call to Broadcastify Calls.
-* **Aged Off**: calls dropped because they waited longer than the stream's maximum recording age. This happens when
-  more call audio is assigned to a stream than it can keep up with.
-* **Upload Error**: calls that failed to upload. Broadcastify can also reject calls when your computer's clock is
-  wrong.
-
-# Resource Status Panel
-The bar at the bottom of the window shows **CPU** use, **Allocated Memory**, **Used Memory**, and the disk space used
-by **Event Logs** and **Recordings**. Turn it on or off with **View > Show Resource Status**. The event log and
-recording size thresholds are set in [User Preferences - Directories](User-Preferences#directories).
+* **Streaming**: the number of streams and whether they're working. Click it to open the [Streaming](#streaming) tab.
+* **Tuners**: the number of usable tuners. Click it to open the [Tuners](#tuners) tab.
+* **Channels**: the number of decoding channels. Click it to open the [Now Playing](#now-playing) tab.
+* **Database**: shown for a MariaDB or PostgreSQL database, or when the database isn't available. Click it to open
+  [Settings - Database](Settings#database).
+* **Web Server**: the state of the [web server](Database-and-Web-Server#web-server). When it's running, click it to
+  open the web page in your browser. Otherwise, click it to open [Settings - Web Server](Settings#web-server).
+* **CPU**, **Memory**, **Recordings** and **Event Logs**: resource meters. Click **Recordings** or **Event Logs** to open that folder. The thresholds
+  are set in [Settings - Storage](Settings#storage). When the database's recordings size rule is enabled, the
+  recordings meter shows usage against that limit instead.
 
 # Message Recording Viewer
-**View > Message Recording Viewer (.bits)** opens a viewer for demodulated bitstream recordings (`.bits` files)
-created with the channel **Demodulated Bitstream** recording option. Each protocol (DMR, NXDN, P25 Phase 1,
-P25 Phase 2, TETRA and YSF) has its own tab. Use **Select...** to open a recording, then **Find** and **Message Filter** to search
-the decoded messages, and the event tables to inspect decoder state and decode events. This tool is mostly useful
-for troubleshooting and for developers.
+**Tools > Message Recording Viewer (.bits)** opens a viewer for demodulated bitstream recordings (`.bits` files)
+created with the channel **Demodulated Bitstream** recording option. Each protocol (DMR, dPMR, NXDN, P25 Phase 1,
+P25 Phase 2, TETRA and YSF) has its own tab. Use **Select...** to open a recording, then **Find** and
+**Message Filter** to search the decoded messages, and the event tables to inspect decoder state and decode events.
+This tool is mostly useful for troubleshooting and for developers.
 
 ![The message recording viewer](images/message_recording_viewer.png "Message Recording Viewer")

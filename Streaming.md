@@ -3,7 +3,8 @@ sdrtrunk can send decoded call audio to online services and to your own streamin
 **alias**: you create a streaming configuration, then select the aliases whose calls should be sent to it.
 
 Streaming is set up in the **Streaming** tab of the [Playlist Editor](Playlist-Editor), and monitored in the main
-window's [Streaming Status Panel](Primary-Application#streaming-status-panel).
+window's [Streaming tab](Primary-Application#streaming), which lists each call sent to each stream and its status, and
+the **Streaming** item of the [status bar](Primary-Application#status-bar).
 
 <!-- TOC -->
 * [Supported Services](#supported-services)
@@ -49,6 +50,7 @@ The **Configuration** tab below the table edits the selected stream. The fields 
 * **Enabled**: turns the stream on. An enabled stream connects when sdrtrunk starts and stays connected.
 * **Name**: a unique name for the stream. It appears in the alias editor's streaming lists.
 * **Server / Host / URL**, **Port**, **Mount Point**: where to connect (live audio streams and self-hosted services).
+* **TLS** (Icecast): connects to the server using TLS (HTTPS). The server must have a TLS port.
 * **User Name / Password**: credentials for live audio streams. **Show** reveals the password.
 * **API Key** and **System ID** (or **System Short Name** for OpenMHz): your account details for call-upload
   services.
@@ -63,8 +65,8 @@ The **Configuration** tab below the table edits the selected stream. The fields 
 * **Verbose Logging**: writes extra detail to the application log for troubleshooting.
 * **Save / Reset**: save or discard your changes.
 
-**Keep your credentials private.** API keys, passwords and feed details are stored in your playlist file. Don't post
-your playlist file or screenshots of these fields publicly.
+**Keep your credentials private.** API keys, passwords and feed details are stored in your playlist, and in playlist
+files that you export. Don't post exported playlist files or screenshots of these fields publicly.
 
 ## Aliases Editor
 The **Aliases** tab below the table shows which aliases are sent to the selected stream.
@@ -88,4 +90,4 @@ You can also choose streams for one alias in its own [Streaming](Aliases#streami
 * [How To: Set Up OpenMHz Streaming](How-To-Guides#how-to-set-up-openmhz-streaming)
 * [How To: Assign Aliases to an Audio Stream](How-To-Guides#how-to-assign-aliases-to-an-audio-stream)
 * [How To: Broadcastify Calls - Manage Talkgroup Collisions Across Conventional Channels](How-To-Guides#how-to-broadcastify-calls---manage-talkgroup-collisions-across-conventional-channels)
-* For duplicate calls and patch groups, see [User Preferences - Call Management](User-Preferences#call-management).
+* For duplicate calls and patch groups, see [Settings - Call Management](Settings#call-management).

@@ -1,10 +1,11 @@
 # Playlist Editor
-The playlist editor is where you set up everything that sdrtrunk decodes. A **playlist** is a file that holds your
-channel configurations, aliases and streaming configurations. The editor has five tabs:
+The playlist editor is where you set up everything that sdrtrunk decodes. A **playlist** holds your channel
+configurations, aliases and streaming configurations. Playlists are stored in the
+[database](Database-and-Web-Server#database). The editor has five tabs:
 
 | Tab | Purpose | Documentation |
 |---|---|---|
-| **Playlists** | Create, copy and select playlists. | [Playlists](#playlists) (this page) |
+| **Playlists** | Create, copy, import, export and select playlists. | [Playlists](#playlists) (this page) |
 | **Channels** | Create channel configurations, choose decoders, start and stop decoding. | [Channels](#channels) (this page) |
 | **Aliases** | Name talkgroups and radios, and control listening, recording, streaming and actions. | [Aliases](Aliases) |
 | **Streaming** | Set up audio streaming services. | [Streaming](Streaming) |
@@ -26,25 +27,29 @@ For step-by-step instructions, see the [How-To Guides](How-To-Guides).
 <!-- TOC -->
 
 ## Opening the Playlist Editor
-Open the playlist editor from **View > Playlist Editor**, or by clicking the **Playlist Editor** tab in the main
+Open the playlist editor from **Tools > Playlist Editor**, or with the **Playlist** toolbar button in the main
 window.
 
-![Opening the playlist editor from the View menu](images/access_playlist_editor.png "Opening the Playlist Editor")
-
 ## Playlists
-The **Playlists** tab lists the playlist files that sdrtrunk knows about. Only one playlist is active at a time. A
-check mark in the **Selected** column marks the active playlist. The first time you run sdrtrunk, it creates
-`default.xml` in the playlist folder.
+The **Playlists** tab lists the playlists in the [database](Database-and-Web-Server#database), with the number of
+**Channels** and **Aliases** in each and when it was last **Modified**. Only one playlist is active at a time. The
+**Selected** column marks the active playlist. Changes are saved to the database automatically.
 
-![Playlists tab](images/playlists_editor.png "Playlists")
+The first time you run a version of sdrtrunk that stores playlists in the database, your existing playlist files
+(`.xml`) are imported. sdrtrunk no longer writes playlist files, so the files are left as they were.
 
 * **Select**: makes the selected playlist active. All decoding channels stop, the current playlist is unloaded, and
   the selected playlist is loaded.
 * **New**: creates a new, empty playlist.
-* **Add**: adds an existing playlist file from any folder.
-* **Remove**: removes the playlist from this list. The file is **not** deleted.
 * **Clone**: makes a copy of the selected playlist under a new name.
-* **Delete**: removes the playlist from the list **and deletes the file**.
+* **Rename**: renames the selected playlist.
+* **Import**: imports a playlist file (`.xml`) as a new playlist. The file isn't changed.
+* **Export**: saves the selected playlist to a playlist file (`.xml`), for example to share it or to use it with an
+  older version of sdrtrunk.
+* **Delete**: deletes the selected playlist from the database. Playlist files are not deleted.
+
+If the database isn't available at start-up, no playlist is loaded. sdrtrunk loads the playlist (and auto-starts its
+channels) when the database connects. Database [backups](Settings#database) include your playlists.
 
 **Tip:** clone your playlist before making big changes, so that you have a backup. See
 [How To: Create a Copy of Your Playlist](How-To-Guides#how-to-create-a-copy-of-your-playlist).
@@ -74,13 +79,17 @@ Select a channel in the table to edit it in the lower panel.
 
 * **System**: an optional system label, used to group channels. Channels that monitor different sites of the same
   system should use the **same** system name. Duplicate call detection depends on it (see
-  [User Preferences - Call Management](User-Preferences#call-management)).
+  [Settings - Call Management](Settings#call-management)).
 * **Site**: an optional site label.
 * **Name**: the channel name.
 * **Auto-Start**: starts the channel automatically when sdrtrunk starts.
 * **Start Order**: the order in which auto-start channels start.
 * **Alias List**: the alias list used for this channel's calls and events. See [Aliases](Aliases).
 * **New Alias List**: creates a new alias list and selects it.
+* **Auto-Add Talker Aliases** (P25, DMR and NXDN): adds each decoded talker alias to the alias list
+  as a radio alias in the **Talker Alias** group, named with the talker alias, and renames it when the radio's talker
+  alias changes. Only radio aliases in that group are renamed: move an alias out of the group to keep a name of your
+  own. Takes effect when the channel is (re)started.
 * **Play / Stop**: starts or stops decoding.
 * **Save**: saves your changes.
 * **Reset**: discards your unsaved changes.
@@ -109,7 +118,7 @@ The decoder section depends on the protocol you chose for the channel.
   * **AGC**: automatic gain control to even out call audio volume.
   * **Use Legacy Tone Levels**: uses the tone levels from earlier sdrtrunk versions.
 
-Digital voice needs the [JMBE audio library](User-Preferences#jmbe-audio-library).
+Digital voice needs the [JMBE audio library](Settings#audio-codecs).
 
 #### P25 Phase 1
 Use this decoder for P25 Phase 1 conventional channels and trunked control channels, **including P25 Phase 2 systems
@@ -135,6 +144,22 @@ Use this decoder for P25 systems with a TDMA (Phase 2) control channel, or to mo
   broadcast actual frequencies. Each entry maps an **LCN** to a **Frequency** (the **IDs (TS1/TS2)** column shows the
   logical slot numbers). Use **Add** and **Delete** to edit the map.
 
+#### dPMR
+Use this decoder for a dPMR (ETSI TS 102 658) 6.25 kHz channel: a dPMR446 simplex channel, or a conventional
+repeater output (Mode 1 and Mode 2). It decodes voice, the calling and called party IDs, status messages, short data and
+slow data text, and GPS positions. sdrtrunk doesn't follow calls on dPMR Mode 3 trunked systems: their control
+channel messages are listed as events only.
+
+* **AMBE Audio**: the same **Comfort Noise Volume**, **Tone Volume**, **AGC** and **Use Legacy Tone Levels**
+  controls as the [other digital voice decoders](#common-settings-for-digital-voice-decoders-p25-dmr-nxdn).
+
+dPMR audio needs the [JMBE audio library](Settings#audio-codecs). The *To* identifier is the called party (a
+talkgroup or a radio) and the *From* identifier is the calling party. Messages and events show each 24-bit address
+as its decimal value followed by the 7 character dialled form, for example `1806845(1234567)`, where a `*` in the
+dialled form marks a talkgroup. Aliases use the decimal value (0 to 16,777,215). GPS positions sent by the radio are
+plotted on the [map](Primary-Application#map). Alias dPMR calls with **Called Party** and **Radio ID** identifiers in
+the [alias editor](Aliases).
+
 #### NXDN
 
 ![NXDN decoder](images/channel_editor_nxdn.png "NXDN Decoder")
@@ -151,7 +176,7 @@ Use this decoder for a TETRA base station downlink (trunked mode) control channe
 * **Mode**: **Trunked (Base Station Downlink)** for a TETRA network's main control carrier. sdrtrunk follows calls
   onto other traffic carriers automatically. **Direct Mode (DMO)** for radio-to-radio direct mode channels.
 * **Speech Codec**: **TETRA ACELP (Standard)** for most networks, or **AMR 4.75 kbps**. TETRA audio needs JMBE
-  version 3.1.0 or later. See [JMBE Audio Library](User-Preferences#jmbe-audio-library).
+  version 3.1.0 or later. See [JMBE Audio Library](Settings#audio-codecs).
 * **Max Traffic Channels**: the maximum number of traffic carriers followed at the same time. Each traffic channel
   follows the calls on all four timeslots of its carrier.
 * **Ignore: Data Calls** / **Encrypted Calls**: don't follow data calls, or calls that the grant marks as encrypted.
@@ -177,7 +202,7 @@ supported.
   the value for your system there. Leave it empty to play every frame.
 * **ESK**: turn on for a system that uses EDACS Security Key (ESK).
 
-ProVoice audio needs JMBE version 3.0.0 or later. See [JMBE Audio Library](User-Preferences#jmbe-audio-library).
+ProVoice audio needs JMBE version 3.0.0 or later. See [JMBE Audio Library](Settings#audio-codecs).
 
 #### Yaesu System Fusion (YSF)
 Use this decoder for a Yaesu System Fusion (C4FM) amateur radio repeater output or simplex channel. It decodes voice in
@@ -188,7 +213,7 @@ Digital Group ID (DG-ID) and GPS positions. YSF channels are conventional, so th
   controls as the [other digital voice decoders](#common-settings-for-digital-voice-decoders-p25-dmr-nxdn). Tone
   Volume applies only to DN mode audio.
 
-YSF audio needs the [JMBE audio library](User-Preferences#jmbe-audio-library). Calls are shown with the talking
+YSF audio needs the [JMBE audio library](Settings#audio-codecs). Calls are shown with the talking
 station's callsign as the *From* identifier and the DG-ID (0 to 127) as the *To* talkgroup. Most repeaters use
 DG-ID 0. GPS positions sent by the radio are plotted on the [map](Primary-Application#map). Alias YSF calls with a
 **Callsign** or a **Digital Group ID (DG-ID)** identifier in the [alias editor](Aliases).
@@ -202,11 +227,18 @@ events and aren't played. Encrypted (SECURENET) group calls are listed as encryp
   **800 MHz Domestic**, **800 MHz Splinter**, **800 MHz International**, **800 MHz Intl Splinter**, **900 MHz** or
   **Other Band Trunking**.
 * **Traffic Channels**: the maximum number of traffic channels the decoder may create at once.
+* **Site (0 = any)**: the site number of the site that this channel is for. A control channel frequency can be
+  received from a neighboring site that reuses it. When the site is set and the control channel announces another
+  site, the calls of that site are not followed. 0 (the default) follows the calls of any site. When you import a
+  site from [Radio Reference](Radio-Reference), **Import Site ID** sets it for you.
 * **Analog De-emphasis**: de-emphasis for the traffic channel audio, from **None** to **Heavy (750 µs)**. The default
   is **Medium (150 µs)**. More de-emphasis removes more hiss but makes voices duller.
 * **Base Freq (MHz)**, **Spacing (kHz)** and **Lowest Channel**: only for **Other Band Trunking** (for example VHF or
   UHF systems). The base frequency is the frequency of the lowest channel number. Calls aren't followed on these
   systems yet.
+
+The traffic channel audio is filtered to remove the 150 baud low-speed data that is sent under the voice, which is
+otherwise heard as a buzz between words.
 
 Motorola Type II talkgroups are shown without the four status bits (emergency, patch, multi-select and encrypted), so
 an alias for a talkgroup also matches its emergency and patched calls.
@@ -273,7 +305,7 @@ and LTR-Net channels:
 * **Tait 1200**: Tait GPS bursts (NBFM).
 
 ### Logging Section
-Event and message logs are written to the event log folder (**View > Channel Event Log Files**).
+Event and message logs are written to the event log folder (**File > Open Folder > Channel Event Logs**).
 
 ![Logging and recording sections](images/channel_editor_logging_recording.png "Logging and Recording")
 

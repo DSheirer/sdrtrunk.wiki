@@ -22,10 +22,10 @@ is **not** a support forum. Please post questions on the forums above, not as ne
    * sdrtrunk version (shown in the main window title).
    * Operating system, CPU and memory.
    * Your SDR(s).
-   * The application log, or the relevant error from it (**View > Application Log Files**).
-   * For performance or hanging problems, a **File > Reports > Processing Diagnostic Report** and/or
+   * The application log, or the relevant error from it (**File > Open Folder > Application Logs**).
+   * For performance or hanging problems, a **Tools > Reports > Processing Diagnostic Report** and/or
      **Thread Dump Report**.
    * What you were doing when the problem happened, and how to reproduce it.
 
-**Don't post your playlist file, logs or screenshots without checking them first.** Playlists can contain streaming
+**Don't post an exported playlist file, logs or screenshots without checking them first.** Playlists can contain streaming
 passwords and API keys, and screenshots of the Radio Reference tab or map can show your user name and location.

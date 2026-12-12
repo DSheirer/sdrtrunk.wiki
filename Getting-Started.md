@@ -74,24 +74,25 @@ prompt is better while you get started, because any startup errors stay visible 
 ## 5. First Launch: Vector Calibration
 On the first launch, sdrtrunk runs a short **vector calibration**. It benchmarks your CPU's SIMD instructions and
 picks the fastest signal-processing implementation for your computer. Let it finish. It runs again only when a new
-release adds calibrations. See [User Preferences - Vector Calibration](User-Preferences#vector-calibration).
+release adds calibrations. See [Settings - Performance](Settings#performance).
 
 ## 6. Calibrate Your Tuner(s)
 **Do this before you try to decode anything.** Inexpensive SDR dongles have frequency error (PPM) and need gain
 adjustment. Uncalibrated tuners are the number one cause of "it doesn't decode" problems. Follow
-[Tuners - Calibrating SDR Tuners](Tuners#calibrating-sdr-tuners).
+[Tuners - Calibrating SDR Tuners](Tuners#calibrating-sdr-tuners). Once a channel is decoding, the tuner editor's
+**Optimize Gain** button can choose the gain for you (see [Tuners - Optimize Gain](Tuners#optimize-gain)).
 
 ![Tuners tab showing a HydraSDR tuner and its editor](images/tuner_manager.png "Tuners Tab")
 
 ## 7. Set Up Audio Playback
 sdrtrunk uses your computer's default audio output and usually works without changes. If you hear nothing, choose
-the audio device under **View > User Preferences > Audio > Playback/Tones** and click **Test**. See
-[User Preferences - Playback/Tones](User-Preferences#playback--tones).
+the audio device under **File > Settings... > Playback & Tones** and click **Test**. See
+[Settings - Playback & Tones](Settings#playback--tones).
 
 ## 8. Install the JMBE Audio Library (Digital Voice)
-Digital voice protocols (P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF) need the JMBE audio library, which is not included in the bundle. sdrtrunk
-can download and build it for you: open **View > User Preferences > Decoder > JMBE Audio Library** and click
-**Create Library**. See [User Preferences - JMBE Audio Library](User-Preferences#jmbe-audio-library).
+Digital voice protocols (P25, DMR, NXDN, TETRA, EDACS ProVoice, YSF and dPMR) need the JMBE audio library, which is not included in the bundle. sdrtrunk
+can download and build it for you: open **File > Settings... > Audio Codecs** and click
+**Create Library**. See [Settings - Audio Codecs](Settings#audio-codecs).
 
 ## 9. Create Channels and Start Decoding
 Everything sdrtrunk decodes is defined in a **playlist** of channels and aliases, which you manage in the

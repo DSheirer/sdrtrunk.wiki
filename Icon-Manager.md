@@ -1,5 +1,5 @@
 # Icon Manager
-Open the Icon Manager from **View > Icon Manager**.
+Open the Icon Manager from **Tools > Icon Manager**.
 
 You can assign an icon to an [alias](Aliases). The icon appears next to the alias name in the Now Playing view and in
 the alias editor. sdrtrunk includes a set of standard icons, and you can add your own.

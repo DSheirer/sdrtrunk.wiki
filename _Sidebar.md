@@ -13,7 +13,8 @@
   * [Aliases](Aliases)
   * [Streaming](Streaming)
   * [Radio Reference](Radio-Reference)
-* [User Preferences](User-Preferences)
+* [Settings](Settings)
+* [Database and Web Server](Database-and-Web-Server)
 * [Icon Manager](Icon-Manager)
 * [How-To Guides](How-To-Guides)
 

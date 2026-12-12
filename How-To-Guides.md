@@ -45,8 +45,11 @@ Make a backup copy of your playlist before making big changes, or to experiment.
 
 1. Click the **Playlists** tab.
 2. Select the playlist you want to copy.
-3. Click **Clone** and enter a file name for the copy.
+3. Click **Clone** and enter a name for the copy.
 4. To use the copy, select it and click **Select**.
+
+To keep a copy outside sdrtrunk, select the playlist and click **Export** to save it as a playlist file (`.xml`).
+Database [backups](Settings#database) also include your playlists.
 
 ![How to create a playlist copy](images/how_to_create_playlist_copy.png "Create a Playlist Copy")
 
@@ -222,8 +225,8 @@ Create an alias list and an alias for a talkgroup. Select the same alias list in
 
 ### How To: Record Audio
 Call audio is recorded per alias. The alias's alias list must be selected in the channel configuration. Recordings are
-saved to the recordings folder (**View > Audio Recordings**) in MP3 or WAVE format (see
-[User Preferences - Record](User-Preferences#record)).
+saved to the recordings folder (**File > Open Folder > Audio Recordings**, or the **Recordings** toolbar button) in MP3 or WAVE format (see
+[Settings - Recording](Settings#recording)).
 
 **Option 1: View By: Alias**
 1. Click the **Aliases** tab.
@@ -261,8 +264,8 @@ saved to the recordings folder (**View > Audio Recordings**) in MP3 or WAVE form
 ## Streaming
 After you set up a stream, choose which aliases to send to it. See
 [How To: Assign Aliases to an Audio Stream](#how-to-assign-aliases-to-an-audio-stream).
-When a stream is enabled and saved, its status appears in the **Stream Status** column and in the main window's
-[Streaming Status Panel](Primary-Application#streaming-status-panel).
+When a stream is enabled and saved, its status appears in the **Stream Status** column, and each call sent to it is
+listed in the main window's [Streaming tab](Primary-Application#streaming).
 
 ### How To: Set Up an Audio Stream
 For Icecast and Shoutcast servers.
@@ -298,7 +301,7 @@ For Icecast and Shoutcast servers.
   system ID.
 * If you stream two sites of the same system to two Broadcastify Calls configurations, assign each alias to only
   **one** of them. Otherwise the same call is uploaded twice. Duplicate call suppression can also help; see
-  [User Preferences - Call Management](User-Preferences#call-management).
+  [Settings - Call Management](Settings#call-management).
 * Broadcastify can reject calls when your computer's clock is wrong. Keep your clock synchronized.
 
 ---
@@ -504,13 +507,13 @@ See [Tuners - Recording Tuners](Tuners#recording-tuners).
 ---
 
 ### How To: Install the JMBE Audio Library
-P25, DMR, NXDN, TETRA, EDACS ProVoice and YSF voice need the JMBE library. TETRA needs JMBE 3.1.0 or later, and EDACS
+P25, DMR, NXDN, TETRA, EDACS ProVoice, YSF and dPMR voice need the JMBE library. TETRA needs JMBE 3.1.0 or later, and EDACS
 ProVoice needs JMBE 3.0.0 or later.
 
-1. Open **View > User Preferences**.
-2. Select **Decoder > JMBE Audio Library**.
+1. Open **File > Settings...**.
+2. Select the **Audio Codecs** page.
 3. Click **Create Library** (if shown), and follow the prompts. sdrtrunk downloads the JMBE source code and builds the
    library.
-4. Check that **Current Version** and **File** show the new library. Restart any decoding channels.
+4. Check that **Current version** and **File** show the new library. Restart any decoding channels.
 
-See [User Preferences - JMBE Audio Library](User-Preferences#jmbe-audio-library).
+See [Settings - Audio Codecs](Settings#audio-codecs).

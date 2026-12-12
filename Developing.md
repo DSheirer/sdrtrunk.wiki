@@ -40,7 +40,7 @@ These tasks create self-contained application bundles that include a trimmed Jav
 | `./gradlew runtimeZipOthers` | Linux and macOS x86-64 and aarch64 bundles (JDKs downloaded automatically). |
 
 ## Diagnostics
-* **File > Reports > Processing Diagnostic Report** and **Thread Dump Report** create diagnostic reports about the
+* **Tools > Reports > Processing Diagnostic Report** and **Thread Dump Report** create diagnostic reports about the
   decoding channels and threads.
 * Java Flight Recorder (JFR) can record performance and memory data from a running sdrtrunk:
   1. Find sdrtrunk's process ID with `jcmd`. Look for `io.github.dsheirer.gui.SDRTrunk`.

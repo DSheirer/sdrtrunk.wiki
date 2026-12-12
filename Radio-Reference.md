@@ -76,8 +76,14 @@ The system view lists the system's sites and creates channel configurations for 
   Frequency** creates one configuration per frequency.
 * **Control** (P25): **FDMA Phase 1** or **TDMA Phase 2** control channel.
 * **System**, **Site**, **Name**: labels for the new channel configuration.
-* **Alias List**: the alias list for the channel. **New Alias List** creates one. Use the same alias list that you
-  import talkgroups into.
+* **Alias List**: the alias list for the channel. Use the same alias list that you import talkgroups into.
+  * **New Auto-Updating Alias List**: creates an alias list with the system's talkgroups that tracks the system on
+    Radio Reference, and adds or updates talkgroup aliases when the system changes. See
+    [Aliases](Aliases#alias-table-and-buttons) and [Settings - Radio Reference](Settings#radio-reference).
+  * **New Static Alias List**: creates an empty alias list that isn't updated from Radio Reference.
+* **Import Site ID** (Motorola Type II): sets the channel's **Site** to this site's number, so that the calls of
+  another site that reuses the control channel frequency aren't followed. Selected by default. See
+  [Playlist Editor - Motorola Type II](Playlist-Editor#motorola-type-ii).
 * **Create Channel Configuration**: creates the configuration in the **Channels** tab.
 * **Go To Channel Editor**: when checked, opens the new channel in the **Channels** tab after creating it.
 
