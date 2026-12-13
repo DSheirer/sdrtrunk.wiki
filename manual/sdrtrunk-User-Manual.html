@@ -654,9 +654,10 @@ Events tab. To log messages to a file, enable message logging in the channel con
 <li><strong>Channel spectrum</strong>: the channel's narrowband spectrum and waterfall, centered on the channel, with its bandwidth
   marked. The header shows the tuner PPM, the frequency corrections applied by the decoder, and the tuner, channel and
   decoder frequency offsets. Click the settings icon to adjust this display.</li>
-<li><strong>Demodulated symbols</strong> (digital decoders): a plot of the demodulated symbols. Tight, well-separated horizontal
-  bands indicate a clean signal. Smeared or overlapping bands indicate a weak signal, interference, simulcast
-  distortion or the wrong modulation setting.</li>
+<li><strong>Demodulated symbols</strong> (digital decoders and MPT-1327): a plot of the demodulated symbols. Tight, well-separated
+  horizontal bands indicate a clean signal. Smeared or overlapping bands indicate a weak signal, interference,
+  simulcast distortion or the wrong modulation setting. MPT-1327 shows one band for each bit value, at +PI/2 and
+  -PI/2.</li>
 <li><strong>Audio squelch</strong> (analog decoders such as NBFM): the noise squelch plot and controls. See
   <a href="#How-To-Guides--how-to-set-up-and-use-nbfm-squelch">How To: Set Up and Use NBFM Squelch</a>.</li>
 </ul>
@@ -754,11 +755,32 @@ right. Turn it on or off with <strong>View &gt; Status Bar</strong>. Right-click
   recordings meter shows usage against that limit instead.</li>
 </ul>
 <h2 id="Primary-Application--message-recording-viewer">Message Recording Viewer</h2>
-<p><strong>Tools &gt; Message Recording Viewer (.bits)</strong> opens a viewer for demodulated bitstream recordings (<code>.bits</code> files)
-created with the channel <strong>Demodulated Bitstream</strong> recording option. Each protocol (DMR, dPMR, NXDN, P25 Phase 1,
-P25 Phase 2, TETRA and YSF) has its own tab. Use <strong>Select...</strong> to open a recording, then <strong>Find</strong> and
-<strong>Message Filter</strong> to search the decoded messages, and the event tables to inspect decoder state and decode events.
-This tool is mostly useful for troubleshooting and for developers.</p>
+<p><strong>Tools &gt; Message Recording Viewer (.bits, .wav, .iq)</strong> opens a viewer that decodes the messages in a channel
+recording. This tool is mostly useful for troubleshooting and for developers. It opens:</p>
+<ul>
+<li><strong>Demodulated bitstream (.bits)</strong> recordings, created with the channel <strong>Demodulated Bitstream</strong> recording option.</li>
+<li><strong>Baseband I/Q (.wav)</strong> recordings, created with the channel <strong>Baseband I/Q</strong> recording option, and SDRSharp
+  <code>.iq</code> recordings. The viewer demodulates a baseband recording with the protocol's decoder, as a channel in the
+  application does. Message times come from the start time in the recording's file name.</li>
+</ul>
+<p>Each protocol (DMR, dPMR, MPT-1327, NXDN, P25 Phase 1, P25 Phase 2, TETRA and YSF) has its own tab:</p>
+<ul>
+<li><strong>Select ...</strong> opens a recording. You can also drag and drop a recording onto the viewer. <strong>Reload</strong> decodes it
+  again with the current settings, and <strong>Cancel</strong> stops a load in progress.</li>
+<li><strong>Find</strong> and <strong>Message Filter</strong> search the decoded messages. The event tables show decoder state and decode
+  events. For TDMA protocols, the <strong>Show</strong> checkboxes filter the messages by timeslot.</li>
+<li><strong>Export</strong> saves the messages shown in the table (filtered and sorted) as CSV or text, or saves the bitstream
+  demodulated from a baseband recording as a <code>.bits</code> recording.</li>
+<li><strong>Baseband: Show Live Decoder Messages</strong>: for a baseband recording, shows the messages from the decoder that
+  demodulates the recording, exactly as the application decodes them, instead of the viewer's own decoding of the
+  demodulated bitstream.</li>
+<li><strong>P25 Phase 2</strong>: the viewer detects the scrambling parameters (WACN, system and NAC) from the recording and
+  decodes it again with them.</li>
+<li><strong>MPT-1327</strong>: set the <strong>Sync</strong> pattern of the system, the FM <strong>Bandwidth</strong> used to demodulate a baseband
+  recording, and the <strong>Channel Map</strong> (first and last channel number, base frequency and channel spacing in Hz), which
+  gives traffic channel frequencies for the decode events. <strong>Soft Decision</strong> decodes a baseband recording with the
+  soft decision decoder that the application uses. Clear it to compare against the older hard decision decoder.</li>
+</ul>
 <p><img alt="The message recording viewer" src="../images/message_recording_viewer.png" title="Message Recording Viewer" /></p></section><section id="Tuners"><h1 class="chapter">Tuners and SDRs</h1>
 <h3 id="Tuners--supported-sdrs">Supported SDRs</h3>
 <table>
@@ -947,7 +969,7 @@ up. To correct it:</p>
 </ol>
 <p>You can also adjust PPM while channels are decoding, if signals drift away from their channel overlays.</p>
 <h4 id="Tuners--auto-adjust-ppm">Auto-Adjust PPM</h4>
-<p>Digital decoders such as P25 and DMR measure their channel's frequency error. With <strong>Enable decoder(s) to auto-adjust PPM</strong>
+<p>Digital decoders such as P25 and DMR, and the MPT-1327 decoder, measure their channel's frequency error. With <strong>Enable decoder(s) to auto-adjust PPM</strong>
 checked, sdrtrunk averages these measurements and adjusts the tuner's PPM periodically to keep it calibrated.
 Auto-PPM only works if the tuner is calibrated well enough for the decoder to lock onto the signal in the first place,
 so calibrate manually first.</p>
@@ -1282,6 +1304,21 @@ an alias for a talkgroup also matches its emergency and patched calls.</p>
 <li><strong>Max Traffic Channels</strong>: see above.</li>
 <li><strong>Call Timeout Seconds</strong>: the maximum time a traffic channel stays open. A traffic channel normally closes when the
   system signals the end of the call. This timeout closes it if that signaling is missed.</li>
+</ul>
+<p>The decoder is designed for weak and noisy control channels:</p>
+<ul>
+<li><strong>Soft decision decoding</strong>: the 1200 baud FFSK signaling is detected coherently, with symbol timing and carrier
+  phase re-locked at each sync. A codeword that fails its CRC is repaired, when possible, by flipping its least
+  reliable bits.</li>
+<li><strong>Sync tolerance</strong>: once locked, the decoder accepts a sync with up to 2 bit errors at the expected position, and
+  coasts over up to 4 codewords with a missed sync before it drops lock. Gaps in decoding appear in the <strong>Messages</strong>
+  tab as <strong>Sync loss</strong> messages that give the number of bits that weren't decoded.</li>
+<li><strong>Frequency correction</strong>: the decoder measures the channel's frequency offset at each control channel sync and
+  requests a correction. The channel walks gradually to the signal's center frequency, and the <strong>Channel</strong> tab shows
+  the remaining offset as the <strong>Decoder</strong> correction. The measurements also adjust the tuner's PPM when
+  <a href="#Tuners--auto-adjust-ppm">Auto-Adjust PPM</a> is enabled.</li>
+<li><strong>Symbol display</strong>: the <strong>Channel</strong> tab shows the demodulated bits as two bands, at +PI/2 (1 bits) and -PI/2 (0
+  bits). See <a href="#Primary-Application--channel-tab">Channel Tab</a>.</li>
 </ul>
 <h5 id="Playlist-Editor--ltr-and-ltr-net">LTR and LTR-Net</h5>
 <p><img alt="LTR decoder" src="../images/channel_editor_ltr.png" title="LTR Decoder" /></p>

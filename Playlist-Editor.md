@@ -280,6 +280,21 @@ NBFM uses a noise squelch that you adjust in the main window's **Channel** tab. 
 * **Call Timeout Seconds**: the maximum time a traffic channel stays open. A traffic channel normally closes when the
   system signals the end of the call. This timeout closes it if that signaling is missed.
 
+The decoder is designed for weak and noisy control channels:
+
+* **Soft decision decoding**: the 1200 baud FFSK signaling is detected coherently, with symbol timing and carrier
+  phase re-locked at each sync. A codeword that fails its CRC is repaired, when possible, by flipping its least
+  reliable bits.
+* **Sync tolerance**: once locked, the decoder accepts a sync with up to 2 bit errors at the expected position, and
+  coasts over up to 4 codewords with a missed sync before it drops lock. Gaps in decoding appear in the **Messages**
+  tab as **Sync loss** messages that give the number of bits that weren't decoded.
+* **Frequency correction**: the decoder measures the channel's frequency offset at each control channel sync and
+  requests a correction. The channel walks gradually to the signal's center frequency, and the **Channel** tab shows
+  the remaining offset as the **Decoder** correction. The measurements also adjust the tuner's PPM when
+  [Auto-Adjust PPM](Tuners#auto-adjust-ppm) is enabled.
+* **Symbol display**: the **Channel** tab shows the demodulated bits as two bands, at +PI/2 (1 bits) and -PI/2 (0
+  bits). See [Channel Tab](Primary-Application#channel-tab).
+
 #### LTR and LTR-Net
 
 ![LTR decoder](images/channel_editor_ltr.png "LTR Decoder")

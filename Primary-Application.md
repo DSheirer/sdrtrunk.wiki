@@ -260,9 +260,10 @@ Shows the selected channel's own spectrum and signal quality:
 * **Channel spectrum**: the channel's narrowband spectrum and waterfall, centered on the channel, with its bandwidth
   marked. The header shows the tuner PPM, the frequency corrections applied by the decoder, and the tuner, channel and
   decoder frequency offsets. Click the settings icon to adjust this display.
-* **Demodulated symbols** (digital decoders): a plot of the demodulated symbols. Tight, well-separated horizontal
-  bands indicate a clean signal. Smeared or overlapping bands indicate a weak signal, interference, simulcast
-  distortion or the wrong modulation setting.
+* **Demodulated symbols** (digital decoders and MPT-1327): a plot of the demodulated symbols. Tight, well-separated
+  horizontal bands indicate a clean signal. Smeared or overlapping bands indicate a weak signal, interference,
+  simulcast distortion or the wrong modulation setting. MPT-1327 shows one band for each bit value, at +PI/2 and
+  -PI/2.
 * **Audio squelch** (analog decoders such as NBFM): the noise squelch plot and controls. See
   [How To: Set Up and Use NBFM Squelch](How-To-Guides#how-to-set-up-and-use-nbfm-squelch).
 
@@ -366,10 +367,30 @@ right. Turn it on or off with **View > Status Bar**. Right-click it to choose wh
   recordings meter shows usage against that limit instead.
 
 # Message Recording Viewer
-**Tools > Message Recording Viewer (.bits)** opens a viewer for demodulated bitstream recordings (`.bits` files)
-created with the channel **Demodulated Bitstream** recording option. Each protocol (DMR, dPMR, NXDN, P25 Phase 1,
-P25 Phase 2, TETRA and YSF) has its own tab. Use **Select...** to open a recording, then **Find** and
-**Message Filter** to search the decoded messages, and the event tables to inspect decoder state and decode events.
-This tool is mostly useful for troubleshooting and for developers.
+**Tools > Message Recording Viewer (.bits, .wav, .iq)** opens a viewer that decodes the messages in a channel
+recording. This tool is mostly useful for troubleshooting and for developers. It opens:
+
+* **Demodulated bitstream (.bits)** recordings, created with the channel **Demodulated Bitstream** recording option.
+* **Baseband I/Q (.wav)** recordings, created with the channel **Baseband I/Q** recording option, and SDRSharp
+  `.iq` recordings. The viewer demodulates a baseband recording with the protocol's decoder, as a channel in the
+  application does. Message times come from the start time in the recording's file name.
+
+Each protocol (DMR, dPMR, MPT-1327, NXDN, P25 Phase 1, P25 Phase 2, TETRA and YSF) has its own tab:
+
+* **Select ...** opens a recording. You can also drag and drop a recording onto the viewer. **Reload** decodes it
+  again with the current settings, and **Cancel** stops a load in progress.
+* **Find** and **Message Filter** search the decoded messages. The event tables show decoder state and decode
+  events. For TDMA protocols, the **Show** checkboxes filter the messages by timeslot.
+* **Export** saves the messages shown in the table (filtered and sorted) as CSV or text, or saves the bitstream
+  demodulated from a baseband recording as a `.bits` recording.
+* **Baseband: Show Live Decoder Messages**: for a baseband recording, shows the messages from the decoder that
+  demodulates the recording, exactly as the application decodes them, instead of the viewer's own decoding of the
+  demodulated bitstream.
+* **P25 Phase 2**: the viewer detects the scrambling parameters (WACN, system and NAC) from the recording and
+  decodes it again with them.
+* **MPT-1327**: set the **Sync** pattern of the system, the FM **Bandwidth** used to demodulate a baseband
+  recording, and the **Channel Map** (first and last channel number, base frequency and channel spacing in Hz), which
+  gives traffic channel frequencies for the decode events. **Soft Decision** decodes a baseband recording with the
+  soft decision decoder that the application uses. Clear it to compare against the older hard decision decoder.
 
 ![The message recording viewer](images/message_recording_viewer.png "Message Recording Viewer")

@@ -189,7 +189,7 @@ up. To correct it:
 You can also adjust PPM while channels are decoding, if signals drift away from their channel overlays.
 
 ### Auto-Adjust PPM
-Digital decoders such as P25 and DMR measure their channel's frequency error. With **Enable decoder(s) to auto-adjust PPM**
+Digital decoders such as P25 and DMR, and the MPT-1327 decoder, measure their channel's frequency error. With **Enable decoder(s) to auto-adjust PPM**
 checked, sdrtrunk averages these measurements and adjusts the tuner's PPM periodically to keep it calibrated.
 Auto-PPM only works if the tuner is calibrated well enough for the decoder to lock onto the signal in the first place,
 so calibrate manually first.
